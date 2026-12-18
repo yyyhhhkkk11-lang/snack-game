@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>맛있는 간식 합치기 큰거 내끄야~</title>
+<meta name="description" content="겨울 간식 수제비 합치기 게임 — 군밤부터 황금왕붕어까지, 손가락으로 떨어뜨려 합쳐 보세요." />
+<meta name="theme-color" content="#FBF0DC" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  /*
+   * Three distinct material/color possibilities considered:
+   * 1. Cast-iron fish-mold grill at night (charcoal #1D1E22, warm amber glow #FF9E2C)
+   * 2. Warm kraft paper snack bag on a winter street-stall wooden counter (kraft #F6E4C8, toasted crust #C87A32, red awning #C93B2B)
+   * 3. Ceramic winter tea tray (celadon #DCE8E2, chestnut brown #6B4423)
+   *
+   * Chosen: #2 — A winter street-stall wooden counter & warm kraft snack box (#FBF0DC ground, toasted crust #C4762C, cozy street-stall red accent #D14334).
+   * Everything belongs to the stall: score slips sit like order tickets, next snack rests on a paper napkin, and the snack evolution strip lines the bottom shelf.
+   */
+  :root {
+    --bg: #FBF0DC;
+    --bg-accent: #F7DFBA;
+    --crate-outer: #B96828;
+    --crate-inner: #FFF9EE;
+    --crate-border: #7A3E12;
+    --ink: #2D1B10;
+    --muted: #7C5840;
+    --accent: #D14334;
+    --card: #FFFFFF;
+    --shadow: rgba(95, 48, 16, 0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1410;
+      --bg-accent: #2A1E16;
+      --crate-outer: #7C441B;
+      --crate-inner: #241B15;
+      --crate-border: #A86432;
+      --ink: #FAF0E4;
+      --muted: #C7AB96;
+      --accent: #FF6B57;
+      --card: #30231B;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 0%, var(--bg-accent) 0%, var(--bg) 72%);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .shell {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (min-width: 780px) {
+    .shell {
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      grid-template-areas:
+        "top top"
+        "board side"
+        "evo side";
+      gap: 12px 16px;
+      align-items: start;
+    }
+    .topbar { grid-area: top; }
+    .crate-wrap { grid-area: board; }
+    .side-panel { grid-area: side; flex-direction: column !important; }
+    .evo-strip { grid-area: evo; }
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 18px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-pill {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 2px solid var(--crate-border);
+    background: var(--card);
+    color: var(--ink);
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--crate-border);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .btn-pill:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--crate-border);
+  }
+  .btn-pill.icon-only {
+    padding: 0;
+    width: 44px;
+  }
+  .glyph {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  .side-panel {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .stat-card {
+    flex: 1;
+    background: var(--card);
+    border: 2px solid var(--crate-border);
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: 0 3px 0 var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .stat-value {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 24px;
+    line-height: 1.15;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-value.highlight {
+    color: var(--accent);
+  }
+  .next-card {
+    background: var(--card);
+    border: 2px solid var(--crate-border);
+    border-radius: 14px;
+    padding: 6px 12px;
+    box-shadow: 0 3px 0 var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 112px;
+  }
+  .next-canvas {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .crate-wrap {
+    position: relative;
+    width: 100%;
+    background: var(--crate-outer);
+    border: 3px solid var(--crate-border);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: 0 8px 0 var(--crate-border), 0 14px 26px var(--shadow);
+  }
+  .crate-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 380 / 500;
+    max-height: 62dvh;
+    margin: 0 auto;
+    background: var(--crate-inner);
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  canvas#game {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(34, 18, 10, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    z-index: 5;
+  }
+  .overlay.show {
+    display: flex;
+  }
+  .overlay-box {
+    background: var(--card);
+    color: var(--ink);
+    border: 3px solid var(--crate-border);
+    border-radius: 20px;
+    padding: 22px 20px;
+    width: min(100%, 290px);
+    box-shadow: 0 8px 0 var(--crate-border);
+  }
+  .overlay-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 25px;
+    margin-bottom: 6px;
+  }
+  .overlay-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .overlay-score {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .btn-primary {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px solid #8A2419;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #8A2419;
+  }
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8A2419;
+  }
+
+  .evo-strip {
+    background: var(--card);
+    border: 2px solid var(--crate-border);
+    border-radius: 14px;
+    padding: 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    overflow-x: auto;
+  }
+  .evo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    min-width: 28px;
+  }
+  .evo-dot {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border: 1.5px solid rgba(0,0,0,0.16);
+  }
+  .evo-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .hint-line {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .footer-badge {
+    margin: 10px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  .footer-badge a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    padding-bottom: 1px;
+  }
+  .footer-badge a:hover {
+    color: var(--accent);
+  }
+  .footer-badge .dot {
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand-title">🐟 맛있는 간식 합치기 큰거 내끄야~</div>
+    <div class="top-actions">
+      <button class="btn-pill icon-only" id="btnSound" aria-label="소리 켜고 끄기" title="소리">🔊</button>
+      <button class="btn-pill" id="btnReset" type="button" aria-label="새로하기">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 12a9 9 0 1 0 3.1-6.8" />
+          <path d="M3.2 4.2v5h5" />
+        </svg>
+        새로하기
+      </button>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="stat-card">
+      <div class="stat-label">현재 점수</div>
+      <div class="stat-value highlight" id="scoreVal">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">최고 기록</div>
+      <div class="stat-value" id="bestVal">0</div>
+    </div>
+    <div class="next-card">
+      <div>
+        <div class="stat-label">다음 간식</div>
+        <div style="font-size:12px;font-weight:700;" id="nextName">만두</div>
+      </div>
+      <canvas class="next-canvas" id="nextCanvas" width="84" height="84"></canvas>
+    </div>
+  </div>
+
+  <div class="crate-wrap">
+    <div class="crate-inner" id="boardBox">
+      <canvas id="game" width="380" height="500"></canvas>
+      <div class="overlay" id="overLayer">
+        <div class="overlay-box">
+          <div class="overlay-title">종이봉투가 꽉 찼어요!</div>
+          <div class="overlay-sub" id="overMsg">다음 판엔 황금 왕붕어빵까지 도전해 봐요!</div>
+          <div class="overlay-score" id="finalScore">0점</div>
+          <button class="btn-primary" id="btnRetry" type="button">한 판 더 굽기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evo-strip" id="evoStrip" aria-label="겨울 간식 진화 순서"></div>
+</div>
+<div class="hint-line">좌우로 움직여 위치를 정하고, 떼면 톡 떨어져요 (PC는 마우스 클릭)</div>
+<div class="footer-badge">
+  <a href="https://blog.naver.com/yyyhhhkkk11" target="_blank" rel="noopener noreferrer">돈이 되는 생활정보</a>
+  <span class="dot">·</span>
+  <span>슈크림 1000개</span>
+</div>
+
+<script>
+(() => {
+  const W = 380, H = 500;
+  const DANGER_Y = 78;
+  const DROP_Y = 44;
+  const GRAVITY = 0.44;
+  const DAMPING = 0.992;
+  const RESTITUTION = 0.22;
+  const FRICTION = 0.88;
+  const SUBSTEPS = 6;
+  const BEST_KEY = 'bungeoppang_best_score_v1';
+
+  const SNACKS = [
+    { name: '군밤',       r: 15, color: '#9C5B2D', rim: '#613313', emoji: '🌰', pts: 1 },
+    { name: '만두',       r: 20, color: '#FFF3DC', rim: '#C9AE82', emoji: '🥟', pts: 3 },
+    { name: '가래떡',     r: 26, color: '#FDE8B8', rim: '#C99E52', emoji: '🍡', pts: 6 },
+    { name: '귤',         r: 32, color: '#FF9F1C', rim: '#CC7200', emoji: '🍊', pts: 10 },
+    { name: '군고구마',   r: 39, color: '#B34173', rim: '#782248', emoji: '🍠', pts: 15 },
+    { name: '호떡',       r: 46, color: '#DDA15E', rim: '#9C6226', emoji: '🥞', pts: 21 },
+    { name: '호빵',       r: 54, color: '#FFF9F0', rim: '#D3BA98', emoji: '♨️', pts: 28 },
+    { name: '어묵꼬치',   r: 62, color: '#F4C07A', rim: '#B57B32', emoji: '🍢', pts: 36 },
+    { name: '슈크림붕어', r: 71, color: '#F6BD60', rim: '#BC7B1E', emoji: '🐟', pts: 45 },
+    { name: '황금왕붕어', r: 82, color: '#FFD147', rim: '#C48A00', emoji: '👑', pts: 66 }
+  ];
+
+  const evoStrip = document.getElementById('evoStrip');
+  SNACKS.forEach((s, idx) => {
+    const item = document.createElement('div');
+    item.className = 'evo-item';
+    item.innerHTML = `<div class="evo-dot" style="background:${s.color}">${s.emoji}</div><div class="evo-name">${idx + 1}</div>`;
+    evoStrip.appendChild(item);
+  });
+
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const nextCanvas = document.getElementById('nextCanvas');
+  const nctx = nextCanvas.getContext('2d');
+  const scoreEl = document.getElementById('scoreVal');
+  const bestEl = document.getElementById('bestVal');
+  const nextNameEl = document.getElementById('nextName');
+  const overLayer = document.getElementById('overLayer');
+  const finalScoreEl = document.getElementById('finalScore');
+  const overMsgEl = document.getElementById('overMsg');
+  const btnSound = document.getElementById('btnSound');
+
+  let soundOn = true;
+  let audioCtx = null;
+  function playTone(freq, dur = 0.09, type = 'sine', vol = 0.12) {
+    if (!soundOn || typeof AudioContext === 'undefined') return;
+    try {
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  btnSound.addEventListener('click', () => {
+    soundOn = !soundOn;
+    btnSound.textContent = soundOn ? '🔊' : '🔇';
+  });
+
+  let bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+  bestEl.textContent = bestScore.toLocaleString();
+
+  let items = [];
+  let particles = [];
+  let floatingTexts = [];
+  let score = 0;
+  let curLevel = 0;
+  let nextLevel = 1;
+  let aimX = W / 2;
+  let canDrop = true;
+  let dropCooldown = 0;
+  let gameOver = false;
+  let dangerFrames = 0;
+  let nextId = 1;
+
+  function randomStartLevel() {
+    const r = Math.random();
+    if (r < 0.30) return 0;
+    if (r < 0.56) return 1;
+    if (r < 0.78) return 2;
+    if (r < 0.92) return 3;
+    return 4;
+  }
+
+  function drawNext() {
+    nctx.clearRect(0, 0, 84, 84);
+    const s = SNACKS[nextLevel];
+    nextNameEl.textContent = s.name;
+    drawSnackShape(nctx, 42, 42, Math.min(28, s.r * 0.85), nextLevel, 0);
+  }
+
+  function drawSnackShape(c, x, y, r, level, angle) {
+    const s = SNACKS[level];
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+
+    // Base warm round snack body
+    const grad = c.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.14, 0, 0, r);
+    grad.addColorStop(0, '#FFFFFF77');
+    grad.addColorStop(0.28, s.color);
+    grad.addColorStop(1, s.rim);
+
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = grad;
+    c.fill();
+    c.lineWidth = 2.2;
+    c.strokeStyle = s.rim;
+    c.stroke();
+
+    // Inner golden/cream glow for bungeoppang (level 8 & 9)
+    if (level >= 8) {
+      c.beginPath();
+      c.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+      c.strokeStyle = level === 9 ? 'rgba(255, 250, 210, 0.8)' : 'rgba(255, 240, 185, 0.65)';
+      c.lineWidth = 2.5;
+      c.stroke();
+    }
+
+    // Icon badge at center
+    c.font = `${Math.round(r * 0.95)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(s.emoji, 0, r * 0.04);
+
+    // Crown sparkle for level 9 (황금왕붕어빵)
+    if (level === 9) {
+      c.font = `${Math.round(r * 0.48)}px sans-serif`;
+      c.fillText('🐟', 0, r * 0.42);
+    }
+
+    c.restore();
+  }
+
+  function addParticles(x, y, color, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 1.6 + Math.random() * 3.4;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1,
+        r: 3 + Math.random() * 4,
+        color,
+        life: 1
+      });
+    }
+  }
+
+  function addScore(pts, x, y) {
+    score += pts;
+    scoreEl.textContent = score.toLocaleString();
+    if (score > bestScore) {
+      bestScore = score;
+      bestEl.textContent = bestScore.toLocaleString();
+      localStorage.setItem(BEST_KEY, String(bestScore));
+    }
+    floatingTexts.push({ x, y, text: `+${pts}`, life: 1 });
+  }
+
+  function clampAim(x) {
+    const r = SNACKS[curLevel].r;
+    return Math.max(r + 6, Math.min(W - r - 6, x));
+  }
+
+  function dropSnack() {
+    if (!canDrop || gameOver) return;
+    const r = SNACKS[curLevel].r;
+    const x = clampAim(aimX);
+    items.push({
+      id: nextId++,
+      level: curLevel,
+      r,
+      x,
+      y: DROP_Y,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: 0,
+      angle: 0,
+      age: 0
+    });
+    playTone(270 + curLevel * 35, 0.07, 'triangle', 0.09);
+    curLevel = nextLevel;
+    nextLevel = randomStartLevel();
+    drawNext();
+    canDrop = false;
+    dropCooldown = 24;
+  }
+
+  function resetGame() {
+    items = [];
+    particles = [];
+    floatingTexts = [];
+    score = 0;
+    scoreEl.textContent = '0';
+    curLevel = randomStartLevel();
+    nextLevel = randomStartLevel();
+    aimX = W / 2;
+    canDrop = true;
+    dropCooldown = 0;
+    gameOver = false;
+    dangerFrames = 0;
+    overLayer.classList.remove('show');
+    drawNext();
+  }
+
+  document.getElementById('btnReset').addEventListener('click', resetGame);
+  document.getElementById('btnRetry').addEventListener('click', resetGame);
+
+  let dragging = false;
+  function getCanvasX(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    return ((clientX - rect.left) / rect.width) * W;
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (gameOver) return;
+    dragging = true;
+    aimX = clampAim(getCanvasX(e));
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging || gameOver) return;
+    aimX = clampAim(getCanvasX(e));
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging || gameOver) return;
+    dragging = false;
+    dropSnack();
+  });
+
+  function stepPhysics() {
+    if (gameOver) return;
+
+    if (!canDrop) {
+      dropCooldown--;
+      if (dropCooldown <= 0) canDrop = true;
+    }
+
+    const dt = 1 / SUBSTEPS;
+    const toRemove = new Set();
+    const toAdd = [];
+
+    for (let s = 0; s < SUBSTEPS; s++) {
+      for (const f of items) {
+        if (toRemove.has(f.id)) continue;
+        f.vy += GRAVITY * dt;
+        f.vx *= Math.pow(DAMPING, dt);
+        f.vy *= Math.pow(DAMPING, dt);
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        f.angle += (f.vx / Math.max(10, f.r)) * dt;
+
+        if (f.x - f.r < 0) {
+          f.x = f.r;
+          f.vx = Math.abs(f.vx) * RESTITUTION;
+        } else if (f.x + f.r > W) {
+          f.x = W - f.r;
+          f.vx = -Math.abs(f.vx) * RESTITUTION;
+        }
+        if (f.y + f.r > H) {
+          f.y = H - f.r;
+          f.vy = -Math.abs(f.vy) * RESTITUTION;
+          f.vx *= FRICTION;
+          if (Math.abs(f.vy) < 0.08) f.vy = 0;
+        }
+      }
+
+      for (let i = 0; i < items.length; i++) {
+        const a = items[i];
+        if (toRemove.has(a.id)) continue;
+        for (let j = i + 1; j < items.length; j++) {
+          const b = items[j];
+          if (toRemove.has(b.id)) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          const minDist = a.r + b.r;
+          if (distSq < minDist * minDist) {
+            if (a.level === b.level && a.level < SNACKS.length - 1) {
+              toRemove.add(a.id);
+              toRemove.add(b.id);
+              const nl = a.level + 1;
+              const mx = (a.x + b.x) / 2;
+              const my = (a.y + b.y) / 2;
+              toAdd.push({
+                id: nextId++,
+                level: nl,
+                r: SNACKS[nl].r,
+                x: Math.max(SNACKS[nl].r, Math.min(W - SNACKS[nl].r, mx)),
+                y: Math.min(H - SNACKS[nl].r, my),
+                vx: (a.vx + b.vx) * 0.4,
+                vy: Math.min(0, (a.vy + b.vy) * 0.4) - 1.1,
+                angle: 0,
+                age: 10
+              });
+              addParticles(mx, my, SNACKS[nl].color, 14);
+              addScore(SNACKS[nl].pts, mx, my);
+              playTone(340 + nl * 55, 0.12, 'sine', 0.14);
+              break;
+            } else {
+              const dist = Math.sqrt(distSq) || 0.001;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = minDist - dist;
+              const mA = a.r * a.r;
+              const mB = b.r * b.r;
+              const totalM = mA + mB;
+              a.x -= nx * overlap * (mB / totalM);
+              a.y -= ny * overlap * (mB / totalM);
+              b.x += nx * overlap * (mA / totalM);
+              b.y += ny * overlap * (mA / totalM);
+
+              const rvx = b.vx - a.vx;
+              const rvy = b.vy - a.vy;
+              const velAlongNormal = rvx * nx + rvy * ny;
+              if (velAlongNormal < 0) {
+                const jImp = -(1 + RESTITUTION) * velAlongNormal / (1 / mA + 1 / mB);
+                a.vx -= (jImp / mA) * nx;
+                a.vy -= (jImp / mA) * ny;
+                b.vx += (jImp / mB) * nx;
+                b.vy += (jImp / mB) * ny;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (toRemove.size > 0 || toAdd.length > 0) {
+      items = items.filter(f => !toRemove.has(f.id)).concat(toAdd);
+    }
+
+    let overflowing = false;
+    for (const f of items) {
+      f.age++;
+      if (f.age > 55 && f.y - f.r < DANGER_Y && Math.abs(f.vy) < 1.2) {
+        overflowing = true;
+        break;
+      }
+    }
+    if (overflowing) {
+      dangerFrames++;
+      if (dangerFrames > 75) {
+        gameOver = true;
+        finalScoreEl.textContent = `${score.toLocaleString()}점`;
+        overMsgEl.textContent = score >= bestScore && score > 0
+          ? '최고 기록을 새로 세웠어요! 🎉'
+          : '다음 판엔 황금 왕붕어빵까지 도전해 봐요!';
+        overLayer.classList.add('show');
+        playTone(180, 0.25, 'sawtooth', 0.1);
+      }
+    } else {
+      dangerFrames = Math.max(0, dangerFrames - 2);
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = dangerFrames > 15 ? 'rgba(209, 67, 52, 0.9)' : 'rgba(180, 110, 50, 0.35)';
+    ctx.lineWidth = dangerFrames > 15 ? 2.5 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(8, DANGER_Y);
+    ctx.lineTo(W - 8, DANGER_Y);
+    ctx.stroke();
+    ctx.restore();
+
+    if (canDrop && !gameOver) {
+      const x = clampAim(aimX);
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = 'rgba(160, 110, 70, 0.4)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, DROP_Y);
+      ctx.lineTo(x, H - 6);
+      ctx.stroke();
+      ctx.restore();
+
+      drawSnackShape(ctx, x, DROP_Y, SNACKS[curLevel].r, curLevel, 0);
+    }
+
+    for (const f of items) {
+      drawSnackShape(ctx, f.x, f.y, f.r, f.level, f.angle);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.12;
+      p.life -= 0.04;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 0.9;
+      ft.life -= 0.03;
+      if (ft.life <= 0) {
+        floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = ft.life;
+      ctx.font = 'bold 16px Jua, Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#D14334';
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
+
+  function loop() {
+    stepPhysics();
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  resetGame();
+  loop();
+})();
+</script>
+</body>
+</html>
