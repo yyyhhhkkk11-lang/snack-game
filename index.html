@@ -208,6 +208,8 @@
     width: 100%;
     aspect-ratio: 380 / 500;
     max-height: 62dvh;
+    /* keep the 380:500 board proportional when a short viewport caps the height, so circles stay round */
+    max-width: calc(62dvh * 380 / 500);
     margin: 0 auto;
     background: var(--crate-inner);
     border-radius: 12px;
@@ -355,9 +357,9 @@
     <div class="top-actions">
       <button class="btn-pill icon-only" id="btnSound" aria-label="소리 켜고 끄기" title="소리">🔊</button>
       <button class="btn-pill" id="btnReset" type="button" aria-label="새로하기">
-        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M3 12a9 9 0 1 0 3.1-6.8" />
-          <path d="M3.2 4.2v5h5" />
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
         </svg>
         새로하기
       </button>
