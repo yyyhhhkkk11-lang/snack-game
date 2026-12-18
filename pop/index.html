@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>팡팡 젤리 터뜨리기</title>
+<style>
+  :root {
+    --bg1: #eef6ff;
+    --bg2: #dbeafe;
+    --navy: #0f294a;
+    --sky: #0284c7;
+    --sky-light: #38bdf8;
+    --card: rgba(255,255,255,0.92);
+    --border: rgba(2,132,199,0.18);
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  .shell {
+    max-width: 920px;
+    margin: 0 auto;
+    min-height: 100%;
+    padding: 12px 14px calc(20px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-content: start;
+  }
+  @media (min-width: 760px) {
+    .shell {
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: auto 1fr;
+      padding: 20px 24px 28px;
+      gap: 14px 20px;
+    }
+    .topbar { grid-column: 1 / -1; }
+    .side-panel { grid-column: 1; grid-row: 2; }
+    .board-wrap { grid-column: 2; grid-row: 2; }
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--navy); color: #fff;
+    padding: 10px 14px; border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(15,41,74,0.16);
+  }
+  .brand-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: -0.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .btn-pill {
+    border: none; cursor: pointer;
+    background: rgba(255,255,255,0.15); color: #fff;
+    border-radius: 999px; padding: 7px 11px; min-height: 36px;
+    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+    transition: transform .1s ease, background .15s ease;
+  }
+  .btn-pill:active { transform: scale(0.94); background: rgba(255,255,255,0.28); }
+  .side-panel {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  @media (min-width: 760px) {
+    .side-panel { grid-template-columns: 1fr; align-content: start; gap: 10px; }
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 9px 11px;
+    box-shadow: 0 3px 10px rgba(15,41,74,0.06);
+  }
+  .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stat-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .stat-val.sky { color: var(--sky); }
+  .progress-card {
+    grid-column: 1 / -1;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 9px 12px;
+    box-shadow: 0 3px 10px rgba(15,41,74,0.06);
+  }
+  .prog-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .prog-bar {
+    height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    border-radius: 999px; transition: width .25s ease;
+  }
+  .board-wrap {
+    position: relative;
+    background: var(--card); border: 2px solid rgba(2,132,199,0.22);
+    border-radius: 20px; padding: 10px;
+    box-shadow: 0 10px 28px rgba(15,41,74,0.1);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  canvas#board {
+    width: 100%; max-width: 420px; aspect-ratio: 8 / 9;
+    display: block; touch-action: manipulation; border-radius: 14px;
+    background: linear-gradient(180deg, #f8fbff 0%, #eaf3ff 100%);
+  }
+  .hint-line {
+    margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center;
+  }
+  .overlay {
+    position: absolute; inset: 10px; border-radius: 16px;
+    background: rgba(15,41,74,0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 10;
+  }
+  .overlay.show { display: flex; }
+  .overlay-box {
+    background: #fff; border-radius: 20px; padding: 24px 22px; width: 86%; max-width: 320px;
+    text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+  }
+  .overlay-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 22px; color: var(--navy); }
+  .overlay-sub { font-size: 14px; color: #475569; margin: 8px 0 14px; line-height: 1.45; }
+  .overlay-score { font-size: 26px; font-weight: 900; color: var(--sky); margin-bottom: 16px; }
+  .btn-primary {
+    width: 100%; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;
+    padding: 13px; border-radius: 14px; font-size: 16px; font-weight: 800;
+    box-shadow: 0 6px 14px rgba(2,132,199,0.3);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand-title">🫧 팡팡 젤리 터뜨리기</div>
+    <div class="top-actions">
+      <button class="btn-pill" id="btnSound" type="button" aria-label="소리 켜고 끄기">🔊</button>
+      <button class="btn-pill" id="btnVibe" type="button" aria-label="진동 켜고 끄기">📳 진동</button>
+      <button class="btn-pill" id="btnReset" type="button">🔄 새로</button>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="stat-card">
+      <div class="stat-label">단계</div>
+      <div class="stat-val sky" id="stageVal">1단계</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">남은 횟수</div>
+      <div class="stat-val" id="movesVal">25</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">최고 점수</div>
+      <div class="stat-val" id="bestVal">0</div>
+    </div>
+    <div class="progress-card">
+      <div class="prog-top">
+        <span>현재 점수 <strong id="scoreVal">0</strong></span>
+        <span>목표 <strong id="targetVal">1,000</strong></span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <canvas id="board" width="400" height="450"></canvas>
+    <div class="hint-line">같은 색 젤리 2개 이상 모인 곳을 톡! (5개=💣폭탄, 7개+=🌈무지개)</div>
+    <div class="overlay" id="overLayer">
+      <div class="overlay-box">
+        <div class="overlay-title" id="overTitle">스테이지 클리어!</div>
+        <div class="overlay-sub" id="overSub">다음 단계로 넘어갈 준비 되셨나요?</div>
+        <div class="overlay-score" id="overScore">0점</div>
+        <button class="btn-primary" id="btnNext" type="button">다음 단계로!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const COLS = 8, ROWS = 9;
+  const CELL = 50;
+  const COLORS = [
+    { fill: '#fb7185', hi: '#ffe4e6', rim: '#e11d48' }, // 0 pink-red
+    { fill: '#fbbf24', hi: '#fef3c7', rim: '#d97706' }, // 1 yellow
+    { fill: '#34d399', hi: '#d1fae5', rim: '#059669' }, // 2 green
+    { fill: '#38bdf8', hi: '#e0f2fe', rim: '#0284c7' }, // 3 skyblue
+    { fill: '#a78bfa', hi: '#ede9fe', rim: '#7c3aed' }, // 4 purple (stage 3+)
+    { fill: '#fb923c', hi: '#ffedd5', rim: '#ea580c' }  // 5 orange (stage 5+)
+  ];
+  const BEST_KEY = 'jelly_pop_best_v1';
+  const VIBE_KEY = 'jelly_pop_vibe_v1';
+  const SOUND_KEY = 'jelly_pop_sound_v1';
+
+  const canvas = document.getElementById('board');
+  const ctx = canvas.getContext('2d');
+  const stageEl = document.getElementById('stageVal');
+  const movesEl = document.getElementById('movesVal');
+  const bestEl = document.getElementById('bestVal');
+  const scoreEl = document.getElementById('scoreVal');
+  const targetEl = document.getElementById('targetVal');
+  const progFill = document.getElementById('progFill');
+  const overLayer = document.getElementById('overLayer');
+  const overTitle = document.getElementById('overTitle');
+  const overSub = document.getElementById('overSub');
+  const overScore = document.getElementById('overScore');
+  const btnNext = document.getElementById('btnNext');
+  const btnSound = document.getElementById('btnSound');
+  const btnVibe = document.getElementById('btnVibe');
+  const btnReset = document.getElementById('btnReset');
+
+  let soundOn = localStorage.getItem(SOUND_KEY) !== '0';
+  let vibeOn = localStorage.getItem(VIBE_KEY) !== '0';
+  btnSound.textContent = soundOn ? '🔊' : '🔇';
+  btnVibe.textContent = vibeOn ? '📳 진동' : '📴 진동끔';
+
+  let audioCtx = null;
+  function playPop(freq, dur = 0.09, type = 'sine', vol = 0.13) {
+    if (!soundOn || typeof AudioContext === 'undefined') return;
+    try {
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function doVibrate(pattern) {
+    if (!vibeOn || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    try { navigator.vibrate(pattern); } catch (_) {}
+  }
+
+  btnSound.addEventListener('click', () => {
+    soundOn = !soundOn;
+    localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0');
+    btnSound.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) playPop(520, 0.08);
+  });
+  btnVibe.addEventListener('click', () => {
+    vibeOn = !vibeOn;
+    localStorage.setItem(VIBE_KEY, vibeOn ? '1' : '0');
+    btnVibe.textContent = vibeOn ? '📳 진동' : '📴 진동끔';
+    if (vibeOn) doVibrate(25);
+  });
+
+  let bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+  bestEl.textContent = bestScore.toLocaleString();
+
+  let grid = [];
+  let particles = [];
+  let floaters = [];
+  let stage = 1;
+  let score = 0;
+  let target = 1000;
+  let moves = 25;
+  let busy = false;
+  let mode = 'play'; // 'play' | 'clear' | 'over'
+
+  function numColorsForStage(s) {
+    if (s >= 5) return 6;
+    if (s >= 3) return 5;
+    return 4;
+  }
+  function targetForStage(s) {
+    return s === 1 ? 1000 : Math.round(1000 + (s - 1) * 1600 + (s - 1) * (s - 2) * 300);
+  }
+  function movesForStage(s) {
+    return 24 + Math.min(s, 6);
+  }
+
+  function makeCell(color, special = null) {
+    return { color, special, yOff: 0, scale: 1 };
+  }
+
+  function fillBoard() {
+    const nc = numColorsForStage(stage);
+    grid = Array.from({ length: ROWS }, () =>
+      Array.from({ length: COLS }, () => makeCell(Math.floor(Math.random() * nc)))
+    );
+    ensureMovesAvailable();
+  }
+
+  function findGroup(r, c) {
+    const cell = grid[r][c];
+    if (!cell || cell.special) return [];
+    const targetColor = cell.color;
+    const seen = new Set([r + ',' + c]);
+    const stack = [[r, c]];
+    const group = [];
+    while (stack.length) {
+      const [cr, cc] = stack.pop();
+      group.push([cr, cc]);
+      for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const nr = cr + dr, nc = cc + dc;
+        const k = nr + ',' + nc;
+        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !seen.has(k)) {
+          const ncell = grid[nr][nc];
+          if (ncell && !ncell.special && ncell.color === targetColor) {
+            seen.add(k);
+            stack.push([nr, nc]);
+          }
+        }
+      }
+    }
+    return group;
+  }
+
+  function hasAnyMove() {
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (cell.special) return true;
+        if (r + 1 < ROWS && grid[r+1][c] && !grid[r+1][c].special && grid[r+1][c].color === cell.color) return true;
+        if (c + 1 < COLS && grid[r][c+1] && !grid[r][c+1].special && grid[r][c+1].color === cell.color) return true;
+      }
+    }
+    return false;
+  }
+
+  function ensureMovesAvailable() {
+    if (!hasAnyMove()) {
+      const nc = numColorsForStage(stage);
+      const c = Math.floor(Math.random() * nc);
+      grid[4][3] = makeCell(c);
+      grid[4][4] = makeCell(c);
+    }
+  }
+
+  function spawnParticles(r, c, colorHex, count = 10) {
+    const cx = c * CELL + CELL / 2;
+    const cy = r * CELL + CELL / 2;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1.5 + Math.random() * 4.5;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+        r: 3 + Math.random() * 4,
+        color: colorHex,
+        life: 1
+      });
+    }
+  }
+
+  function addFloater(r, c, text, color = '#0f294a') {
+    floaters.push({
+      x: c * CELL + CELL / 2,
+      y: r * CELL + CELL / 2,
+      text, color, life: 1
+    });
+  }
+
+  function updateHUD() {
+    stageEl.textContent = stage + '단계';
+    movesEl.textContent = moves;
+    scoreEl.textContent = score.toLocaleString();
+    targetEl.textContent = target.toLocaleString();
+    if (score > bestScore) {
+      bestScore = score;
+      localStorage.setItem(BEST_KEY, String(bestScore));
+      bestEl.textContent = bestScore.toLocaleString();
+    }
+    const prevBase = stage === 1 ? 0 : targetForStage(stage - 1);
+    const pct = Math.max(0, Math.min(100, ((score - prevBase) / Math.max(1, target - prevBase)) * 100));
+    progFill.style.width = pct + '%';
+  }
+
+  function triggerPop(r, c) {
+    if (busy || mode !== 'play') return;
+    const cell = grid[r][c];
+    if (!cell) return;
+
+    let toClear = [];
+    let createSpecial = null;
+
+    if (cell.special === 'bomb') {
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc]) {
+            toClear.push([nr, nc]);
+          }
+        }
+      }
+      playPop(220, 0.18, 'triangle', 0.2);
+      doVibrate([35, 25, 65]);
+      addFloater(r, c, '💥 쾅!', '#dc2626');
+    } else if (cell.special === 'rainbow') {
+      const targetColor = cell.color;
+      toClear.push([r, c]);
+      for (let rr = 0; rr < ROWS; rr++) {
+        for (let cc = 0; cc < COLS; cc++) {
+          if (grid[rr][cc] && grid[rr][cc].color === targetColor) {
+            toClear.push([rr, cc]);
+          }
+        }
+      }
+      playPop(680, 0.22, 'sine', 0.2);
+      doVibrate([40, 20, 50, 20, 80]);
+      addFloater(r, c, '🌈 대폭발!', '#7c3aed');
+    } else {
+      const group = findGroup(r, c);
+      if (group.length < 2) {
+        playPop(160, 0.05, 'sine', 0.05);
+        return;
+      }
+      toClear = group;
+      if (group.length >= 7) createSpecial = { r, c, color: cell.color, kind: 'rainbow' };
+      else if (group.length >= 5) createSpecial = { r, c, color: cell.color, kind: 'bomb' };
+
+      const cnt = group.length;
+      playPop(340 + Math.min(cnt, 10) * 45, 0.11, 'sine', 0.15);
+      doVibrate(cnt >= 5 ? [25, 20, 45] : 16 + cnt * 4);
+    }
+
+    busy = true;
+    moves = Math.max(0, moves - 1);
+
+    const uniq = new Map();
+    for (const [rr, cc] of toClear) uniq.set(rr + ',' + cc, [rr, cc]);
+    const clearedList = Array.from(uniq.values());
+    const pts = clearedList.length * clearedList.length * 15;
+    score += pts;
+    addFloater(r, c, '+' + pts.toLocaleString(), '#0284c7');
+
+    for (const [rr, cc] of clearedList) {
+      const targetCell = grid[rr][cc];
+      if (targetCell) {
+        spawnParticles(rr, cc, COLORS[targetCell.color].fill, 9);
+        grid[rr][cc] = null;
+      }
+    }
+    if (createSpecial) {
+      grid[createSpecial.r][createSpecial.c] = makeCell(createSpecial.color, createSpecial.kind);
+      addFloater(createSpecial.r, createSpecial.c, createSpecial.kind === 'rainbow' ? '🌈 생성!' : '💣 폭탄!', '#0f294a');
+    }
+
+    setTimeout(() => {
+      collapseAndRefill();
+      updateHUD();
+      busy = false;
+      checkStageState();
+    }, 150);
+  }
+
+  function collapseAndRefill() {
+    const nc = numColorsForStage(stage);
+    for (let c = 0; c < COLS; c++) {
+      let writeR = ROWS - 1;
+      for (let r = ROWS - 1; r >= 0; r--) {
+        if (grid[r][c]) {
+          if (r !== writeR) {
+            grid[writeR][c] = grid[r][c];
+            grid[writeR][c].yOff = -(writeR - r) * CELL;
+            grid[r][c] = null;
+          }
+          writeR--;
+        }
+      }
+      let dropStep = 1;
+      for (let r = writeR; r >= 0; r--) {
+        const cell = makeCell(Math.floor(Math.random() * nc));
+        cell.yOff = -(writeR + 2) * CELL * 0.65;
+        grid[r][c] = cell;
+        dropStep++;
+      }
+    }
+    ensureMovesAvailable();
+  }
+
+  function checkStageState() {
+    if (score >= target) {
+      mode = 'clear';
+      const bonus = moves * 50;
+      score += bonus;
+      updateHUD();
+      playPop(540, 0.25, 'triangle', 0.18);
+      doVibrate([40, 30, 50, 30, 90]);
+      overTitle.textContent = `🎉 ${stage}단계 클리어!`;
+      overSub.textContent = `남은 횟수 보너스 +${bonus.toLocaleString()}점! 다음 단계에 도전해요!`;
+      overScore.textContent = score.toLocaleString() + '점';
+      btnNext.textContent = `${stage + 1}단계 시작하기!`;
+      overLayer.classList.add('show');
+    } else if (moves <= 0) {
+      mode = 'over';
+      playPop(180, 0.28, 'sawtooth', 0.12);
+      doVibrate([60, 40, 60]);
+      overTitle.textContent = `아쉽지만 ${stage}단계 종료!`;
+      overSub.textContent = `목표 ${target.toLocaleString()}점까지 조금 남았어요. 다시 도전해 볼까요?`;
+      overScore.textContent = score.toLocaleString() + '점';
+      btnNext.textContent = '처음부터 다시 하기';
+      overLayer.classList.add('show');
+    }
+  }
+
+  function startStage(newStage, resetScore = false) {
+    stage = newStage;
+    if (resetScore) score = 0;
+    target = targetForStage(stage);
+    moves = movesForStage(stage);
+    mode = 'play';
+    overLayer.classList.remove('show');
+    fillBoard();
+    updateHUD();
+  }
+
+  btnNext.addEventListener('click', () => {
+    if (mode === 'clear') startStage(stage + 1, false);
+    else startStage(1, true);
+  });
+  btnReset.addEventListener('click', () => {
+    doVibrate(15);
+    startStage(1, true);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const c = Math.floor(x / CELL);
+    const r = Math.floor(y / CELL);
+    if (r >= 0 && r < ROWS && c >= 0 && c < COLS) triggerPop(r, c);
+  });
+
+  function drawBubble(cx, cy, cell) {
+    const pal = COLORS[cell.color];
+    const rad = CELL * 0.41;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Shadow
+    ctx.beginPath();
+    ctx.arc(0, 3, rad, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(15,41,74,0.12)';
+    ctx.fill();
+
+    // Main jelly sphere
+    const grad = ctx.createRadialGradient(-rad * 0.3, -rad * 0.35, rad * 0.12, 0, 0, rad);
+    grad.addColorStop(0, pal.hi);
+    grad.addColorStop(0.55, pal.fill);
+    grad.addColorStop(1, pal.rim);
+    ctx.beginPath();
+    ctx.arc(0, 0, rad, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Glossy highlight
+    ctx.beginPath();
+    ctx.ellipse(-rad * 0.3, -rad * 0.32, rad * 0.28, rad * 0.16, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fill();
+
+    if (cell.special === 'bomb') {
+      ctx.font = '20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💣', 0, 1);
+    } else if (cell.special === 'rainbow') {
+      ctx.font = '20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌈', 0, 1);
+    }
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle grid
+    ctx.strokeStyle = 'rgba(2,132,199,0.08)';
+    ctx.lineWidth = 1;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        ctx.strokeRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+      }
+    }
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (!cell) continue;
+        if (cell.yOff < 0) {
+          cell.yOff += Math.max(4, -cell.yOff * 0.35);
+          if (cell.yOff > -1) cell.yOff = 0;
+        }
+        drawBubble(c * CELL + CELL / 2, r * CELL + CELL / 2 + cell.yOff, cell);
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.life -= 0.04;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    for (let i = floaters.length - 1; i >= 0; i--) {
+      const f = floaters[i];
+      f.y -= 1.1;
+      f.life -= 0.025;
+      if (f.life <= 0) { floaters.splice(i, 1); continue; }
+      ctx.globalAlpha = f.life;
+      ctx.font = '800 15px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  startStage(1, true);
+  loop();
+})();
+</script>
+</body>
+</html>
