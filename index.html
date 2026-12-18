@@ -356,6 +356,7 @@
     <div class="brand-title">🐟 맛있는 간식 합치기 큰거 내끄야~</div>
     <div class="top-actions">
       <button class="btn-pill icon-only" id="btnSound" aria-label="소리 켜고 끄기" title="소리">🔊</button>
+      <button class="btn-pill" id="btnVibe" type="button" aria-label="진동 켜고 끄기" title="진동">📳 진동</button>
       <button class="btn-pill" id="btnReset" type="button" aria-label="새로하기">
         <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -451,8 +452,17 @@
   const finalScoreEl = document.getElementById('finalScore');
   const overMsgEl = document.getElementById('overMsg');
   const btnSound = document.getElementById('btnSound');
+  const btnVibe = document.getElementById('btnVibe');
+  const VIBE_KEY = 'bungeoppang_vibe_on_v1';
 
   let soundOn = true;
+  let vibeOn = localStorage.getItem(VIBE_KEY) !== '0';
+  if (!vibeOn) btnVibe.textContent = '📴 진동끔';
+
+  function doVibrate(pattern) {
+    if (!vibeOn || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    try { navigator.vibrate(pattern); } catch (_) {}
+  }
   let audioCtx = null;
   function playTone(freq, dur = 0.09, type = 'sine', vol = 0.12) {
     if (!soundOn || typeof AudioContext === 'undefined') return;
@@ -476,6 +486,13 @@
   btnSound.addEventListener('click', () => {
     soundOn = !soundOn;
     btnSound.textContent = soundOn ? '🔊' : '🔇';
+  });
+
+  btnVibe.addEventListener('click', () => {
+    vibeOn = !vibeOn;
+    localStorage.setItem(VIBE_KEY, vibeOn ? '1' : '0');
+    btnVibe.textContent = vibeOn ? '📳 진동' : '📴 진동끔';
+    if (vibeOn) doVibrate(25);
   });
 
   let bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
@@ -601,6 +618,7 @@
       age: 0
     });
     playTone(270 + curLevel * 35, 0.07, 'triangle', 0.09);
+    doVibrate(10);
     curLevel = nextLevel;
     nextLevel = randomStartLevel();
     drawNext();
@@ -717,6 +735,7 @@
               addParticles(mx, my, SNACKS[nl].color, 14);
               addScore(SNACKS[nl].pts, mx, my);
               playTone(340 + nl * 55, 0.12, 'sine', 0.14);
+              doVibrate(nl === 9 ? [35, 25, 50, 25, 80] : 18 + nl * 5);
               break;
             } else {
               const dist = Math.sqrt(distSq) || 0.001;
@@ -769,6 +788,7 @@
           : '다음 판엔 황금 왕붕어빵까지 도전해 봐요!';
         overLayer.classList.add('show');
         playTone(180, 0.25, 'sawtooth', 0.1);
+        doVibrate([60, 40, 60]);
       }
     } else {
       dangerFrames = Math.max(0, dangerFrames - 2);
