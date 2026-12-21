@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>📋 단무지 원클릭 복사 — 부동산 실거래 리포트 1호</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:26px 0 90px;background:#eef3f8;color:#0f2a44;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px;}
+  .hero{background:linear-gradient(135deg,#0b3a5b 0%,#0284c7 100%);color:#fff;
+    border-radius:20px;padding:30px 34px 28px;box-shadow:0 12px 30px rgba(2,132,199,.24);}
+  .hero-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:-.2px;}
+  .pill-ghost{background:transparent;}
+  .hero h1{margin:0 0 8px;font-size:32px;line-height:1.25;letter-spacing:-.8px;}
+  .hero-lead{margin:0 0 20px;font-size:16px;color:#e0f2fe;line-height:1.55;}
+  .hero-lead b{color:#fff;}
+  .howto{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;}
+  .howto-item{flex:1 1 190px;display:flex;gap:10px;align-items:flex-start;
+    background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;}
+  .howto-item b{font-size:15px;}
+  .howto-num{flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:#0284c7;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  .howto-arrow{align-self:center;font-size:18px;color:#bae6fd;font-weight:800;}
+  kbd{display:inline-block;background:#fff;color:#0b3a5b;border-radius:5px;padding:0 6px;
+    font-family:inherit;font-size:12.5px;font-weight:800;box-shadow:0 2px 0 #bae6fd;}
+
+  .panel{background:#fff;border-radius:18px;padding:26px 28px 24px;margin-top:22px;
+    box-shadow:0 4px 18px rgba(15,35,66,.07);}
+  .panel-title{margin:0 0 16px;font-size:21px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;}
+  .panel-note{margin:-6px 0 18px;font-size:14px;color:#475569;}
+
+  .copy-row{display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:16px 18px;border:1px solid #dbeafe;border-radius:14px;background:#f8fbff;margin-bottom:12px;}
+  .copy-row:last-child{margin-bottom:0;}
+  .copy-row-highlight{border:2px solid #0284c7;background:linear-gradient(180deg,#f0f9ff,#e0f2fe);}
+  .copy-main{min-width:0;flex:1 1 auto;}
+  .copy-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#075985;margin-bottom:5px;}
+  .step-tag{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    padding:0 6px;border-radius:999px;background:#0284c7;color:#fff;font-size:13px;font-weight:800;flex:0 0 auto;}
+  .hint{font-weight:600;color:#64748b;font-size:12.5px;}
+  .copy-value{font-size:18px;font-weight:700;color:#0f2a44;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45;}
+  .copy-title{font-size:17px;}
+  .copy-desc{font-size:14.5px;color:#334155;line-height:1.5;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
+    min-height:50px;padding:12px 20px;border-radius:12px;border:1.5px solid transparent;
+    font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+    text-decoration:none;white-space:nowrap;transition:transform .06s ease,box-shadow .15s ease,background .15s ease;}
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn-plain{background:#fff;border-color:#0284c7;color:#0369a1;box-shadow:0 2px 0 #bae6fd;}
+  .btn-plain:hover{background:#f0f9ff;}
+  .btn-primary{background:#0284c7;color:#fff;font-size:18px;padding:14px 26px;box-shadow:0 5px 0 #075985;}
+  .btn-primary:hover{background:#0369a1;}
+  .btn-primary:active{box-shadow:0 2px 0 #075985;}
+  .btn-download{background:#16a34a;color:#fff;width:100%;box-shadow:0 4px 0 #166534;font-size:15.5px;min-height:46px;padding:10px 14px;}
+  .btn-download:hover{background:#15803d;}
+  .btn-download:active{box-shadow:0 1px 0 #166534;}
+  .btn.is-done{background:#dbeafe;border-color:#0284c7;color:#075985;}
+
+  .img-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .img-card{border:1px solid #dbeafe;border-radius:16px;overflow:hidden;background:#fff;
+    display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(15,35,66,.06);}
+  .img-preview{background:#f1f5f9;height:190px;display:flex;align-items:center;justify-content:center;padding:10px;}
+  .img-preview img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;display:block;}
+  .img-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1 1 auto;}
+  .img-step{font-size:15px;font-weight:800;color:#0f2a44;margin-bottom:2px;}
+  .img-name{font-size:12.5px;color:#64748b;font-family:Consolas,'Courier New',monospace;margin-bottom:8px;}
+  .img-use{font-size:13.5px;color:#334155;margin:0 0 14px;line-height:1.5;flex:1 1 auto;}
+
+  .preview-top{max-width:760px;margin:34px auto 14px;padding:0 6px;}
+  .preview-top h2{margin:0 0 6px;font-size:22px;letter-spacing:-.5px;}
+  .preview-top p{margin:0;font-size:14.5px;color:#475569;}
+
+  /* 복사될 본문 스타일 — work/danmuji-blog/post-01.html 의 #post 스타일과 동일하게 유지 */
+  #post{max-width:760px;margin:0 auto;background:#ffffff;padding:30px 34px 44px;
+    border-radius:12px;box-shadow:0 4px 18px rgba(15,35,66,0.08);color:#000;}
+  #post img{display:block;}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#0f2a44;color:#fff;padding:14px 22px;border-radius:14px;font-size:16px;font-weight:700;
+    box-shadow:0 10px 28px rgba(15,42,68,.35);max-width:calc(100vw - 32px);text-align:center;
+    transition:opacity .2s ease,transform .2s ease;z-index:999;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:820px){
+    .hero{padding:24px 20px;}
+    .hero h1{font-size:25px;}
+    .howto-arrow{display:none;}
+    .howto-item{flex:1 1 100%;}
+    .panel{padding:20px 16px;}
+    .copy-row{flex-direction:column;align-items:stretch;gap:12px;}
+    .copy-row .btn{width:100%;}
+    .img-grid{grid-template-columns:1fr;}
+    .img-preview{height:200px;}
+    #post{padding:20px 16px 30px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="pill">단무지 · 부동산 실거래 리포트 1호</span>
+      <span class="pill pill-ghost">네이버 블로그 yyyhhhkkk22</span>
+    </div>
+    <h1>📋 원클릭 복사 페이지</h1>
+    <p class="hero-lead">PC에서 버튼만 누르면 <b>서울·경기 아파트 실거래가 양극화 총정리</b> 첫 글을 네이버 블로그에 바로 올릴 수 있습니다.</p>
+    <div class="howto">
+      <div class="howto-item"><span class="howto-num">1</span><div><b>복사</b><br>아래 버튼으로 카테고리·제목·본문·태그를 복사</div></div>
+      <div class="howto-arrow">→</div>
+      <div class="howto-item"><span class="howto-num">2</span><div><b>붙여넣기</b><br>네이버 글쓰기(스마트에디터 ONE)에서 <kbd>Ctrl</kbd>+<kbd>V</kbd></div></div>
+      <div class="howto-arrow">→</div>
+      <div class="howto-item"><span class="howto-num">3</span><div><b>이미지</b><br>아래 3장 저장 후 안내 위치에 첨부</div></div>
+      <div class="howto-arrow">→</div>
+      <div class="howto-item"><span class="howto-num">4</span><div><b>발행</b><br>미리보기 확인 후 발행</div></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="controls">
+      <h2 class="panel-title">글쓰기 재료 — 하나씩 복사하세요</h2>
+
+      <div class="copy-row">
+        <div class="copy-main">
+          <div class="copy-label"><span class="step-tag">1</span> 카테고리</div>
+          <div class="copy-value" id="categoryValue">부동산 실거래 현황</div>
+        </div>
+        <button type="button" class="btn btn-plain" id="copyCategory" data-copy="category">📋 카테고리 복사</button>
+      </div>
+
+      <div class="copy-row">
+        <div class="copy-main">
+          <div class="copy-label"><span class="step-tag">2</span> 제목</div>
+          <div class="copy-value copy-title" id="titleValue">서울 경기 아파트 실거래가 양극화 총정리 (강남 하락 vs 영등포 노원 용인 수지 신고가)</div>
+        </div>
+        <button type="button" class="btn btn-plain" id="copyTitle" data-copy="title">📋 제목 복사</button>
+      </div>
+
+      <div class="copy-row copy-row-highlight">
+        <div class="copy-main">
+          <div class="copy-label"><span class="step-tag">3</span> 본문 전체</div>
+          <div class="copy-desc">표 · 파란 꿀팁 박스 · 굵은 글씨 · <b>~니다.</b> 줄바꿈까지 스마트에디터 ONE에 그대로 붙여넣습니다.</div>
+        </div>
+        <button type="button" class="btn btn-primary" id="copyBody">📋 본문 전체 복사</button>
+      </div>
+
+      <div class="copy-row">
+        <div class="copy-main">
+          <div class="copy-label"><span class="step-tag">4</span> 태그 <span class="hint">6개 · 네이버 태그 칸에 붙여넣고 Enter</span></div>
+          <div class="copy-value" id="tagsValue">아파트실거래가, 서울부동산, 경기도아파트, 신고가단지, 강남아파트하락, 토지거래허가구역</div>
+        </div>
+        <button type="button" class="btn btn-plain" id="copyTags" data-copy="tags">📋 태그 복사</button>
+      </div>
+    </section>
+
+    <section class="panel" id="images">
+      <h2 class="panel-title"><span class="step-tag">5</span> 이미지 3장 저장</h2>
+      <p class="panel-note">각 버튼을 누르면 PC의 '다운로드' 폴더에 저장됩니다. 네이버 글쓰기에서 <b>사진</b>을 눌러 아래 순서대로 첨부하세요.</p>
+      <div class="img-grid">
+        <article class="img-card">
+          <div class="img-preview"><img src="thumb-01.png" alt="대표 썸네일 thumb-01.png 미리보기" loading="lazy"></div>
+          <div class="img-body">
+            <div class="img-step">① 대표 썸네일</div>
+            <div class="img-name">thumb-01.png · 1000×1000</div>
+            <p class="img-use">네이버 글쓰기 <b>대표이미지</b>로 지정하세요.</p>
+            <a class="btn btn-download" href="thumb-01.png" download="thumb-01.png">⬇️ 대표 썸네일 저장</a>
+          </div>
+        </article>
+        <article class="img-card">
+          <div class="img-preview"><img src="summary-card-01.png" alt="상단 요약 카드 summary-card-01.png 미리보기" loading="lazy"></div>
+          <div class="img-body">
+            <div class="img-step">② 상단 요약 카드</div>
+            <div class="img-name">summary-card-01.png · 1080×760</div>
+            <p class="img-use"><b>3줄 요약</b> 박스 바로 아래에 삽입하세요.</p>
+            <a class="btn btn-download" href="summary-card-01.png" download="summary-card-01.png">⬇️ 요약 카드 저장</a>
+          </div>
+        </article>
+        <article class="img-card">
+          <div class="img-preview"><img src="sub-01.png" alt="본문 중간 이미지 sub-01.png 미리보기" loading="lazy"></div>
+          <div class="img-body">
+            <div class="img-step">③ 본문 중간 이미지</div>
+            <div class="img-name">sub-01.png · 1344×756</div>
+            <p class="img-use"><b>표 2</b> 아래에 삽입하세요.</p>
+            <a class="btn btn-download" href="sub-01.png" download="sub-01.png">⬇️ 본문 이미지 저장</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="preview-top">
+      <h2>미리보기 — 복사될 본문</h2>
+      <p>아래 내용이 <b>📋 본문 전체 복사</b> 버튼으로 복사됩니다. 직접 드래그해서 <kbd>Ctrl</kbd>+<kbd>C</kbd> 해도 됩니다.</p>
+    </section>
+    <div id="post">
+<!-- 대표 이미지: thumb-01.png (1000×1000) — 네이버 에디터에서 대표이미지·사진 첨부로 올려 주세요 --><p style="text-align:center;"><img src="thumb-01.png" alt="대표 썸네일" style="width:100%;max-width:100%;height:auto;border-radius:8px;"></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">2026년 12월 서울 아파트 시장은 강남권 하락과 비강남권 신고가가 뚜렷하게 엇갈렸습니다.</p><p style="font-size:15px;line-height:1.7;">한국부동산원 주간 동향(12월 14일 기준)에서 서울 아파트 매매가격은 전주 대비 <b>-0.10%</b>로 3주 연속 내렸고, 국토교통부 실거래가 공개시스템에는 강남권 고점 대비 15억 원 이상 낮아진 거래와 영등포·노원·성북의 신고가 거래가 함께 나타났습니다.</p><p style="font-size:15px;line-height:1.7;">이 글은 2026년 12월 21일 기준 공개된 국토교통부 실거래가 공개시스템 자료와 에너지경제신문·주택경제신문(케이홈서치)의 12월 분석을 바탕으로 정리했습니다.</p><p style="font-size:15px;line-height:1.7;"><b>① 강남권 하락 vs 비강남권 신고가 ② 경기도 주요 지역 12월 신고가 흐름 ③ 양극화를 키운 주담대 한도와 토지거래허가구역 변수</b>를 순서대로 살펴봅니다.</p><p style="font-size:15px;line-height:1.7;">실거래 신고는 계약 후 30일 안에 해야 하므로 최근 계약분은 아직 공개 시스템에 반영되지 않았을 수 있습니다.</p><p style="font-size:15px;line-height:1.7;">아래 수치는 모두 12월 21일 기준 공개된 실제 거래와 정책 발표 내용만 담았습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="background-color:#eef7ff;border:1px solid #7dd3fc;"><p style="font-size:16px;line-height:1.5;color:#075985;"><b>✅ 핵심 3줄 요약</b></p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>1)</b> 서울 아파트 매매가격은 12월 둘째 주(14일 기준) 전주 대비 <b>-0.10%</b>로 3주 연속 하락했습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">직전 주 -0.05%의 두 배 낙폭입니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">송파(-0.76%)·강남(-0.45%)·서초(-0.27%)는 내렸고, 노원(+0.09%)·도봉(+0.08%)·강북(+0.03%)은 올랐습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>2)</b> 강남권에서는 압구정 미성2차(47억 5,000만 원, 고점 대비 -15억 원)와 반포 래미안원베일리(53억 5,000만 원, -18억 5,000만 원) 등 고점 대비 16~30% 낮은 거래가 나왔습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">반대로 영등포 문래동, 노원 상계동, 성북 하월곡동과 용인 수지·성남 분당·광명에서는 신고가 거래가 이어졌습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>3)</b> 주담대 한도는 시가 15억 원 이하 최대 <b>6억 원</b>, 15억 초과~25억 이하 <b>4억 원</b>, 25억 초과 <b>2억 원</b>(LTV 40%)입니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">토지거래허가구역은 서울 25개 구 전역과 경기 12곳에서 <b>2027년 6월 30일까지</b> 6개월 연장됐습니다.</p></td></tr></tbody></table><p style="font-size:15px;line-height:1.7;"><br></p><!-- 상단 요약 리포트 카드: summary-card-01.png (1080×760) — 이 위치에 사진 첨부 --><p style="text-align:center;"><img src="summary-card-01.png" alt="2026년 12월 서울·경기 아파트 실거래가 요약 리포트" style="width:100%;max-width:100%;height:auto;border-radius:8px;"></p><p style="font-size:13px;line-height:1.5;color:#4b5563;text-align:center;">▲ 단무지 · 2026년 12월 서울·경기 아파트 실거래가 요약 리포트</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:19px;line-height:1.5;"><b>1. 서울 아파트 시장 — -0.10% 3주 연속 하락, 강남권 vs 비강남권 정반대</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">한국부동산원이 12월 14일 기준으로 집계한 12월 둘째 주 서울 아파트 매매가격은 전주 대비 <b>-0.10%</b>를 기록했습니다.</p><p style="font-size:15px;line-height:1.7;">3주 연속 하락이며, 직전 주(-0.05%)의 두 배 낙폭입니다.</p><p style="font-size:15px;line-height:1.7;">자치구별로는 송파구가 -0.76%로 가장 크게 내렸고 강남구 -0.45%, 서초구 -0.27%가 뒤를 이었습니다.</p><p style="font-size:15px;line-height:1.7;">반면 노원구 +0.09%, 도봉구 +0.08%, 강북구 +0.03%는 상승을 유지했습니다.</p><p style="font-size:15px;line-height:1.7;">국토교통부 실거래가 공개시스템에서 계약일 이전 3년 최고가와 비교해 보면 강남권의 하락 폭은 더 선명합니다.</p><p style="font-size:15px;line-height:1.7;">강남구 압구정동 미성2차 118.63㎡(9층)는 12월 17일 <b>47억 5,000만 원</b>에 거래돼 3월 최고가 62억 5,000만 원보다 <b>15억 원(-24.0%)</b> 낮았습니다.</p><p style="font-size:15px;line-height:1.7;">대치동 은마아파트 84.43㎡(8층)는 12월 2일 <b>33억 2,000만 원</b>으로 지난해 10월 고점 대비 9억 9,000만 원(-23.0%) 하락했습니다.</p><p style="font-size:15px;line-height:1.7;">서초구 반포동 래미안원베일리 84.98㎡(8층)는 11월 24일 <b>53억 5,000만 원</b>으로 지난해 6월 최고가 72억 원보다 18억 5,000만 원(-25.7%) 내렸고, 같은 날 9층은 66억 9,000만 원에 거래돼 층별 가격 차이를 보여줬습니다.</p><p style="font-size:15px;line-height:1.7;">잠원동 신반포27차 53.46㎡(12층)는 12월 4일 <b>22억 3,000만 원</b>(지난해 11월 32억 원 대비 -9억 7,000만 원, -30.3%)에 거래됐습니다.</p><p style="font-size:15px;line-height:1.7;">송파구 잠실동 리센츠 84.99㎡(21층)는 11월 28일 <b>31억 원</b>(7월 최고가 대비 -5억 9,500만 원, -16.1%)을 기록했습니다.</p><p style="font-size:15px;line-height:1.7;">반대로 비강남권에서는 신고가 거래가 이어졌습니다.</p><p style="font-size:15px;line-height:1.7;">영등포구 문래동6가 현대6차 50.55㎡(10층)는 11월 28일 <b>10억 원</b>(+6,000만 원, +6.4%)으로 신고가를 썼고, 문래동2가 남성아파트 47.3㎡(13층)는 12월 9일 <b>10억 5,000만 원</b>(+6,400만 원, +6.5%)에 거래됐습니다.</p><p style="font-size:15px;line-height:1.7;">도봉구 도봉동 럭키아파트 84.86㎡(7층)는 12월 14일 <b>6억 6,000만 원</b>(+3,000만 원, +4.8%), 노원구 상계동 포레나노원 59.94㎡(7층)는 12월 9일 <b>11억 9,000만 원</b>(+1억 6,000만 원, +15.5%), 성북구 하월곡동 월곡두산위브 84.77㎡(6층)는 12월 14일 <b>11억 1,500만 원</b>(+1억 3,000만 원, +13.2%)으로 거래됐습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>표 1. 강남권 하락 vs 비강남권 신고가 대표 단지 비교 (계약일 이전 3년 최고가 기준)</b></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:11%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>구분</b></p></td><td style="width:32%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>단지 (지역·면적·층)</b></p></td><td style="width:13%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>계약일</b></p></td><td style="width:44%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>실거래가 (고점 대비 / 신고가 폭)</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">하락</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">강남구 압구정동 미성2차<br>118.63㎡ (9층)</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 17일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>47억 5,000만 원</b><br>(3월 최고가 62억 5,000만 원 대비 -15억 원, -24.0%)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">하락</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">강남구 대치동 은마아파트<br>84.43㎡ (8층)</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 2일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>33억 2,000만 원</b><br>(지난해 10월 최고가 대비 -9억 9,000만 원, -23.0%)</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">하락</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">서초구 반포동 래미안원베일리<br>84.98㎡ (8층)</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">11월 24일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>53억 5,000만 원</b><br>(지난해 6월 최고가 72억 원 대비 -18억 5,000만 원, -25.7%)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">하락</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">서초구 잠원동 신반포27차<br>53.46㎡ (12층)</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 4일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>22억 3,000만 원</b><br>(지난해 11월 최고가 32억 원 대비 -9억 7,000만 원, -30.3%)</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">하락</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">송파구 잠실동 리센츠<br>84.99㎡ (21층)</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">11월 28일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>31억 원</b><br>(7월 최고가 대비 -5억 9,500만 원, -16.1%)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">신고가</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">영등포구 문래동6가 현대6차<br>50.55㎡ (10층)</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">11월 28일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>10억 원</b><br>(+6,000만 원, +6.4%)</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">신고가</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">영등포구 문래동2가 남성아파트<br>47.3㎡ (13층)</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 9일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>10억 5,000만 원</b><br>(+6,400만 원, +6.5%)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">신고가</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">도봉구 도봉동 럭키아파트<br>84.86㎡ (7층)</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 14일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>6억 6,000만 원</b><br>(+3,000만 원, +4.8%)</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">신고가</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">노원구 상계동 포레나노원<br>59.94㎡ (7층)</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 9일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>11억 9,000만 원</b><br>(+1억 6,000만 원, +15.5%)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">신고가</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">성북구 하월곡동 월곡두산위브<br>84.77㎡ (6층)</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 14일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>11억 1,500만 원</b><br>(+1억 3,000만 원, +13.2%)</p></td></tr></tbody></table><p style="font-size:13px;line-height:1.5;color:#4b5563;">※ 국토교통부 실거래가 공개시스템, 에너지경제신문 2026년 12월 21일 분석(한국부동산원 12월 14일 기준) 기준입니다.</p><p style="font-size:13px;line-height:1.5;color:#4b5563;">고점 대비 수치는 계약일 이전 3년 최고가와 비교한 값입니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:1%;background-color:#0284c7;border:none;vertical-align:top;"><p style="font-size:15px;line-height:1.5;"><br></p></td><td style="width:99%;background-color:#e8f4fd;border:none;"><p style="font-size:16px;line-height:1.5;color:#075985;"><b>💡 꿀팁 — 내 집 시세, 실거래가로 확인하는 3단계</b></p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>국토교통부 실거래가 공개시스템</b>에서 단지명과 계약일을 조회하면 실제 신고된 가격과 층·면적을 함께 볼 수 있습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">같은 단지라도 면적과 층에 따라 가격 차이가 크므로 한 건만 보고 시세를 판단하지 마세요.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>계약 후 30일 안에 신고</b>해야 하므로 최근 계약은 아직 목록에 없을 수 있습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">해제된 거래도 표시되니 실거래가 옆의 해제 여부를 꼭 확인하세요.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>고점 대비 하락률</b>은 계약일 이전 3년 최고가와 비교한 값입니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">지금 시세가 고점보다 얼마나 내렸는지 볼 때는 같은 단지·같은 면적을 기준으로 비교하세요.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>신고가 여부</b>는 직전 거래나 최고가와 비교해 나온 값이므로, 거래 한 건보다 최근 몇 달간 같은 단지의 흐름을 함께 보는 것이 안전합니다.</p></td></tr></tbody></table><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:19px;line-height:1.5;"><b>2. 경기도 주요 지역 — 용인 수지 신고가율 59.4%, 분당·광명·안양·수원도 신고가</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">경기도에서는 용인 수지구의 신고가 비중이 눈에 띕니다.</p><p style="font-size:15px;line-height:1.7;">국토교통부 실거래가와 주택경제신문·케이홈서치의 12월 분석에 따르면, 10월부터 12월 11일까지 용인 수지구 거래 919건 가운데 <b>59.4%(546건)</b>가 신고가였습니다.</p><p style="font-size:15px;line-height:1.7;">12월 계약분만 보면 신고가 비중이 <b>73.2%</b>로 더 높아집니다.</p><p style="font-size:15px;line-height:1.7;">단지별로는 성복역롯데캐슬골드타운 84㎡가 <b>19억 원</b>에 거래됐고, 래미안수지이스트파크 99㎡는 12월 5일 <b>15억 9,000만 원</b>, 신정마을주공1 59.39㎡는 12월 5일 <b>13억 5,000만 원</b>에 팔렸습니다.</p><p style="font-size:15px;line-height:1.7;">성남 분당구에서는 동양정자파라곤(3단지) 146.37㎡가 12월 1일 <b>21억 8,000만 원</b>(+2억 원), 서현동 시범삼성 60㎡가 12월 1일 <b>18억 5,000만 원</b>에 거래됐습니다.</p><p style="font-size:15px;line-height:1.7;">광명시에서는 광명역센트럴자이 84㎡가 12월 4일 <b>16억 3,500만 원</b>, 광명제일풍경채 59.99㎡가 12월 12일 <b>8억 2,100만 원</b>(+1억 9,100만 원)을 기록했습니다.</p><p style="font-size:15px;line-height:1.7;">안양 동안구 한가람(두산) 59.97㎡는 <b>10억 6,000만 원</b>, 수원 장안구 화서역 우방 센트럴파크 59.98㎡는 12월 11일 <b>8억 1,500만 원</b>, 영통구 마젤란21 84.72㎡는 12월 10일 <b>6억 2,500만 원</b>에 거래됐습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>표 2. 경기도 주요 지역 12월 실거래 신고가 사례</b></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:16%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>지역</b></p></td><td style="width:38%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>단지 (면적)</b></p></td><td style="width:14%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>계약일</b></p></td><td style="width:32%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>실거래가 (변동)</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">용인 수지구</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">성복역롯데캐슬골드타운 84㎡</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>19억 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">용인 수지구</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">래미안수지이스트파크 99㎡</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 5일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>15억 9,000만 원</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">용인 수지구</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">신정마을주공1 59.39㎡</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 5일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>13억 5,000만 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">성남 분당구</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">동양정자파라곤(3단지) 146.37㎡</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 1일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>21억 8,000만 원</b><br>(+2억 원)</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">성남 분당구</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">서현동 시범삼성 60㎡</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 1일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>18억 5,000만 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">광명시</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">광명역센트럴자이 84㎡</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 4일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>16억 3,500만 원</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">광명시</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">광명제일풍경채 59.99㎡</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 12일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>8억 2,100만 원</b><br>(+1억 9,100만 원)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">안양 동안구</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">한가람(두산) 59.97㎡</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>10억 6,000만 원</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">수원 장안구</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">화서역 우방 센트럴파크 59.98㎡</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 11일</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>8억 1,500만 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">수원 영통구</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">마젤란21 84.72㎡</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">12월 10일</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>6억 2,500만 원</b></p></td></tr></tbody></table><p style="font-size:13px;line-height:1.5;color:#4b5563;">※ 국토교통부 실거래가 공개시스템, 주택경제신문·케이홈서치 12월 분석 기준입니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><!-- 본문 실사 이미지: sub-01.png (1344×756) — 이 위치에 사진 첨부 --><p style="text-align:center;"><img src="sub-01.png" alt="수도권 신축 아파트 단지" style="width:100%;max-width:100%;height:auto;border-radius:8px;"></p><p style="font-size:13px;line-height:1.5;color:#4b5563;text-align:center;">▲ 수도권 신축 아파트 단지 (자료 이미지)</p><p style="font-size:15px;line-height:1.7;"><br></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:1%;background-color:#0284c7;border:none;vertical-align:top;"><p style="font-size:15px;line-height:1.5;"><br></p></td><td style="width:99%;background-color:#e8f4fd;border:none;"><p style="font-size:16px;line-height:1.5;color:#075985;"><b>💡 꿀팁 — 15억 원 이하라면 대출 한도부터 계산하세요</b></p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>주담대 한도는 시가 구간에 따라 달라집니다.</b></p><p style="font-size:15px;line-height:1.7;color:#1f2937;">수도권·규제지역에서는 LTV 40%를 적용해 시가 15억 원 이하는 최대 6억 원, 15억 초과~25억 이하는 최대 4억 원, 25억 초과는 최대 2억 원까지만 빌릴 수 있습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>15억 원 이하 중저가 구간에 실수요 매수세가 집중되는 이유</b>입니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">시가가 15억 원을 넘으면 한도가 6억 원에서 4억 원으로, 25억 원을 넘으면 2억 원으로 줄어드는 만큼 취득가와 시가를 나눠서 확인하세요.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>토지거래허가구역</b>은 서울 25개 구 전역과 경기 12곳입니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">이 지역에서는 2년 실거주 의무가 유지되고, 세입자가 있는 경우 기존 임대차 만료까지 실거주를 미뤄 주는 유예 제도가 적용됩니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;"><b>유예 신청 기한은 2027년 말까지</b>로 1년 연장하는 입법예고가 진행됐습니다.</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">2027년 6월 30일 이후 추가 연장·해제 여부는 아직 확정되지 않았으니 자금 계획을 세울 때 참고하세요.</p></td></tr></tbody></table><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:19px;line-height:1.5;"><b>3. 양극화 원인과 정책 변수 — 주담대 한도 차등 · 토허제 6개월 연장</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">강남권 하락과 비강남권 신고가가 동시에 나타난 배경에는 <b>주담대 한도 차등 규제</b>가 있습니다.</p><p style="font-size:15px;line-height:1.7;">수도권·규제지역 주택담보대출은 시가 15억 원 이하 최대 <b>6억 원</b>, 15억 초과~25억 이하 최대 <b>4억 원</b>, 25억 초과 최대 <b>2억 원</b>으로 한도가 차등 적용됩니다.</p><p style="font-size:15px;line-height:1.7;">LTV 40%가 함께 적용돼 고가 구간일수록 자기자본 비중이 커지고, 이 때문에 15억 원 이하 중저가 구간으로 실수요 매수세가 집중되는 흐름이 나타났습니다.</p><p style="font-size:15px;line-height:1.7;"><b>토지거래허가구역 6개월 연장</b>도 주요 정책 변수입니다.</p><p style="font-size:15px;line-height:1.7;">국토교통부는 12월 18일 발표에서 서울 25개 구 전역과 경기 12곳(성남 분당·수정·중원구, 용인 수지구, 수원 영통·팔달·장안구, 안양 동안구, 과천·광명·의왕·하남시)의 토지거래허가구역을 <b>2027년 6월 30일까지</b> 6개월 연장했습니다.</p><p style="font-size:15px;line-height:1.7;">2년 실거주 의무는 그대로 유지되며, 세입자가 있는 경우 기존 임대차 계약이 만료될 때까지 실거주를 미뤄 주는 유예 제도의 신청 기한을 2027년 말까지 1년 연장하는 내용도 입법예고됐습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>표 3. 시가 구간별 주담대 한도 및 토지거래허가구역 요약</b></p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:20%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>구분</b></p></td><td style="width:32%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>대상</b></p></td><td style="width:48%;background-color:#e8f4fd;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;color:#075985;text-align:center;"><b>한도·내용</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">주담대 한도</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">시가 15억 원 이하</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">최대 <b>6억 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">주담대 한도</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">시가 15억 원 초과~25억 원 이하</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">최대 <b>4억 원</b></p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">주담대 한도</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">시가 25억 원 초과</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">최대 <b>2억 원</b></p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">적용 조건</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">수도권·규제지역</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>LTV 40%</b> 적용</p></td></tr><tr><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">토지거래허가구역</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">서울 25개 구 전역 + 경기 12곳</p></td><td style="background-color:#ffffff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>2027년 6월 30일까지</b> 6개월 연장<br>(12월 18일 국토교통부 발표)</p></td></tr><tr><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;text-align:center;">실거주 의무</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;">토지거래허가구역 취득 주택</p></td><td style="background-color:#f8fbff;border:1px solid #bfdbfe;"><p style="font-size:13px;line-height:1.5;"><b>2년 실거주 의무 유지</b><br>(세입자가 있으면 기존 임대차 만료까지 유예 신청, 기한 2027년 말까지 1년 연장 입법예고)</p></td></tr></tbody></table><p style="font-size:13px;line-height:1.5;color:#4b5563;">※ 국토교통부 2026년 12월 18일 발표, 국토교통부 실거래가 공개시스템·에너지경제신문 분석 기준입니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">정리하면, 지금 시장은 지역보다 가격대에 따라 움직임이 갈리고 있습니다.</p><p style="font-size:15px;line-height:1.7;">대출 한도가 2억~4억 원으로 줄어드는 고가 구간은 고점 대비 조정이 나타나는 반면, 15억 원 이하 중저가 구간으로 실수요가 몰리고 경기 주요 지역에서는 신고가 거래가 이어지고 있습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:19px;line-height:1.5;"><b>4. 자주 묻는 질문</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>Q. 서울 아파트값이 3주 연속 하락했는데, 지금이 매수 적기인가요?</b></p><p style="font-size:15px;line-height:1.7;">시점을 단정하기는 어렵습니다.</p><p style="font-size:15px;line-height:1.7;">12월 둘째 주(14일 기준) 서울 매매가격은 전주 대비 -0.10%로 3주 연속 하락했지만, 노원·도봉·강북과 경기 남부에서는 신고가 거래가 나오고 있습니다.</p><p style="font-size:15px;line-height:1.7;">실거래 신고 기한이 계약 후 30일이라 최근 계약분이 아직 반영되지 않을 수 있으므로, 국토교통부 실거래가 공개시스템에서 최신 계약을 직접 확인하는 것이 좋습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>Q. 강남 아파트는 왜 고점보다 15억 원 넘게 떨어졌나요?</b></p><p style="font-size:15px;line-height:1.7;">국토교통부 실거래가 공개시스템 기준으로 계약일 이전 3년 최고가와 비교한 개별 계약 사례입니다.</p><p style="font-size:15px;line-height:1.7;">압구정동 미성2차 118.63㎡(9층)는 12월 17일 47억 5,000만 원에 거래돼 3월 최고가 62억 5,000만 원보다 15억 원(-24.0%) 낮았습니다.</p><p style="font-size:15px;line-height:1.7;">반포동 래미안원베일리는 같은 날 8층 53억 5,000만 원, 9층 66억 9,000만 원으로 층에 따라 13억 원 이상 차이가 났습니다.</p><p style="font-size:15px;line-height:1.7;">시가 25억 원 초과 구간은 주담대 한도가 최대 2억 원(LTV 40%)으로 줄어드는 점도 고가 구간 거래에 부담으로 작용합니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:16px;line-height:1.5;color:#075985;"><b>Q. 토지거래허가구역과 대출 한도는 2027년에 어떻게 되나요?</b></p><p style="font-size:15px;line-height:1.7;">토지거래허가구역은 12월 18일 국토교통부 발표로 서울 25개 구 전역과 경기 12곳에서 2027년 6월 30일까지 6개월 연장됐습니다.</p><p style="font-size:15px;line-height:1.7;">2년 실거주 의무는 유지되고, 세입자가 있는 경우 실거주 유예 신청 기한을 2027년 말까지 1년 연장하는 입법예고가 진행됐습니다.</p><p style="font-size:15px;line-height:1.7;">주담대 한도는 수도권·규제지역에서 시가 15억 원 이하 최대 6억 원, 15억 초과~25억 이하 최대 4억 원, 25억 초과 최대 2억 원(LTV 40%)이 적용됩니다.</p><p style="font-size:15px;line-height:1.7;">2027년 6월 30일 이후 추가 연장이나 해제 여부는 이번 발표에 담기지 않았습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:19px;line-height:1.5;"><b>5. 계약 전 최종 체크리스트</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;">계약서에 서명하기 전에 아래 여섯 가지를 순서대로 확인하세요.</p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="width:1%;background-color:#0284c7;border:none;vertical-align:top;"><p style="font-size:15px;line-height:1.5;"><br></p></td><td style="width:99%;background-color:#f0f9ff;border:none;"><p style="font-size:16px;line-height:1.5;color:#075985;"><b>✅ 계약 전 최종 체크리스트</b></p><p style="font-size:15px;line-height:1.7;color:#1f2937;">① 내 집·관심 단지의 최근 실거래를 국토교통부 실거래가 공개시스템에서 계약일·층·면적까지 확인</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">② 계약 후 30일 신고 기한과 해제 여부 확인</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">③ 시가 구간별 주담대 한도 계산 — 15억 원 이하 최대 6억 원 · 15억 초과~25억 이하 최대 4억 원 · 25억 초과 최대 2억 원 (LTV 40%)</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">④ 토지거래허가구역 여부 확인 — 서울 25개 구 전역 + 경기 12곳, 2027년 6월 30일까지 6개월 연장</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">⑤ 토지거래허가구역 취득 시 2년 실거주 의무 확인 (세입자가 있으면 실거주 유예 신청 기한 2027년 말까지)</p><p style="font-size:15px;line-height:1.7;color:#1f2937;">⑥ 고점 대비 하락률은 계약일 이전 3년 최고가 기준, 같은 단지·같은 면적으로 비교</p><p style="font-size:13px;line-height:1.6;color:#4b5563;">단무지 · 부동산 실거래 리포트 | 2026년 12월 21일 기준</p></td></tr></tbody></table><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:13px;line-height:1.6;color:#4b5563;">출처: 국토교통부 실거래가 공개시스템 · 한국부동산원 · 에너지경제신문 · 주택경제신문(케이홈서치)</p><p style="font-size:13px;line-height:1.6;color:#4b5563;">※ 본 글은 2026년 12월 21일 기준 공개된 실거래가 및 정책 발표를 바탕으로 정리했으며, 실거래 신고 기한(계약 후 30일)과 해제 여부에 따라 수치가 달라질 수 있습니다.</p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:15px;line-height:1.7;"><b>궁금한 점은 댓글로 남겨 주세요. 도움이 됐다면 공감 꾹 눌러 주시면 다음 실거래 리포트 준비에 큰 힘이 됩니다 :)</b></p><p style="font-size:15px;line-height:1.7;"><br></p><p style="font-size:14px;line-height:1.7;color:#0284c7;">#아파트실거래가 #서울부동산 #경기도아파트 #신고가단지 #강남아파트하락 #토지거래허가구역</p><p style="font-size:15px;line-height:1.7;"><br></p><!-- 📌 함께 읽으면 좋은 글 — 이 블로그의 첫 글이므로 아직 비워 둡니다. 다음 리포트부터 이전 글 링크를 연결하세요. --><!-- 함께 읽으면 좋은 글: 이 블로그(yyyhhhkkk22) 첫 글이라 아직 비워 둠. 다음 리포트부터 이전 글 링크를 이 자리에 추가하세요. -->
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var COPY = {
+    category: "부동산 실거래 현황",
+    title: "서울 경기 아파트 실거래가 양극화 총정리 (강남 하락 vs 영등포 노원 용인 수지 신고가)",
+    tags: "아파트실거래가, 서울부동산, 경기도아파트, 신고가단지, 강남아파트하락, 토지거래허가구역"
+  };
+  var MSG_BODY = '✅ 본문이 복사되었습니다! 네이버 글쓰기 창에서 Ctrl+V 하세요.';
+  var postEl = document.getElementById('post');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3400);
+  }
+
+  function flashDone(btn) {
+    if (!btn) return;
+    var original = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', original);
+    btn.textContent = '✅ 복사 완료!';
+    btn.classList.add('is-done');
+    setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove('is-done');
+    }, 1800);
+  }
+
+  function legacyCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+        return legacyCopyText(text);
+      });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+
+  // 복사용 HTML: 이미지 경로를 배포 URL 기준 절대 경로로 바꿔 둔다.
+  function buildCopyHtml() {
+    var clone = postEl.cloneNode(true);
+    var imgs = clone.querySelectorAll('img[src]');
+    for (var i = 0; i < imgs.length; i++) {
+      try {
+        imgs[i].setAttribute('src', new URL(imgs[i].getAttribute('src'), location.href).href);
+      } catch (e) {}
+    }
+    return clone.innerHTML;
+  }
+
+  // 폴백: Range/Selection 으로 #post 전체를 선택해 execCommand('copy')
+  function fallbackRichCopy() {
+    var ok = false;
+    try {
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      var range = document.createRange();
+      range.selectNodeContents(postEl);
+      sel.addRange(range);
+      ok = document.execCommand('copy');
+      sel.removeAllRanges();
+    } catch (e) { ok = false; }
+    return ok;
+  }
+
+  function copyBody() {
+    var html = buildCopyHtml();
+    var plain = postEl.innerText.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+
+    function done(ok) {
+      if (ok) {
+        toast(MSG_BODY);
+      } else {
+        toast('❌ 복사에 실패했습니다. 미리보기 본문을 드래그해서 Ctrl+C 해 주세요.');
+      }
+    }
+
+    if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+      var item;
+      try {
+        item = new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        });
+      } catch (e) {
+        done(fallbackRichCopy());
+        return;
+      }
+      navigator.clipboard.write([item]).then(function () {
+        done(true);
+      }, function (err) {
+        console.warn('ClipboardItem 복사 실패 → execCommand 폴백:', err);
+        done(fallbackRichCopy());
+      });
+      return;
+    }
+    done(fallbackRichCopy());
+  }
+
+  document.getElementById('copyBody').addEventListener('click', copyBody);
+
+  var plainButtons = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < plainButtons.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-copy');
+        var labels = { category: '카테고리', title: '제목', tags: '태그' };
+        copyText(COPY[key]).then(function (ok) {
+          if (ok) {
+            toast('✅ ' + labels[key] + '가 복사되었습니다!');
+            flashDone(btn);
+          } else {
+            toast('❌ 복사에 실패했습니다. 직접 드래그해서 Ctrl+C 해 주세요.');
+          }
+        });
+      });
+    })(plainButtons[i]);
+  }
+})();
+</script>
+</body>
+</html>
