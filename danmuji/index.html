@@ -331,10 +331,10 @@
     (function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-copy');
-        var labels = { category: '카테고리', title: '제목', tags: '태그' };
+        var labels = { category: '카테고리가', title: '제목이', tags: '태그가' };
         copyText(COPY[key]).then(function (ok) {
           if (ok) {
-            toast('✅ ' + labels[key] + '가 복사되었습니다!');
+            toast('✅ ' + labels[key] + ' 복사되었습니다!');
             flashDone(btn);
           } else {
             toast('❌ 복사에 실패했습니다. 직접 드래그해서 Ctrl+C 해 주세요.');
