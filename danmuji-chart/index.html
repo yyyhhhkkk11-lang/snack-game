@@ -111,7 +111,7 @@
   .cmp-min{background:linear-gradient(180deg,#F4F7FC 0%,#FBFDFF 100%)}
   .cmp-max{position:relative;background:linear-gradient(180deg,#FCF7F2 0%,#FFFDFA 100%)}
   .cmp-max::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;
-    background:linear-gradient(180deg,rgba(210,218,209,0),#D7DFD6 22%,#D7DFD6 78%,rgba(210,218,209,0))}
+    background:linear-gradient(180deg,rgba(198,210,199,0),#C4D0C6 22%,#C4D0C6 78%,rgba(198,210,199,0))}
   .cmp-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
     letter-spacing:-.1px;line-height:1.3}
   .cmp-min .cmp-label{color:#11382E}
@@ -784,7 +784,7 @@
     $('kpiMaxDelta').innerHTML=deltaBadge('max',maxRec);
 
     function metaLine(apt, area, floor){
-      return esc(apt)+'&nbsp;· <span class="nw">'+esc(area)+'</span>&nbsp;· <span class="nw">'+floor+'층</span>';
+      return esc(apt)+'&nbsp;· <span class="nw">'+esc(area)+'&nbsp;· '+floor+'층</span>';
     }
     function deltaBadge(kind, rec){
       var kindKo=kind==='min'?'최저':'최고';
