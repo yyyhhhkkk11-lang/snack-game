@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>단무지 실거래가 | 수원시 장안구 정자동 아파트 시세</title>
-<meta name="description" content="수원시 장안구 정자동 아파트 실거래가. 평형별 최저가·최고가와 층, 계약일을 연월·단지·평형 필터로 확인해 보세요.">
+<title>단무지 실거래가 | 수원시 주요 동 아파트 시세</title>
+<meta name="description" content="수원시 장안구 정자동·천천동, 팔달구 화서동 아파트 실거래가. 평형별 최저가·최고가와 층, 계약일을 연월·단지·평형 필터로 확인해 보세요.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#11382E">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2311382E'/><path d='M20 46V18h11c8 0 13 4.6 13 11.5S39 41 31 41h-5v5h-6zm6-11h5c4.2 0 6.8-2 6.8-5.5S35.2 24 31 24h-5z' fill='%23D6AE54'/></svg>">
@@ -186,6 +186,7 @@
   .deal-row:first-child{border-top:0;padding-top:12px}
   .deal-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px}
   .ym-badge{font-size:11px;font-weight:800;color:#7A5A14;background:#FBF3DD;border-radius:7px;padding:3px 7px;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+  .dong-tag{font-size:11px;font-weight:700;color:#5E5A4D;background:#F1EDE0;border-radius:999px;padding:2.5px 8px;white-space:nowrap}
   .apt-name{font-size:15px;font-weight:800;color:#1E2B26;letter-spacing:-.35px;word-break:keep-all}
   .area-tag{font-size:11.5px;font-weight:700;color:#1F5A48;background:#EAF2EE;border-radius:999px;padding:2.5px 8px;white-space:nowrap}
   .cnt-tag{font-size:11px;font-weight:700;color:#8A8474;white-space:nowrap;margin-left:auto}
@@ -257,10 +258,11 @@
     h1{font-size:29px}
     .deal-row{display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:18px;align-items:start}
     .deal-head{align-content:start;align-items:flex-start;padding-top:2px}
-    .deal-head .apt-name{flex:1 0 100%;font-size:15.5px;order:2}
+    .deal-head .apt-name{flex:1 0 100%;font-size:15.5px;order:3}
     .deal-head .ym-badge{order:1}
-    .deal-head .area-tag{order:3}
-    .deal-head .cnt-tag{order:4;margin-left:0}
+    .deal-head .dong-tag{order:2}
+    .deal-head .area-tag{order:4}
+    .deal-head .cnt-tag{order:5;margin-left:0}
     .deal-prices{margin-top:0}
     .range{grid-column:2;margin-top:9px}
   }
@@ -334,7 +336,7 @@
 <main class="wrap">
   <section class="hero" aria-live="polite">
     <div class="crumb" id="crumb"></div>
-    <h1 id="pageTitle">수원시 장안구 정자동 아파트 시세, 최근 실거래가</h1>
+    <h1 id="pageTitle">수원시 주요 동 아파트 시세, 최근 실거래가</h1>
     <p class="desc" id="pageDesc"></p>
   </section>
 
@@ -416,7 +418,7 @@
       <ol class="steps">
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
-          <div class="step-body">상단 검색창에 <b>지역(동)·아파트명</b>을 입력하거나 <code>검색</code> 버튼을 누릅니다.<span class="step-ex">예: <code>정자동</code> <code>푸르지오</code> <code>SK</code></span></div>
+          <div class="step-body">상단 검색창에 <b>지역(동)·아파트명</b>을 입력하거나 <code>검색</code> 버튼을 누릅니다.<span class="step-ex">예: <code>천천동</code> <code>화서동</code> <code>정자동</code> <code>푸르지오</code></span></div>
         </li>
         <li class="step">
           <span class="step-num" aria-hidden="true">2</span>
@@ -435,7 +437,7 @@
         <li><b>출처</b>: 국토교통부 실거래가 공개시스템 (apt-info 집계 기준)</li>
         <li><b>직거래 제외</b>: 시세 왜곡 방지를 위해 직거래는 집계에서 제외했습니다.</li>
         <li><b>신고기한 반영</b>: 부동산 거래 신고기한(30일) 이내의 최근 월 거래는 추후 반영되며, 거래 건수가 적을 수 있습니다.</li>
-        <li><b>면적대 통합 비교</b>: 경계 반올림으로 갈라진 평형은 하나로 묶었습니다. (<code>84·85㎡ → 84㎡</code>, <code>59·60㎡ → 59㎡</code>, <code>72~77㎡ → 74㎡</code>, <code>48~50㎡ → 49㎡</code>, <code>99~101㎡ → 99㎡</code>) 각 카드에는 원래 소수점 면적이 그대로 표시됩니다.</li>
+        <li><b>면적대 통합 비교</b>: 경계 반올림으로 갈라진 평형은 하나로 묶었습니다. (<code>83~85㎡ → 84㎡</code>, <code>58~60㎡ → 59㎡</code>, <code>72~77㎡ → 74㎡</code>, <code>47.5~50.5㎡ → 49㎡</code>, <code>99~101㎡ → 99㎡</code>, <code>112~117㎡ → 114㎡</code>) 각 카드에는 원래 소수점 면적이 그대로 표시됩니다.</li>
         <li><b>단일 거래 표기</b>: 해당 월 거래가 1건뿐인 경우 <code>단일 거래 (1건)</code> 배지로 표시합니다.</li>
       </ul>
       <div class="guide-warn"><b>투자 유의</b> · 참고용 시세 자료이며, 실제 거래·대출 결정 시에는 국토교통부 공식 시스템과 등기부등본을 반드시 확인하세요.</div>
@@ -445,7 +447,7 @@
   <footer class="footer">
     <div class="brand-badge"><span class="badge-dot" aria-hidden="true"></span>단무지 · 부동산 실거래 리포트</div>
     <p class="src">출처: 국토교통부 실거래가 공개시스템 집계(apt-info.com 2026-12-22 기준) · 신고기한 30일 이내 거래는 추후 반영 · 해제 거래 제외 · 향후 국토부 공공데이터 API 연동 시 자동 갱신 가능</p>
-    <p class="note" id="footerNote">※ 직거래 2건은 시세 왜곡을 막기 위해 최저·최고 집계에서 제외했어요. 평형은 전용면적을 같은 면적대로 묶은 그룹이며(예: 84.35~84.98㎡ → 전용 84㎡, 59.66~59.98㎡ → 전용 59㎡), 각 거래의 정확한 전용면적을 함께 표시합니다.</p>
+    <p class="note" id="footerNote">※ 직거래 2건은 시세 왜곡을 막기 위해 최저·최고 집계에서 제외했어요. 평형은 전용면적을 같은 면적대로 묶은 그룹이며(예: 83.4~85.0㎡ → 전용 84㎡, 59.41~59.99㎡ → 전용 59㎡, 112~117㎡ → 전용 114㎡), 각 거래의 정확한 전용면적을 함께 표시합니다.</p>
   </footer>
 </main>
 
@@ -494,10 +496,31 @@
     var ym=y+'-'+(m<10?'0':'')+m;
     return YPATH[ym+'|'+r.apt_id+'|'+r.area_group]||null;
   }
-  function region(){ return DATA.regions.filter(function(x){ return x.id===state.regionId; })[0]; }
-  function complexes(){ return region().complexes; }
-  function complexById(id){ return complexes().filter(function(c){ return c.id===id; })[0]; }
-  function complexOrder(id){ for(var i=0;i<complexes().length;i++){ if(complexes()[i].id===id) return i; } return 99; }
+  function region(){ return DATA.regions.filter(function(x){ return x.id===state.regionId; })[0] || null; }
+  function activeRegions(){
+    if(state.regionId==='all') return DATA.regions;
+    var r=region(); return r?[r]:[];
+  }
+  function complexes(){
+    var out=[];
+    activeRegions().forEach(function(r){ r.complexes.forEach(function(c){ out.push(c); }); });
+    return out;
+  }
+  function complexById(id){
+    for(var i=0;i<DATA.regions.length;i++){
+      var cs=DATA.regions[i].complexes;
+      for(var j=0;j<cs.length;j++){ if(cs[j].id===id) return cs[j]; }
+    }
+    return null;
+  }
+  function complexDong(id){
+    for(var i=0;i<DATA.regions.length;i++){
+      var cs=DATA.regions[i].complexes;
+      for(var j=0;j<cs.length;j++){ if(cs[j].id===id) return DATA.regions[i].dong; }
+    }
+    return '';
+  }
+  function complexOrder(id){ var list=complexes(); for(var i=0;i<list.length;i++){ if(list[i].id===id) return i; } return 99; }
   function normQ(s){ return String(s||'').replace(/\s+/g,' ').trim().toLowerCase(); }
   function matchesQuery(r){
     if(!state.q) return true;
@@ -508,7 +531,10 @@
     return true;
   }
   function regionRecords(){
-    return DATA.records.filter(function(r){ return r.region_id===state.regionId && matchesQuery(r); });
+    return DATA.records.filter(function(r){
+      if(state.regionId!=='all' && r.region_id!==state.regionId) return false;
+      return matchesQuery(r);
+    });
   }
   function areaOptions(){
     var seen={}, list=[];
@@ -600,19 +626,21 @@
   }
   function refreshMenus(){
     // 지역
-    var regs=DATA.regions.map(function(r){ return {v:r.id, l:r.label}; });
+    var regs=[{v:'all', l:'전체 지역'}].concat(DATA.regions.map(function(r){ return {v:r.id, l:r.label}; }));
+    var totalComplexes=DATA.regions.reduce(function(a,r){ return a+r.complexes.length; }, 0);
     $('menu-loc').innerHTML=regs.map(function(o){
       var on=o.v===state.regionId;
+      var sub=o.v==='all' ? totalComplexes+'개 단지' : DATA.regions.filter(function(r){ return r.id===o.v; })[0].complexes.length+'개 단지';
       return '<button class="menu-item'+(on?' selected':'')+'" type="button" role="option" aria-selected="'+(on?'true':'false')+'" data-v="'+esc(o.v)+'">'
-        +'<span class="chk">'+(on?'✓':'')+'</span><span>'+esc(o.l)+'</span></button>';
-    }).join('')+'<div class="menu-note">다른 지역·동을 추가하면 data.json의 regions에 넣기만 하면 자동으로 여기에 나타나요.</div>';
+        +'<span class="chk">'+(on?'✓':'')+'</span><span>'+esc(o.l)+'</span><span class="mi-sub">'+esc(sub)+'</span></button>';
+    }).join('')+'<div class="menu-note">지역을 고르면 아래 아파트·연월·평형 필터가 이 동 기준으로 바뀌어요.</div>';
 
     // 아파트
     var aptOpts=[{v:'all', l:'전체 아파트'}].concat(complexes().map(function(c){ return {v:c.id, l:c.name}; }));
     renderMenu($('menu-apt'), aptOpts, function(v){ return v===state.apt; }, function(o){
       if(o.v==='all') return null;
       var n=regionRecords().filter(function(r){ return r.apt_id===o.v; }).length;
-      return n+'건';
+      return (state.regionId==='all' ? complexDong(o.v)+' · ' : '') + n+'건';
     });
 
     // 연월
@@ -681,14 +709,14 @@
     if(q===state.q && raw===state.qDisplay) return;
     state.q=q; state.qDisplay=raw; state.chartIdx=null;
     if(q){
-      // 지금 지역에 결과가 없고 다른 지역에 있으면 그 지역으로 자동 이동
-      if(!regionRecords().length){
-        for(var i=0;i<DATA.regions.length;i++){
-          var rid=DATA.regions[i].id;
-          if(DATA.records.some(function(r){ return r.region_id===rid && matchesQuery(r); })){
-            state.regionId=rid; state.apt='all'; state.area='all'; state.ym=DATA.meta.latest_month; break;
-          }
-        }
+      // 지금 고른 동에 결과가 없으면 3개 동 전체로 넓혀서 찾는다
+      if(state.regionId!=='all' && !DATA.records.some(function(r){ return r.region_id===state.regionId && matchesQuery(r); })){
+        state.regionId='all'; state.chartIdx=null;
+      }
+      // 선택된 아파트가 검색어와 무관하면 아파트 필터를 풀어 검색 결과를 보여 준다
+      if(state.apt!=='all'){
+        var aptName=complexById(state.apt)?complexById(state.apt).name:'';
+        if(normQ(aptName).indexOf(q)<0 && q.indexOf(normQ(aptName))<0) state.apt='all';
       }
       if(state.area!=='all'){
         var okArea=areaOptions().some(function(a){ return a.v===state.area; });
@@ -717,33 +745,42 @@
     var sq=state.qDisplay;
     var searchTxt=state.q?('‘'+sq+'’ 검색'):null;
 
-    $('locText').textContent=reg.label;
+    $('locText').textContent=reg?reg.label:'전체 지역';
     $('aptText').textContent=aptName||'전체 아파트';
     $('ymText').textContent=ymTxt;
     $('areaText').textContent=areaTxt;
 
     var cr=[];
-    cr.push(esc(reg.sigungu)); cr.push(esc(reg.dong));
+    if(reg){ cr.push(esc(reg.sigungu)); cr.push(esc(reg.dong)); }
+    else { cr.push(esc('수원시')); cr.push(esc('전체 지역')); }
     if(aptName) cr.push('<b>'+esc(aptName)+'</b>');
     if(searchTxt) cr.push('<b>'+esc(searchTxt)+'</b>');
     cr.push('<b>'+esc(ymTxt)+'</b>');
     if(state.area!=='all') cr.push('<b>'+esc(areaTxt)+'</b>');
     $('crumb').innerHTML=cr.join('<span class="c-chev" aria-hidden="true">›</span>');
 
-    var baseDesc;
+    var baseDesc, docTitle;
     if(aptName){
       $('pageTitle').textContent=aptName+' 시세, 최근 실거래가';
-      baseDesc=reg.dong+' '+aptName+'의 평형별 최저·최고 실거래가를 월별로 정리했어요. 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.';
+      baseDesc=(reg?reg.dong:complexDong(state.apt))+' '+aptName+'의 평형별 최저·최고 실거래가를 월별로 정리했어요. 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.';
+      docTitle=aptName+' 아파트 시세';
     } else if(searchTxt){
       $('pageTitle').textContent='‘'+sq+'’ 실거래가 검색 결과';
       baseDesc='‘'+sq+'’로 찾은 실거래가를 월별로 정리했어요. 검색창의 ×를 누르면 전체로 돌아가고, 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.';
-    } else {
+      docTitle='‘'+sq+'’ 실거래가 검색 결과';
+    } else if(reg){
       $('pageTitle').textContent=reg.sigungu+' '+reg.dong+' 아파트 시세, 최근 실거래가';
       baseDesc=reg.dong+' 아파트의 평형별 최저·최고 실거래가와 층, 계약일을 한곳에 모았어요. 위 검색창에서 지역·아파트명을 찾거나 연월과 평형을 바꿔 가며 확인해 보세요.';
+      docTitle=reg.sigungu+' '+reg.dong+' 아파트 시세';
+    } else {
+      $('pageTitle').textContent='수원시 주요 동 아파트 시세, 최근 실거래가';
+      baseDesc='수원시 장안구 정자동·천천동, 팔달구 화서동 아파트의 평형별 최저·최고 실거래가와 층, 계약일을 한곳에 모았어요. 위 검색창에서 지역·아파트명을 찾거나 연월과 평형을 바꿔 가며 확인해 보세요.';
+      docTitle='수원시 주요 동 아파트 시세';
     }
+    document.title='단무지 실거래가 | '+docTitle;
 
     var rows=filtered();
-    var cond='지금은 <b>'+esc(ymTxt)+'</b> · <b>'+esc(aptName||searchTxt||'전체 아파트')+'</b>'
+    var cond='지금은 '+(state.regionId==='all'?'<b>전체 지역</b> · ':'')+'<b>'+esc(ymTxt)+'</b> · <b>'+esc(aptName||searchTxt||'전체 아파트')+'</b>'
       +(aptName&&searchTxt?' · <b>'+esc(searchTxt)+'</b>':'')
       +' · <b>'+esc(areaTxt)+'</b> 기준 · '+rows.length+'건(단지·평형)';
     $('pageDesc').innerHTML=esc(baseDesc)+'<span class="cond">'+cond+'</span>';
@@ -764,11 +801,12 @@
       return;
     }
 
-    var aptSet={}, sumCount=0, singles=0;
-    rows.forEach(function(r){ aptSet[r.apt_id]=true; sumCount+=r.count; if(r.single) singles++; });
+    var aptSet={}, regSet={}, sumCount=0, singles=0;
+    rows.forEach(function(r){ aptSet[r.apt_id]=true; regSet[r.region_id]=true; sumCount+=r.count; if(r.single) singles++; });
     var aptN=Object.keys(aptSet).length;
+    var regN=Object.keys(regSet).length;
     $('kpiCount').textContent=rows.length+'개';
-    $('kpiCountSub').innerHTML='단지 '+aptN+'곳 · 총 거래 '+fmt(sumCount)+'건'+(singles?'<span class="line2">단일 거래 '+singles+'건 포함</span>':'');
+    $('kpiCountSub').innerHTML=(state.regionId==='all'?regN+'개 동 · ':'')+'단지 '+aptN+'곳 · 총 거래 '+fmt(sumCount)+'건'+(singles?'<span class="line2">단일 거래 '+singles+'건 포함</span>':'');
 
     var minRec=rows[0], maxRec=rows[0];
     rows.forEach(function(r){
@@ -777,14 +815,15 @@
     });
     var ymAll=state.ym==='all';
     $('kpiMin').textContent=minRec.min.price_label;
-    $('kpiMinSub').innerHTML=metaLine(minRec.apt, minRec.area_group, minRec.min.floor);
+    $('kpiMinSub').innerHTML=metaLine(minRec.apt, minRec.area_group, minRec.min.floor, minRec.dong);
     $('kpiMinDelta').innerHTML=deltaBadge('min',minRec);
     $('kpiMax').textContent=maxRec.max.price_label;
-    $('kpiMaxSub').innerHTML=metaLine(maxRec.apt, maxRec.area_group, maxRec.max.floor);
+    $('kpiMaxSub').innerHTML=metaLine(maxRec.apt, maxRec.area_group, maxRec.max.floor, maxRec.dong);
     $('kpiMaxDelta').innerHTML=deltaBadge('max',maxRec);
 
-    function metaLine(apt, area, floor){
-      return esc(apt)+'&nbsp;· <span class="nw">'+esc(area)+'&nbsp;· '+floor+'층</span>';
+    function metaLine(apt, area, floor, dong){
+      var nm=(state.regionId==='all'&&dong?esc(dong)+' ':'')+esc(apt);
+      return nm+'&nbsp;· <span class="nw">'+esc(area)+'&nbsp;· '+floor+'층</span>';
     }
     function deltaBadge(kind, rec){
       var kindKo=kind==='min'?'최저':'최고';
@@ -819,8 +858,8 @@
       });
       return {
         ym:ym,
-        min:{ price:lo.min.price_manwon, price_label:lo.min.price_label, floor:lo.min.floor, date:lo.min.date, area_m2:lo.min.area_m2, area_group:lo.area_group, apt:lo.apt },
-        max:{ price:hi.max.price_manwon, price_label:hi.max.price_label, floor:hi.max.floor, date:hi.max.date, area_m2:hi.max.area_m2, area_group:hi.area_group, apt:hi.apt },
+        min:{ price:lo.min.price_manwon, price_label:lo.min.price_label, floor:lo.min.floor, date:lo.min.date, area_m2:lo.min.area_m2, area_group:lo.area_group, apt:lo.apt, dong:lo.dong },
+        max:{ price:hi.max.price_manwon, price_label:hi.max.price_label, floor:hi.max.floor, date:hi.max.date, area_m2:hi.max.area_m2, area_group:hi.area_group, apt:hi.apt, dong:hi.dong },
         count:recs.reduce(function(a,r){ return a+r.count; }, 0),
         groups:recs.length,
         single:lo.min.price_manwon===hi.max.price_manwon
@@ -857,8 +896,9 @@
     }
     var aptName=state.apt==='all'?null:complexById(state.apt).name;
     var sq=state.qDisplay;
-    $('chartTitle').textContent=aptName ? aptName+' 월별 최저·최고 실거래' : (state.q ? '‘'+sq+'’ 검색 월별 최저·최고 실거래' : region().dong+' 월별 최저·최고 실거래');
-    $('chartSub').textContent=((state.q&&!aptName)?'‘'+sq+'’ 검색 · ':'')+(state.area==='all'?'전체 평형':'전체 평형 중 '+state.area)+' 기준 · 단위 만원';
+    var scopeDong=region()?region().dong:'전체 지역';
+    $('chartTitle').textContent=aptName ? aptName+' 월별 최저·최고 실거래' : (state.q ? '‘'+sq+'’ 검색 월별 최저·최고 실거래' : scopeDong+' 월별 최저·최고 실거래');
+    $('chartSub').textContent=((state.q&&!aptName)?'‘'+sq+'’ 검색 · ':'')+((state.regionId==='all'&&!aptName&&!state.q)?'3개 동 통합 · ':'')+(state.area==='all'?'전체 평형':'전체 평형 중 '+state.area)+' 기준 · 단위 만원';
     var monthsSorted=DATA.meta.months.slice().sort();
     $('chartRange').textContent=monthsSorted[0].replace('-','.')+' – '+monthsSorted[monthsSorted.length-1].replace('-','.');
 
@@ -955,7 +995,7 @@
     var svg=$('chart');
     svg.setAttribute('width', W); svg.setAttribute('height', H);
     svg.setAttribute('viewBox', '0 0 '+W+' '+H);
-    svg.setAttribute('aria-label', (aptName || (state.q ? '‘'+sq+'’ 검색' : region().dong))+' 월별 최저·최고 실거래가 추이');
+    svg.setAttribute('aria-label', (aptName || (state.q ? '‘'+sq+'’ 검색' : scopeDong))+' 월별 최저·최고 실거래가 추이');
     svg.innerHTML=out;
 
     // detail box
@@ -963,8 +1003,9 @@
     if(ad){
       var showApt=(state.apt==='all');
       var showArea=(state.area==='all');
-      var metaMin=(showApt?esc(ad.min.apt)+' · ':'')+(showArea?esc(ad.min.area_group)+' · ':'')+ad.min.floor+'층 · '+ad.min.area_m2+'㎡ · '+mdLabel(ad.min.date);
-      var metaMax=(showApt?esc(ad.max.apt)+' · ':'')+(showArea?esc(ad.max.area_group)+' · ':'')+ad.max.floor+'층 · '+ad.max.area_m2+'㎡ · '+mdLabel(ad.max.date);
+      var aptPre=function(d, apt){ return (state.regionId==='all'&&d?esc(d)+' ':'')+esc(apt)+' · '; };
+      var metaMin=(showApt?aptPre(ad.min.dong, ad.min.apt):'')+(showArea?esc(ad.min.area_group)+' · ':'')+ad.min.floor+'층 · '+ad.min.area_m2+'㎡ · '+mdLabel(ad.min.date);
+      var metaMax=(showApt?aptPre(ad.max.dong, ad.max.apt):'')+(showArea?esc(ad.max.area_group)+' · ':'')+ad.max.floor+'층 · '+ad.max.area_m2+'㎡ · '+mdLabel(ad.max.date);
       if(ad.single){
         det.innerHTML='<div class="cd-month">'+ymKo(ad.ym)+' <span class="single-badge">단일 거래 (1건)</span><span class="cd-hint">월을 짚어 보세요</span></div>'
           +'<div class="cd-grid"><div class="cd-item single"><div class="cd-top"><span class="dot min"></span><span class="dot max" style="margin-left:-3px"></span>실거래가 · 거래 '+ad.count+'건 중 1건</div>'
@@ -1009,7 +1050,7 @@
       list.innerHTML='';
       list.hidden=true; empty.hidden=false;
       var aptName=state.apt==='all'?null:complexById(state.apt).name;
-      var parts=[ymLabel(state.ym)];
+      var parts=[state.regionId==='all'?'전체 지역':region().label, ymLabel(state.ym)];
       if(state.q) parts.push('‘'+state.qDisplay+'’ 검색');
       parts.push(aptName||'전체 아파트');
       parts.push(state.area==='all'?'전체 평형':state.area);
@@ -1078,6 +1119,7 @@
 
       var head='<div class="deal-head">'
         +'<span class="ym-badge">'+ymLabel(r.ym)+'</span>'
+        +(state.regionId==='all'?'<span class="dong-tag">'+esc(r.dong)+'</span>':'')
         +'<span class="apt-name">'+esc(r.apt)+'</span>'
         +'<span class="area-tag">'+esc(r.area_group)+'</span>'
         +'<span class="cnt-tag">'+(r.single?'1건':'거래 '+r.count+'건')+'</span>'
@@ -1106,7 +1148,7 @@
   function init(data){
     DATA=data;
     buildIndex();
-    state.regionId=DATA.regions[0].id;
+    state.regionId='all';
     state.apt='all';
     state.ym=DATA.meta.latest_month||'all';
     state.area='all';

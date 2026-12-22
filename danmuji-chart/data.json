@@ -1,8 +1,8 @@
 {
  "meta": {
-  "version": 2,
-  "title": "단무지 정자동 실거래가",
-  "generated_at": "2026-12-22T22:37:30+09:00",
+  "version": 3,
+  "title": "단무지 실거래가 · 수원시 장안구 정자동·천천동, 팔달구 화서동",
+  "generated_at": "2026-12-23T07:57:19+09:00",
   "source": "국토교통부 실거래가 공개시스템 아파트매매 실거래자료",
   "source_detail": "apt-info.com 단지별 최근 실거래 내역 집계",
   "source_date": "2026-12-22",
@@ -18,6 +18,7 @@
    "direct": 2,
    "direct_detail": [
     {
+     "dong": "정자동",
      "apt": "화서역파크푸르지오",
      "date": "2026-09-15",
      "area_m2": 84.7,
@@ -25,6 +26,7 @@
      "price_manwon": 100000
     },
     {
+     "dong": "정자동",
      "apt": "동신2단지",
      "date": "2026-09-28",
      "area_m2": 69.14,
@@ -36,7 +38,7 @@
   },
   "notes": [
    "월·단지·평형별 최저가 1건과 최고가 1건만 저장하는 경량 구조입니다. 거래가 1건뿐이면 single=true로 표시합니다.",
-   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.66~59.98㎡ → 전용 59㎡, 84.35~84.98㎡ → 전용 84㎡). 경계값이 갈리지 않도록 48.2~48.9㎡ → 전용 49㎡, 74.5~74.9㎡ → 전용 74㎡, 99.54㎡ → 전용 99㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
+   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.41~59.99㎡ → 전용 59㎡, 83.4~85.0㎡ → 전용 84㎡). 경계값이 갈리지 않도록 47.5~50.5㎡ → 전용 49㎡, 58.0~61.0㎡ → 전용 59㎡, 72.0~77.0㎡ → 전용 74㎡, 99.0~101.0㎡ → 전용 99㎡, 112.0~117.0㎡ → 전용 114㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
    "직거래 2건은 시세 왜곡을 막기 위해 최저·최고 계산에서 제외했습니다.",
    "신고기한 30일 이내 거래는 추후 반영될 수 있습니다."
   ]
@@ -96,6 +98,120 @@
      "name": "화서역 우방 센트럴파크",
      "built": 1999,
      "address": "경기도 수원시 장안구 정자동 887-1"
+    }
+   ]
+  },
+  {
+   "id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "label": "수원시 장안구 천천동",
+   "complexes": [
+    {
+     "id": "cc-hwaseo-prugio-eduforet",
+     "name": "화서역푸르지오더에듀포레",
+     "built": 2009,
+     "address": "경기도 수원시 장안구 천천동 333"
+    },
+    {
+     "id": "cc-cheoncheon-samsung-raemian",
+     "name": "천천삼성래미안",
+     "built": 2002,
+     "address": "경기도 수원시 장안구 천천동 544"
+    },
+    {
+     "id": "cc-bidan-shinmyeong",
+     "name": "비단마을신명",
+     "built": 2001,
+     "address": "경기도 수원시 장안구 천천동 482"
+    },
+    {
+     "id": "cc-samho-jindeok",
+     "name": "삼호진덕",
+     "built": 1998,
+     "address": "경기도 수원시 장안구 천천동 565"
+    },
+    {
+     "id": "cc-cheoncheon-hyundai",
+     "name": "현대",
+     "built": 1997,
+     "address": "경기도 수원시 장안구 천천동 566"
+    },
+    {
+     "id": "cc-cheoncheon-ilseong",
+     "name": "일성",
+     "built": 1997,
+     "address": "경기도 수원시 장안구 천천동 569"
+    },
+    {
+     "id": "cc-bidan-seongwoo-woobang",
+     "name": "비단마을성우우방",
+     "built": 2002,
+     "address": "경기도 수원시 장안구 천천동 531"
+    },
+    {
+     "id": "cc-bidan-best-town",
+     "name": "비단마을베스트타운",
+     "built": 2001,
+     "address": "경기도 수원시 장안구 천천동 511"
+    }
+   ]
+  },
+  {
+   "id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "label": "수원시 팔달구 화서동",
+   "complexes": [
+    {
+     "id": "hs-hwaseo-blooming-pureunsoop",
+     "name": "화서역블루밍푸른숲",
+     "built": 2009,
+     "address": "경기도 수원시 팔달구 화서동 250-4"
+    },
+    {
+     "id": "hs-kkotmeo-jinheung",
+     "name": "꽃뫼버들마을진흥",
+     "built": 2002,
+     "address": "경기도 수원시 팔달구 화서동 706"
+    },
+    {
+     "id": "hs-hwaseo-jugong-4",
+     "name": "화서주공4단지",
+     "built": 1997,
+     "address": "경기도 수원시 팔달구 화서동 650"
+    },
+    {
+     "id": "hs-hwaseo-weve-haneulchae",
+     "name": "화서위브하늘채",
+     "built": 2009,
+     "address": "경기도 수원시 팔달구 화서동 743"
+    },
+    {
+     "id": "hs-hwaseo-byeoksan",
+     "name": "벽산아파트",
+     "built": 1991,
+     "address": "경기도 수원시 팔달구 화서동 11-41"
+    },
+    {
+     "id": "hs-hwaseo-yeonggwang",
+     "name": "영광",
+     "built": 1993,
+     "address": "경기도 수원시 팔달구 화서동 220-3"
+    },
+    {
+     "id": "hs-kkotmeo-shindonga",
+     "name": "꽃뫼마을신동아",
+     "built": 1999,
+     "address": "경기도 수원시 팔달구 화서동 684-2"
+    },
+    {
+     "id": "hs-kkotmeo-lg",
+     "name": "꽃뫼버들마을엘지",
+     "built": 2001,
+     "address": "경기도 수원시 팔달구 화서동 713"
     }
    ]
   }
@@ -1935,6 +2051,2139 @@
     "floor": 18,
     "date": "2026-12-11",
     "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 79500,
+    "price_label": "7억 9,500만",
+    "floor": 21,
+    "date": "2026-09-22",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 82700,
+    "price_label": "8억 2,700만",
+    "floor": 24,
+    "date": "2026-09-28",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 91000,
+    "price_label": "9억 1,000만",
+    "floor": 22,
+    "date": "2026-09-05",
+    "area_m2": 84.89
+   },
+   "max": {
+    "price_manwon": 94000,
+    "price_label": "9억 4,000만",
+    "floor": 10,
+    "date": "2026-09-15",
+    "area_m2": 84.89
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 45400,
+    "price_label": "4억 5,400만",
+    "floor": 1,
+    "date": "2026-09-14",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 50500,
+    "price_label": "5억 500만",
+    "floor": 5,
+    "date": "2026-09-16",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 55500,
+    "price_label": "5억 5,500만",
+    "floor": 12,
+    "date": "2026-09-17",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 64500,
+    "price_label": "6억 4,500만",
+    "floor": 15,
+    "date": "2026-09-05",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-shinmyeong",
+   "apt": "비단마을신명",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 50000,
+    "price_label": "5억",
+    "floor": 21,
+    "date": "2026-09-21",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 50000,
+    "price_label": "5억",
+    "floor": 21,
+    "date": "2026-09-21",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-samho-jindeok",
+   "apt": "삼호진덕",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 32000,
+    "price_label": "3억 2,000만",
+    "floor": 1,
+    "date": "2026-09-07",
+    "area_m2": 59.73
+   },
+   "max": {
+    "price_manwon": 45800,
+    "price_label": "4억 5,800만",
+    "floor": 12,
+    "date": "2026-09-11",
+    "area_m2": 59.73
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 40700,
+    "price_label": "4억 700만",
+    "floor": 9,
+    "date": "2026-09-11",
+    "area_m2": 59.84
+   },
+   "max": {
+    "price_manwon": 45000,
+    "price_label": "4억 5,000만",
+    "floor": 1,
+    "date": "2026-09-18",
+    "area_m2": 59.84
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-ilseong",
+   "apt": "일성",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 46700,
+    "price_label": "4억 6,700만",
+    "floor": 1,
+    "date": "2026-09-21",
+    "area_m2": 84.85
+   },
+   "max": {
+    "price_manwon": 46700,
+    "price_label": "4억 6,700만",
+    "floor": 1,
+    "date": "2026-09-21",
+    "area_m2": 84.85
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-seongwoo-woobang",
+   "apt": "비단마을성우우방",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 75800,
+    "price_label": "7억 5,800만",
+    "floor": 13,
+    "date": "2026-09-28",
+    "area_m2": 127.97
+   },
+   "max": {
+    "price_manwon": 75800,
+    "price_label": "7억 5,800만",
+    "floor": 13,
+    "date": "2026-09-28",
+    "area_m2": 127.97
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-best-town",
+   "apt": "비단마을베스트타운",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 66000,
+    "price_label": "6억 6,000만",
+    "floor": 1,
+    "date": "2026-09-29",
+    "area_m2": 85.0
+   },
+   "max": {
+    "price_manwon": 79000,
+    "price_label": "7억 9,000만",
+    "floor": 20,
+    "date": "2026-09-28",
+    "area_m2": 85.0
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 76000,
+    "price_label": "7억 6,000만",
+    "floor": 23,
+    "date": "2026-10-29",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 84700,
+    "price_label": "8억 4,700만",
+    "floor": 12,
+    "date": "2026-10-31",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 91000,
+    "price_label": "9억 1,000만",
+    "floor": 7,
+    "date": "2026-10-24",
+    "area_m2": 84.89
+   },
+   "max": {
+    "price_manwon": 93500,
+    "price_label": "9억 3,500만",
+    "floor": 11,
+    "date": "2026-10-06",
+    "area_m2": 84.79
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 130㎡",
+   "area_key": 130,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 95000,
+    "price_label": "9억 5,000만",
+    "floor": 14,
+    "date": "2026-10-31",
+    "area_m2": 129.59
+   },
+   "max": {
+    "price_manwon": 95000,
+    "price_label": "9억 5,000만",
+    "floor": 14,
+    "date": "2026-10-31",
+    "area_m2": 129.59
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 149㎡",
+   "area_key": 149,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 94500,
+    "price_label": "9억 4,500만",
+    "floor": 14,
+    "date": "2026-10-14",
+    "area_m2": 148.75
+   },
+   "max": {
+    "price_manwon": 96200,
+    "price_label": "9억 6,200만",
+    "floor": 11,
+    "date": "2026-10-24",
+    "area_m2": 148.54
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 50500,
+    "price_label": "5억 500만",
+    "floor": 1,
+    "date": "2026-10-20",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 54500,
+    "price_label": "5억 4,500만",
+    "floor": 7,
+    "date": "2026-10-31",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 53500,
+    "price_label": "5억 3,500만",
+    "floor": 12,
+    "date": "2026-10-03",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 60000,
+    "price_label": "6억",
+    "floor": 16,
+    "date": "2026-10-01",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-shinmyeong",
+   "apt": "비단마을신명",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 45000,
+    "price_label": "4억 5,000만",
+    "floor": 1,
+    "date": "2026-10-05",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 51000,
+    "price_label": "5억 1,000만",
+    "floor": 4,
+    "date": "2026-10-03",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-samho-jindeok",
+   "apt": "삼호진덕",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 38800,
+    "price_label": "3억 8,800만",
+    "floor": 11,
+    "date": "2026-10-31",
+    "area_m2": 59.73
+   },
+   "max": {
+    "price_manwon": 48000,
+    "price_label": "4억 8,000만",
+    "floor": 7,
+    "date": "2026-10-27",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-hyundai",
+   "apt": "현대",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 33700,
+    "price_label": "3억 3,700만",
+    "floor": 10,
+    "date": "2026-10-08",
+    "area_m2": 50.36
+   },
+   "max": {
+    "price_manwon": 33700,
+    "price_label": "3억 3,700만",
+    "floor": 10,
+    "date": "2026-10-08",
+    "area_m2": 50.36
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 40000,
+    "price_label": "4억",
+    "floor": 6,
+    "date": "2026-10-28",
+    "area_m2": 59.84
+   },
+   "max": {
+    "price_manwon": 48500,
+    "price_label": "4억 8,500만",
+    "floor": 5,
+    "date": "2026-10-03",
+    "area_m2": 59.84
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-ilseong",
+   "apt": "일성",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 47300,
+    "price_label": "4억 7,300만",
+    "floor": 2,
+    "date": "2026-10-29",
+    "area_m2": 84.85
+   },
+   "max": {
+    "price_manwon": 52500,
+    "price_label": "5억 2,500만",
+    "floor": 9,
+    "date": "2026-10-16",
+    "area_m2": 84.85
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-seongwoo-woobang",
+   "apt": "비단마을성우우방",
+   "area_group": "전용 99㎡",
+   "area_key": 99,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 11,
+    "date": "2026-10-09",
+    "area_m2": 100.82
+   },
+   "max": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 11,
+    "date": "2026-10-09",
+    "area_m2": 100.82
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-seongwoo-woobang",
+   "apt": "비단마을성우우방",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 77000,
+    "price_label": "7억 7,000만",
+    "floor": 20,
+    "date": "2026-10-22",
+    "area_m2": 127.97
+   },
+   "max": {
+    "price_manwon": 77000,
+    "price_label": "7억 7,000만",
+    "floor": 20,
+    "date": "2026-10-22",
+    "area_m2": 127.97
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-best-town",
+   "apt": "비단마을베스트타운",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 74400,
+    "price_label": "7억 4,400만",
+    "floor": 17,
+    "date": "2026-10-05",
+    "area_m2": 85.0
+   },
+   "max": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 9,
+    "date": "2026-10-30",
+    "area_m2": 85.0
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 79000,
+    "price_label": "7억 9,000만",
+    "floor": 5,
+    "date": "2026-11-25",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 84000,
+    "price_label": "8억 4,000만",
+    "floor": 18,
+    "date": "2026-11-05",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 80000,
+    "price_label": "8억",
+    "floor": 24,
+    "date": "2026-11-04",
+    "area_m2": 84.92
+   },
+   "max": {
+    "price_manwon": 93500,
+    "price_label": "9억 3,500만",
+    "floor": 19,
+    "date": "2026-11-09",
+    "area_m2": 84.92
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 95000,
+    "price_label": "9억 5,000만",
+    "floor": 14,
+    "date": "2026-11-25",
+    "area_m2": 113.04
+   },
+   "max": {
+    "price_manwon": 96500,
+    "price_label": "9억 6,500만",
+    "floor": 25,
+    "date": "2026-11-25",
+    "area_m2": 113.04
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-hwaseo-prugio-eduforet",
+   "apt": "화서역푸르지오더에듀포레",
+   "area_group": "전용 130㎡",
+   "area_key": 130,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 90500,
+    "price_label": "9억 500만",
+    "floor": 2,
+    "date": "2026-11-20",
+    "area_m2": 129.82
+   },
+   "max": {
+    "price_manwon": 90500,
+    "price_label": "9억 500만",
+    "floor": 2,
+    "date": "2026-11-20",
+    "area_m2": 129.82
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 60000,
+    "price_label": "6억",
+    "floor": 18,
+    "date": "2026-11-20",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 62500,
+    "price_label": "6억 2,500만",
+    "floor": 5,
+    "date": "2026-11-07",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-shinmyeong",
+   "apt": "비단마을신명",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 52000,
+    "price_label": "5억 2,000만",
+    "floor": 23,
+    "date": "2026-11-26",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 52800,
+    "price_label": "5억 2,800만",
+    "floor": 22,
+    "date": "2026-11-20",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-samho-jindeok",
+   "apt": "삼호진덕",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 42800,
+    "price_label": "4억 2,800만",
+    "floor": 13,
+    "date": "2026-11-25",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 47000,
+    "price_label": "4억 7,000만",
+    "floor": 14,
+    "date": "2026-11-24",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 39500,
+    "price_label": "3억 9,500만",
+    "floor": 2,
+    "date": "2026-11-04",
+    "area_m2": 59.84
+   },
+   "max": {
+    "price_manwon": 44200,
+    "price_label": "4억 4,200만",
+    "floor": 3,
+    "date": "2026-11-13",
+    "area_m2": 59.84
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-ilseong",
+   "apt": "일성",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 54700,
+    "price_label": "5억 4,700만",
+    "floor": 8,
+    "date": "2026-11-30",
+    "area_m2": 84.85
+   },
+   "max": {
+    "price_manwon": 54700,
+    "price_label": "5억 4,700만",
+    "floor": 8,
+    "date": "2026-11-30",
+    "area_m2": 84.85
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-seongwoo-woobang",
+   "apt": "비단마을성우우방",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 77000,
+    "price_label": "7억 7,000만",
+    "floor": 11,
+    "date": "2026-11-16",
+    "area_m2": 128.12
+   },
+   "max": {
+    "price_manwon": 78000,
+    "price_label": "7억 8,000만",
+    "floor": 19,
+    "date": "2026-11-21",
+    "area_m2": 127.97
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-best-town",
+   "apt": "비단마을베스트타운",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 76250,
+    "price_label": "7억 6,250만",
+    "floor": 14,
+    "date": "2026-11-17",
+    "area_m2": 85.0
+   },
+   "max": {
+    "price_manwon": 82700,
+    "price_label": "8억 2,700만",
+    "floor": 16,
+    "date": "2026-11-07",
+    "area_m2": 85.0
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 52000,
+    "price_label": "5억 2,000만",
+    "floor": 19,
+    "date": "2026-12-05",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 52000,
+    "price_label": "5억 2,000만",
+    "floor": 19,
+    "date": "2026-12-05",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-samsung-raemian",
+   "apt": "천천삼성래미안",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 58200,
+    "price_label": "5억 8,200만",
+    "floor": 4,
+    "date": "2026-12-12",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 65000,
+    "price_label": "6억 5,000만",
+    "floor": 18,
+    "date": "2026-12-04",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-shinmyeong",
+   "apt": "비단마을신명",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 53000,
+    "price_label": "5억 3,000만",
+    "floor": 19,
+    "date": "2026-12-02",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 58000,
+    "price_label": "5억 8,000만",
+    "floor": 5,
+    "date": "2026-12-10",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-samho-jindeok",
+   "apt": "삼호진덕",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 44800,
+    "price_label": "4억 4,800만",
+    "floor": 3,
+    "date": "2026-12-11",
+    "area_m2": 59.73
+   },
+   "max": {
+    "price_manwon": 44800,
+    "price_label": "4억 4,800만",
+    "floor": 3,
+    "date": "2026-12-11",
+    "area_m2": 59.73
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-cheoncheon-ilseong",
+   "apt": "일성",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 55000,
+    "price_label": "5억 5,000만",
+    "floor": 8,
+    "date": "2026-12-16",
+    "area_m2": 84.85
+   },
+   "max": {
+    "price_manwon": 59000,
+    "price_label": "5억 9,000만",
+    "floor": 13,
+    "date": "2026-12-10",
+    "area_m2": 84.85
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-jangan-cheoncheon",
+   "sido": "경기도",
+   "sigungu": "수원시 장안구",
+   "dong": "천천동",
+   "apt_id": "cc-bidan-seongwoo-woobang",
+   "apt": "비단마을성우우방",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 84000,
+    "price_label": "8억 4,000만",
+    "floor": 17,
+    "date": "2026-12-08",
+    "area_m2": 127.97
+   },
+   "max": {
+    "price_manwon": 84000,
+    "price_label": "8억 4,000만",
+    "floor": 17,
+    "date": "2026-12-08",
+    "area_m2": 127.97
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 62200,
+    "price_label": "6억 2,200만",
+    "floor": 16,
+    "date": "2026-09-04",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 62200,
+    "price_label": "6억 2,200만",
+    "floor": 16,
+    "date": "2026-09-04",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 64500,
+    "price_label": "6억 4,500만",
+    "floor": 12,
+    "date": "2026-09-05",
+    "area_m2": 84.11
+   },
+   "max": {
+    "price_manwon": 73000,
+    "price_label": "7억 3,000만",
+    "floor": 4,
+    "date": "2026-09-14",
+    "area_m2": 84.92
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-jugong-4",
+   "apt": "화서주공4단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 73800,
+    "price_label": "7억 3,800만",
+    "floor": 20,
+    "date": "2026-09-07",
+    "area_m2": 49.99
+   },
+   "max": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 9,
+    "date": "2026-09-23",
+    "area_m2": 49.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-jugong-4",
+   "apt": "화서주공4단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 84000,
+    "price_label": "8억 4,000만",
+    "floor": 11,
+    "date": "2026-09-23",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 92800,
+    "price_label": "9억 2,800만",
+    "floor": 11,
+    "date": "2026-09-17",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 71000,
+    "price_label": "7억 1,000만",
+    "floor": 18,
+    "date": "2026-09-12",
+    "area_m2": 59.91
+   },
+   "max": {
+    "price_manwon": 72500,
+    "price_label": "7억 2,500만",
+    "floor": 10,
+    "date": "2026-09-12",
+    "area_m2": 59.91
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 64㎡",
+   "area_key": 64,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 24500,
+    "price_label": "2억 4,500만",
+    "floor": 14,
+    "date": "2026-09-28",
+    "area_m2": 63.78
+   },
+   "max": {
+    "price_manwon": 24500,
+    "price_label": "2억 4,500만",
+    "floor": 14,
+    "date": "2026-09-28",
+    "area_m2": 63.78
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 30500,
+    "price_label": "3억 500만",
+    "floor": 4,
+    "date": "2026-09-01",
+    "area_m2": 84.7
+   },
+   "max": {
+    "price_manwon": 33500,
+    "price_label": "3억 3,500만",
+    "floor": 11,
+    "date": "2026-09-05",
+    "area_m2": 84.7
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 34000,
+    "price_label": "3억 4,000만",
+    "floor": 2,
+    "date": "2026-09-23",
+    "area_m2": 114.9
+   },
+   "max": {
+    "price_manwon": 34000,
+    "price_label": "3억 4,000만",
+    "floor": 2,
+    "date": "2026-09-23",
+    "area_m2": 114.9
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-yeonggwang",
+   "apt": "영광",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 51200,
+    "price_label": "5억 1,200만",
+    "floor": 14,
+    "date": "2026-09-12",
+    "area_m2": 83.4
+   },
+   "max": {
+    "price_manwon": 51200,
+    "price_label": "5억 1,200만",
+    "floor": 14,
+    "date": "2026-09-12",
+    "area_m2": 83.4
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-shindonga",
+   "apt": "꽃뫼마을신동아",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 73300,
+    "price_label": "7억 3,300만",
+    "floor": 8,
+    "date": "2026-09-28",
+    "area_m2": 59.76
+   },
+   "max": {
+    "price_manwon": 73300,
+    "price_label": "7억 3,300만",
+    "floor": 8,
+    "date": "2026-09-28",
+    "area_m2": 59.76
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 60000,
+    "price_label": "6억",
+    "floor": 3,
+    "date": "2026-10-13",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 60000,
+    "price_label": "6억",
+    "floor": 3,
+    "date": "2026-10-13",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 59500,
+    "price_label": "5억 9,500만",
+    "floor": 2,
+    "date": "2026-10-20",
+    "area_m2": 84.94
+   },
+   "max": {
+    "price_manwon": 59500,
+    "price_label": "5억 9,500만",
+    "floor": 2,
+    "date": "2026-10-20",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 122㎡",
+   "area_key": 122,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 67000,
+    "price_label": "6억 7,000만",
+    "floor": 8,
+    "date": "2026-10-24",
+    "area_m2": 122.11
+   },
+   "max": {
+    "price_manwon": 67000,
+    "price_label": "6억 7,000만",
+    "floor": 8,
+    "date": "2026-10-24",
+    "area_m2": 122.11
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-jinheung",
+   "apt": "꽃뫼버들마을진흥",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 74600,
+    "price_label": "7억 4,600만",
+    "floor": 4,
+    "date": "2026-10-28",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 86000,
+    "price_label": "8억 6,000만",
+    "floor": 7,
+    "date": "2026-10-13",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-jugong-4",
+   "apt": "화서주공4단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 81000,
+    "price_label": "8억 1,000만",
+    "floor": 2,
+    "date": "2026-10-07",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 99000,
+    "price_label": "9억 9,000만",
+    "floor": 10,
+    "date": "2026-10-20",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 70950,
+    "price_label": "7억 950만",
+    "floor": 11,
+    "date": "2026-10-28",
+    "area_m2": 59.91
+   },
+   "max": {
+    "price_manwon": 70950,
+    "price_label": "7억 950만",
+    "floor": 11,
+    "date": "2026-10-28",
+    "area_m2": 59.91
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 2,
+    "date": "2026-10-17",
+    "area_m2": 84.93
+   },
+   "max": {
+    "price_manwon": 79500,
+    "price_label": "7억 9,500만",
+    "floor": 9,
+    "date": "2026-10-08",
+    "area_m2": 84.93
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 64㎡",
+   "area_key": 64,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 23600,
+    "price_label": "2억 3,600만",
+    "floor": 11,
+    "date": "2026-10-29",
+    "area_m2": 63.78
+   },
+   "max": {
+    "price_manwon": 24300,
+    "price_label": "2억 4,300만",
+    "floor": 5,
+    "date": "2026-10-15",
+    "area_m2": 63.78
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 31000,
+    "price_label": "3억 1,000만",
+    "floor": 5,
+    "date": "2026-10-21",
+    "area_m2": 84.7
+   },
+   "max": {
+    "price_manwon": 31000,
+    "price_label": "3억 1,000만",
+    "floor": 5,
+    "date": "2026-10-21",
+    "area_m2": 84.7
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-yeonggwang",
+   "apt": "영광",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 48500,
+    "price_label": "4억 8,500만",
+    "floor": 13,
+    "date": "2026-10-04",
+    "area_m2": 83.4
+   },
+   "max": {
+    "price_manwon": 51500,
+    "price_label": "5억 1,500만",
+    "floor": 6,
+    "date": "2026-10-16",
+    "area_m2": 83.4
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-shindonga",
+   "apt": "꽃뫼마을신동아",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 70800,
+    "price_label": "7억 800만",
+    "floor": 2,
+    "date": "2026-10-29",
+    "area_m2": 59.76
+   },
+   "max": {
+    "price_manwon": 78000,
+    "price_label": "7억 8,000만",
+    "floor": 10,
+    "date": "2026-10-20",
+    "area_m2": 59.76
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-lg",
+   "apt": "꽃뫼버들마을엘지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 67000,
+    "price_label": "6억 7,000만",
+    "floor": 3,
+    "date": "2026-10-08",
+    "area_m2": 84.94
+   },
+   "max": {
+    "price_manwon": 74000,
+    "price_label": "7억 4,000만",
+    "floor": 2,
+    "date": "2026-10-20",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 52000,
+    "price_label": "5억 2,000만",
+    "floor": 1,
+    "date": "2026-11-11",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 68000,
+    "price_label": "6억 8,000만",
+    "floor": 16,
+    "date": "2026-11-27",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 8,
+   "single": false,
+   "min": {
+    "price_manwon": 65000,
+    "price_label": "6억 5,000만",
+    "floor": 16,
+    "date": "2026-11-28",
+    "area_m2": 84.94
+   },
+   "max": {
+    "price_manwon": 75000,
+    "price_label": "7억 5,000만",
+    "floor": 6,
+    "date": "2026-11-04",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 122㎡",
+   "area_key": 122,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 74200,
+    "price_label": "7억 4,200만",
+    "floor": 3,
+    "date": "2026-11-02",
+    "area_m2": 122.11
+   },
+   "max": {
+    "price_manwon": 74200,
+    "price_label": "7억 4,200만",
+    "floor": 3,
+    "date": "2026-11-02",
+    "area_m2": 122.11
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-jinheung",
+   "apt": "꽃뫼버들마을진흥",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 80000,
+    "price_label": "8억",
+    "floor": 14,
+    "date": "2026-11-12",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 85500,
+    "price_label": "8억 5,500만",
+    "floor": 18,
+    "date": "2026-11-09",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-jugong-4",
+   "apt": "화서주공4단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 85500,
+    "price_label": "8억 5,500만",
+    "floor": 5,
+    "date": "2026-11-02",
+    "area_m2": 59.98
+   },
+   "max": {
+    "price_manwon": 93000,
+    "price_label": "9억 3,000만",
+    "floor": 17,
+    "date": "2026-11-25",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 66000,
+    "price_label": "6억 6,000만",
+    "floor": 2,
+    "date": "2026-11-01",
+    "area_m2": 59.91
+   },
+   "max": {
+    "price_manwon": 66000,
+    "price_label": "6억 6,000만",
+    "floor": 2,
+    "date": "2026-11-01",
+    "area_m2": 59.91
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 81500,
+    "price_label": "8억 1,500만",
+    "floor": 21,
+    "date": "2026-11-01",
+    "area_m2": 84.96
+   },
+   "max": {
+    "price_manwon": 81500,
+    "price_label": "8억 1,500만",
+    "floor": 21,
+    "date": "2026-11-01",
+    "area_m2": 84.96
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-weve-haneulchae",
+   "apt": "화서위브하늘채",
+   "area_group": "전용 119㎡",
+   "area_key": 119,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 90500,
+    "price_label": "9억 500만",
+    "floor": 11,
+    "date": "2026-11-02",
+    "area_m2": 118.74
+   },
+   "max": {
+    "price_manwon": 94000,
+    "price_label": "9억 4,000만",
+    "floor": 9,
+    "date": "2026-11-16",
+    "area_m2": 118.74
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 64㎡",
+   "area_key": 64,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 24000,
+    "price_label": "2억 4,000만",
+    "floor": 3,
+    "date": "2026-11-03",
+    "area_m2": 63.78
+   },
+   "max": {
+    "price_manwon": 24000,
+    "price_label": "2억 4,000만",
+    "floor": 3,
+    "date": "2026-11-03",
+    "area_m2": 63.78
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-byeoksan",
+   "apt": "벽산아파트",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 41800,
+    "price_label": "4억 1,800만",
+    "floor": 10,
+    "date": "2026-11-20",
+    "area_m2": 114.9
+   },
+   "max": {
+    "price_manwon": 41800,
+    "price_label": "4억 1,800만",
+    "floor": 10,
+    "date": "2026-11-20",
+    "area_m2": 114.9
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-yeonggwang",
+   "apt": "영광",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 49800,
+    "price_label": "4억 9,800만",
+    "floor": 19,
+    "date": "2026-11-04",
+    "area_m2": 83.4
+   },
+   "max": {
+    "price_manwon": 49800,
+    "price_label": "4억 9,800만",
+    "floor": 19,
+    "date": "2026-11-04",
+    "area_m2": 83.4
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-shindonga",
+   "apt": "꽃뫼마을신동아",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 78000,
+    "price_label": "7억 8,000만",
+    "floor": 9,
+    "date": "2026-11-18",
+    "area_m2": 59.76
+   },
+   "max": {
+    "price_manwon": 78000,
+    "price_label": "7억 8,000만",
+    "floor": 9,
+    "date": "2026-11-18",
+    "area_m2": 59.76
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-kkotmeo-lg",
+   "apt": "꽃뫼버들마을엘지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 80000,
+    "price_label": "8억",
+    "floor": 12,
+    "date": "2026-11-07",
+    "area_m2": 84.94
+   },
+   "max": {
+    "price_manwon": 80000,
+    "price_label": "8억",
+    "floor": 12,
+    "date": "2026-11-07",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 61500,
+    "price_label": "6억 1,500만",
+    "floor": 8,
+    "date": "2026-12-05",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 61500,
+    "price_label": "6억 1,500만",
+    "floor": 8,
+    "date": "2026-12-05",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-blooming-pureunsoop",
+   "apt": "화서역블루밍푸른숲",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 70000,
+    "price_label": "7억",
+    "floor": 1,
+    "date": "2026-12-18",
+    "area_m2": 84.94
+   },
+   "max": {
+    "price_manwon": 71000,
+    "price_label": "7억 1,000만",
+    "floor": 5,
+    "date": "2026-12-15",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "suwon-paldal-hwaseo",
+   "sido": "경기도",
+   "sigungu": "수원시 팔달구",
+   "dong": "화서동",
+   "apt_id": "hs-hwaseo-jugong-4",
+   "apt": "화서주공4단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 79800,
+    "price_label": "7억 9,800만",
+    "floor": 14,
+    "date": "2026-12-02",
+    "area_m2": 49.99
+   },
+   "max": {
+    "price_manwon": 79800,
+    "price_label": "7억 9,800만",
+    "floor": 14,
+    "date": "2026-12-02",
+    "area_m2": 49.99
    }
   }
  ]
