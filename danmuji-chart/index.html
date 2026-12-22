@@ -33,7 +33,29 @@
   .filterbar{position:sticky;top:0;z-index:40;background:#fff;
     border-bottom:1px solid #ECE7DA;box-shadow:0 1px 0 rgba(17,56,46,.02);}
   .filterbar.scrolled{box-shadow:0 4px 14px rgba(17,56,46,.08)}
-  .pillbar{max-width:720px;margin:0 auto;padding:10px 14px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+
+  /* 검색창 */
+  .searchrow{max-width:720px;margin:0 auto;padding:9px 14px 0;}
+  .searchbox{display:flex;align-items:center;gap:8px;min-height:46px;background:#F1F5F9;
+    border:2px solid #38BDF8;border-radius:999px;padding:4px 5px 4px 15px;
+    transition:border-color .15s, box-shadow .15s, background .15s;}
+  .searchbox:focus-within{border-color:#0EA5E9;background:#F8FAFC;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+  .s-ico{width:21px;height:21px;flex:0 0 auto;color:#0369A1}
+  .s-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;padding:4px 0;
+    font-family:inherit;font-size:15px;font-weight:700;color:#0F2A3D;letter-spacing:-.25px;line-height:1.3}
+  .s-input::placeholder{color:#5A6B7B;font-weight:700;opacity:1}
+  .s-input::-webkit-search-decoration,.s-input::-webkit-search-cancel-button,.s-input::-webkit-search-results-button{-webkit-appearance:none;display:none}
+  .s-clear{flex:0 0 auto;width:24px;height:24px;border:0;border-radius:50%;background:#CBD5E1;color:#334155;
+    font-size:15px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .s-clear:hover{background:#94A3B8;color:#fff}
+  .s-clear[hidden]{display:none}
+  .s-btn{flex:0 0 auto;height:36px;border:0;border-radius:999px;background:#0284C7;color:#fff;
+    font-size:14.5px;font-weight:800;letter-spacing:-.1px;padding:0 22px;cursor:pointer;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(2,132,199,.28);transition:background .15s, transform .05s}
+  .s-btn:hover{background:#0369A1}
+  .s-btn:active{transform:scale(.97)}
+
+  .pillbar{max-width:720px;margin:0 auto;padding:8px 14px 9px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .pillbar::-webkit-scrollbar{display:none}
   .pill-wrap{position:relative;flex:0 0 auto}
   .pill{display:inline-flex;align-items:center;gap:5px;padding:9px 13px;border-radius:999px;
@@ -192,7 +214,12 @@
   @media (max-width:400px){
     .wrap{padding:0 12px 32px}
     h1{font-size:23.5px}
-    .pillbar{gap:5px;padding:9px 10px}
+    .searchrow{padding:8px 10px 0}
+    .searchbox{min-height:44px;padding:4px 4px 4px 12px;gap:6px}
+    .s-ico{width:19px;height:19px}
+    .s-input{font-size:14px}
+    .s-btn{height:34px;padding:0 16px;font-size:13.5px}
+    .pillbar{gap:5px;padding:7px 10px 8px}
     .pill{font-size:12.3px;padding:8px 10px;gap:4px;letter-spacing:-.35px}
     .pill-ico{font-size:12px}
     .chev{width:11px;height:11px}
@@ -207,6 +234,14 @@
 <body>
 
 <header class="filterbar" id="filterbar">
+  <div class="searchrow" role="search">
+    <form class="searchbox" id="searchForm" autocomplete="off">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.3 15.3 21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input class="s-input" id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="지역 · 아파트명 검색하기" aria-label="지역 · 아파트명 검색하기" maxlength="60" autocomplete="off">
+      <button class="s-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+      <button class="s-btn" id="searchBtn" type="submit">검색</button>
+    </form>
+  </div>
   <div class="pillbar" role="group" aria-label="검색 조건">
     <div class="pill-wrap" id="wrap-loc">
       <button class="pill" id="pill-loc" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="menu-loc">
@@ -248,6 +283,11 @@
 
   <section class="kpis" aria-label="핵심 지표">
     <div class="kpi">
+      <div class="kpi-label">기준일</div>
+      <div class="kpi-val" id="kpiDate">—</div>
+      <div class="kpi-sub" id="kpiDateSub"></div>
+    </div>
+    <div class="kpi">
       <div class="kpi-label">표시 건수 (단지·평형)</div>
       <div class="kpi-val" id="kpiCount">—</div>
       <div class="kpi-sub" id="kpiCountSub"></div>
@@ -261,11 +301,6 @@
       <div class="kpi-label">최고 실거래가</div>
       <div class="kpi-val" id="kpiMax">—</div>
       <div class="kpi-sub" id="kpiMaxSub"></div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">기준일</div>
-      <div class="kpi-val" id="kpiDate">—</div>
-      <div class="kpi-sub" id="kpiDateSub"></div>
     </div>
   </section>
 
@@ -318,7 +353,7 @@
   'use strict';
 
   var DATA = null;
-  var state = { regionId:null, apt:'all', ym:'all', area:'all', chartIdx:null };
+  var state = { regionId:null, apt:'all', ym:'all', area:'all', chartIdx:null, q:'', qDisplay:'' };
   var YPATH = {};
 
   var $ = function(id){ return document.getElementById(id); };
@@ -362,8 +397,17 @@
   function complexes(){ return region().complexes; }
   function complexById(id){ return complexes().filter(function(c){ return c.id===id; })[0]; }
   function complexOrder(id){ for(var i=0;i<complexes().length;i++){ if(complexes()[i].id===id) return i; } return 99; }
+  function normQ(s){ return String(s||'').replace(/\s+/g,' ').trim().toLowerCase(); }
+  function matchesQuery(r){
+    if(!state.q) return true;
+    var reg=DATA.regions.filter(function(x){ return x.id===r.region_id; })[0];
+    var hay=[r.apt, r.sido, r.sigungu, r.dong, reg&&reg.label].join(' ').toLowerCase();
+    var toks=state.q.split(' ');
+    for(var i=0;i<toks.length;i++){ if(toks[i] && hay.indexOf(toks[i])<0) return false; }
+    return true;
+  }
   function regionRecords(){
-    return DATA.records.filter(function(r){ return r.region_id===state.regionId; });
+    return DATA.records.filter(function(r){ return r.region_id===state.regionId && matchesQuery(r); });
   }
   function areaOptions(){
     var seen={}, list=[];
@@ -518,8 +562,49 @@
     } else closeMenus();
   });
   $('emptyBtn').addEventListener('click', function(){
-    state.ym='all'; state.chartIdx=null;
+    if(state.ym!=='all'){
+      state.ym='all';
+    } else {
+      state.q=''; state.qDisplay=''; $('searchInput').value=''; syncSearchUI(); state.apt='all'; state.area='all';
+    }
+    state.chartIdx=null;
     refreshMenus(); renderAll();
+  });
+
+  /* ── 검색창 ───────────────────────────────────── */
+  function syncSearchUI(){ $('searchClear').hidden = !$('searchInput').value; }
+  function applySearch(){
+    var raw=$('searchInput').value.replace(/\s+/g,' ').trim();
+    var q=normQ(raw);
+    syncSearchUI();
+    if(q===state.q && raw===state.qDisplay) return;
+    state.q=q; state.qDisplay=raw; state.chartIdx=null;
+    if(q){
+      // 지금 지역에 결과가 없고 다른 지역에 있으면 그 지역으로 자동 이동
+      if(!regionRecords().length){
+        for(var i=0;i<DATA.regions.length;i++){
+          var rid=DATA.regions[i].id;
+          if(DATA.records.some(function(r){ return r.region_id===rid && matchesQuery(r); })){
+            state.regionId=rid; state.apt='all'; state.area='all'; state.ym=DATA.meta.latest_month; break;
+          }
+        }
+      }
+      if(state.area!=='all'){
+        var okArea=areaOptions().some(function(a){ return a.v===state.area; });
+        if(!okArea) state.area='all';
+      }
+    }
+    refreshMenus(); renderAll();
+  }
+  var composing=false;
+  var sInput=$('searchInput');
+  sInput.addEventListener('compositionstart', function(){ composing=true; });
+  sInput.addEventListener('compositionend', function(){ composing=false; applySearch(); });
+  sInput.addEventListener('input', function(){ syncSearchUI(); if(!composing) applySearch(); });
+  $('searchForm').addEventListener('submit', function(e){ e.preventDefault(); composing=false; applySearch(); sInput.blur(); });
+  $('searchClear').addEventListener('click', function(){
+    sInput.value=''; state.q=''; state.qDisplay=''; state.chartIdx=null;
+    syncSearchUI(); refreshMenus(); renderAll(); sInput.focus();
   });
 
   /* ── 헤더·KPI ─────────────────────────────────── */
@@ -528,6 +613,8 @@
     var aptName=state.apt==='all'?null:complexById(state.apt).name;
     var ymTxt=ymLabel(state.ym);
     var areaTxt=state.area==='all'?'전체 평형':state.area;
+    var sq=state.qDisplay;
+    var searchTxt=state.q?('‘'+sq+'’ 검색'):null;
 
     $('locText').textContent=reg.label;
     $('aptText').textContent=aptName||'전체 아파트';
@@ -537,21 +624,27 @@
     var cr=[];
     cr.push(esc(reg.sigungu)); cr.push(esc(reg.dong));
     if(aptName) cr.push('<b>'+esc(aptName)+'</b>');
+    if(searchTxt) cr.push('<b>'+esc(searchTxt)+'</b>');
     cr.push('<b>'+esc(ymTxt)+'</b>');
     if(state.area!=='all') cr.push('<b>'+esc(areaTxt)+'</b>');
     $('crumb').innerHTML=cr.join('<span class="c-chev" aria-hidden="true">›</span>');
 
+    var baseDesc;
     if(aptName){
       $('pageTitle').textContent=aptName+' 시세, 최근 실거래가';
+      baseDesc=reg.dong+' '+aptName+'의 평형별 최저·최고 실거래가를 월별로 정리했어요. 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.';
+    } else if(searchTxt){
+      $('pageTitle').textContent='‘'+sq+'’ 실거래가 검색 결과';
+      baseDesc='‘'+sq+'’로 찾은 실거래가를 월별로 정리했어요. 검색창의 ×를 누르면 전체로 돌아가고, 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.';
     } else {
       $('pageTitle').textContent=reg.sigungu+' '+reg.dong+' 아파트 시세, 최근 실거래가';
+      baseDesc=reg.dong+' 아파트의 평형별 최저·최고 실거래가와 층, 계약일을 한곳에 모았어요. 위 검색창에서 지역·아파트명을 찾거나 연월과 평형을 바꿔 가며 확인해 보세요.';
     }
 
     var rows=filtered();
-    var baseDesc=aptName
-      ? reg.dong+' '+aptName+'의 평형별 최저·최고 실거래가를 월별로 정리했어요. 연월을 ‘전체 기간’으로 바꾸면 월별 추이 차트를 볼 수 있어요.'
-      : reg.dong+' 아파트의 평형별 최저·최고 실거래가와 층, 계약일을 한곳에 모았어요. 연월과 평형을 바꿔 가며 확인해 보세요.';
-    var cond='지금은 <b>'+esc(ymTxt)+'</b> · <b>'+esc(aptName||'전체 아파트')+'</b> · <b>'+esc(areaTxt)+'</b> 기준 · '+rows.length+'건(단지·평형)';
+    var cond='지금은 <b>'+esc(ymTxt)+'</b> · <b>'+esc(aptName||searchTxt||'전체 아파트')+'</b>'
+      +(aptName&&searchTxt?' · <b>'+esc(searchTxt)+'</b>':'')
+      +' · <b>'+esc(areaTxt)+'</b> 기준 · '+rows.length+'건(단지·평형)';
     $('pageDesc').innerHTML=esc(baseDesc)+'<span class="cond">'+cond+'</span>';
   }
 
@@ -637,7 +730,7 @@
   }
 
   function chartVisible(){
-    return state.ym==='all' || state.apt!=='all';
+    return state.ym==='all' || state.apt!=='all' || !!state.q;
   }
 
   function drawChart(){
@@ -651,8 +744,9 @@
       card.hidden=true; return;
     }
     var aptName=state.apt==='all'?null:complexById(state.apt).name;
-    $('chartTitle').textContent=aptName ? aptName+' 월별 최저·최고 실거래' : region().dong+' 월별 최저·최고 실거래';
-    $('chartSub').textContent=(state.area==='all'?'전체 평형':'전체 평형 중 '+state.area)+' 기준 · 단위 만원';
+    var sq=state.qDisplay;
+    $('chartTitle').textContent=aptName ? aptName+' 월별 최저·최고 실거래' : (state.q ? '‘'+sq+'’ 검색 월별 최저·최고 실거래' : region().dong+' 월별 최저·최고 실거래');
+    $('chartSub').textContent=((state.q&&!aptName)?'‘'+sq+'’ 검색 · ':'')+(state.area==='all'?'전체 평형':'전체 평형 중 '+state.area)+' 기준 · 단위 만원';
     var monthsSorted=DATA.meta.months.slice().sort();
     $('chartRange').textContent=monthsSorted[0].replace('-','.')+' – '+monthsSorted[monthsSorted.length-1].replace('-','.');
 
@@ -749,7 +843,7 @@
     var svg=$('chart');
     svg.setAttribute('width', W); svg.setAttribute('height', H);
     svg.setAttribute('viewBox', '0 0 '+W+' '+H);
-    svg.setAttribute('aria-label', (aptName||region().dong)+' 월별 최저·최고 실거래가 추이');
+    svg.setAttribute('aria-label', (aptName || (state.q ? '‘'+sq+'’ 검색' : region().dong))+' 월별 최저·최고 실거래가 추이');
     svg.innerHTML=out;
 
     // detail box
@@ -803,8 +897,13 @@
       list.innerHTML='';
       list.hidden=true; empty.hidden=false;
       var aptName=state.apt==='all'?null:complexById(state.apt).name;
-      $('emptyDesc').textContent=(ymLabel(state.ym))+' · '+(aptName||'전체 아파트')+' · '+(state.area==='all'?'전체 평형':state.area)+' 조건에는 아직 신고된 실거래가 없어요. 신고기한 30일 이내 거래는 추후 반영될 수 있어요.';
-      $('listSub').textContent=ymLabel(state.ym)+' 기준';
+      var parts=[ymLabel(state.ym)];
+      if(state.q) parts.push('‘'+state.qDisplay+'’ 검색');
+      parts.push(aptName||'전체 아파트');
+      parts.push(state.area==='all'?'전체 평형':state.area);
+      $('emptyDesc').textContent=parts.join(' · ')+' 조건에는 아직 신고된 실거래가 없어요. 신고기한 30일 이내 거래는 추후 반영될 수 있어요.';
+      $('emptyBtn').textContent=state.ym!=='all'?'전체 기간으로 보기':'검색·필터 초기화';
+      $('listSub').textContent=(state.q?'‘'+state.qDisplay+'’ 검색 · ':'')+ymLabel(state.ym)+' 기준';
       $('listChip').textContent='0건';
       return;
     }
@@ -819,9 +918,9 @@
     var span=Math.max(gMax-gMin, 1);
     function pos(v){ return gMax===gMin?50:Math.max(0,Math.min(100,(v-gMin)/span*100)); }
 
-    $('listSub').textContent=ymAll
+    $('listSub').textContent=(state.q?'‘'+state.qDisplay+'’ 검색 · ':'')+(ymAll
       ? DATA.meta.months[0].replace('-','.')+' ~ '+DATA.meta.months[DATA.meta.months.length-1].replace('-','.')+' · 최신 월부터'
-      : ymLabel(state.ym)+' 기준 · 단지·평형별 최저가와 최고가';
+      : ymLabel(state.ym)+' 기준 · 단지·평형별 최저가와 최고가');
     $('listChip').textContent=singles ? '단일 거래 '+singles+'건 포함' : rows.length+'건';
     $('listChip').className='chip'+(singles?' gold':'');
 
@@ -900,6 +999,8 @@
     state.ym=DATA.meta.latest_month||'all';
     state.area='all';
     state.chartIdx=null;
+    state.q=''; state.qDisplay='';
+    syncSearchUI();
     refreshMenus();
     renderAll();
   }
