@@ -42,8 +42,8 @@
   .pill-ico{font-size:11.5px;line-height:1}
   .chev{width:11px;height:11px;flex:0 0 auto;transition:transform .18s;opacity:.65}
   .pill-wrap.open .chev{transform:rotate(180deg)}
-  .menu{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;background:#fff;border:1px solid #E6DFCE;
-    border-radius:14px;box-shadow:0 14px 34px rgba(17,56,46,.18);padding:6px;display:none;z-index:50;}
+  .menu{position:fixed;top:0;left:0;min-width:190px;background:#fff;border:1px solid #E6DFCE;
+    border-radius:14px;box-shadow:0 14px 34px rgba(17,56,46,.18);padding:6px;display:none;z-index:60;}
   .pill-wrap.open .menu{display:block}
   .menu-item{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;padding:9px 10px;
     border-radius:9px;font-size:13px;font-weight:600;color:#34382F;text-align:left;cursor:pointer;white-space:nowrap;}
@@ -340,17 +340,33 @@
     buildMenu($('menu-loc'), REGION_OPTS, function(v){ return v===state.district; });
     buildMenu($('menu-period'), PERIOD_OPTS, function(v){ return v===state.period; });
   }
+  function openMenu(w){
+    var btn = w.querySelector('.pill'), menu = w.querySelector('.menu');
+    closeMenus();
+    w.classList.add('open'); btn.setAttribute('aria-expanded','true');
+    var r = btn.getBoundingClientRect();
+    menu.style.left = '0px'; menu.style.top = '0px';
+    var mw = menu.offsetWidth, mh = menu.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = r.left;
+    if(left + mw > vw - 8) left = vw - mw - 8;
+    left = Math.max(8, left);
+    var top = r.bottom + 6;
+    if(top + mh > vh - 8) top = Math.max(8, r.top - mh - 6);
+    menu.style.left = left + 'px'; menu.style.top = top + 'px';
+  }
   document.querySelectorAll('.pill-wrap').forEach(function(w){
     var btn = w.querySelector('.pill');
     btn.addEventListener('click', function(e){
       e.stopPropagation();
       var wasOpen = w.classList.contains('open');
-      closeMenus();
-      if(!wasOpen){ w.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+      if(wasOpen){ closeMenus(); } else { openMenu(w); }
     });
   });
   document.addEventListener('click', closeMenus);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenus(); });
+  window.addEventListener('scroll', function(){ if(document.querySelector('.pill-wrap.open')) closeMenus(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(document.querySelector('.pill-wrap.open')) closeMenus(); });
 
   $('menu-loc').addEventListener('click', function(e){
     var it = e.target.closest('.menu-item'); if(!it || it.disabled) return;
