@@ -329,6 +329,7 @@
   function mdLabel(date){ var p=date.split('-'); return Number(p[1])+'월 '+Number(p[2])+'일'; }
   function mdShort(date){ var p=date.split('-'); return p[1]+'.'+p[2]; }
   function priceShort(p){
+    if(p===0) return '0';
     if(p>=10000){
       var s=(p/10000).toFixed(2).replace(/\.?0+$/,'');
       return s+'억';
@@ -623,15 +624,16 @@
   }
 
   function niceBounds(minV, maxV){
-    var span=Math.max(maxV-minV, 1500);
-    var lo0=minV-span*0.22, hi0=maxV+span*0.22;
-    var steps=[500,1000,2000,2500,5000,10000,20000,25000,50000];
+    var span=Math.max(maxV-minV, 1000);
+    var lo0=Math.max(0, minV-span*0.12), hi0=maxV+span*0.12;
+    var steps=[500,1000,2000,2500,5000,10000,20000,25000,50000,100000];
     for(var i=0;i<steps.length;i++){
       var s=steps[i];
       var lo=Math.floor(lo0/s)*s, hi=Math.ceil(hi0/s)*s;
-      if((hi-lo)/s<=5) return {lo:lo, hi:hi, step:s};
+      if(lo<0) lo=0;
+      if(hi>lo && (hi-lo)/s<=5) return {lo:lo, hi:hi, step:s};
     }
-    return {lo:Math.floor(lo0/10000)*10000, hi:Math.ceil(hi0/10000)*10000, step:10000};
+    return {lo:0, hi:Math.ceil(hi0/100000)*100000, step:100000};
   }
 
   function chartVisible(){
