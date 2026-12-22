@@ -722,6 +722,15 @@
         var okArea=areaOptions().some(function(a){ return a.v===state.area; });
         if(!okArea) state.area='all';
       }
+      // 지금 연월·평형 조건에 결과가 없으면 전체 기간·전체 평형으로 넓혀서 찾는다
+      if(!filtered().length && (state.ym!=='all' || state.area!=='all')){
+        var relaxed=DATA.records.some(function(r){
+          if(state.regionId!=='all' && r.region_id!==state.regionId) return false;
+          if(state.apt!=='all' && r.apt_id!==state.apt) return false;
+          return matchesQuery(r);
+        });
+        if(relaxed){ state.ym='all'; state.area='all'; }
+      }
     }
     refreshMenus(); renderAll();
   }
