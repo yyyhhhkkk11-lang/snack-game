@@ -101,23 +101,51 @@
     font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi-sub{margin-top:6px;font-size:11px;color:#8B8677;line-height:1.45;word-break:keep-all}
   .kpi-sub .line2{display:block;margin-top:2px;font-weight:700;font-size:10.5px;white-space:nowrap}
-  .kpi-dark{background:linear-gradient(145deg,#11382E 0%,#1A4A3C 100%);border-color:#11382E;box-shadow:0 8px 20px rgba(17,56,46,.24)}
-  .kpi-dark .kpi-label{color:var(--gold)}
-  .kpi-dark .kpi-val{color:#fff}
-  .kpi-dark .kpi-sub{color:rgba(255,255,255,.68)}
-  .kpi-dark .kpi-sub b{color:#fff}
-  .kpi-gold::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),#E7C77D)}
-  .kpi-gold .kpi-val{color:#8A6414}
-  .kpi-val.up{color:var(--up)}
-  .kpi-val.down{color:var(--down)}
-  .kpi-dark .delta{color:#F4D58F}
+  /* 최저·최고 통합 비교 박스 */
+  .kpi-compare{grid-column:1 / -1;position:relative;display:grid;grid-template-columns:1fr 1fr;
+    background:#fff;border:1px solid #E2E8DF;border-radius:18px;overflow:hidden;min-width:0;
+    box-shadow:0 2px 10px rgba(17,56,46,.045)}
+  .kpi-compare::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:1;
+    background:linear-gradient(90deg,#2F6FE0 0%,#1D4ED8 16%,#11382E 50%,#B98F33 84%,#D6AE54 100%)}
+  .cmp-half{min-width:0;padding:15px 14px 13px;display:flex;flex-direction:column;align-items:flex-start}
+  .cmp-min{background:linear-gradient(180deg,#F4F7FC 0%,#FBFDFF 100%)}
+  .cmp-max{position:relative;background:linear-gradient(180deg,#FCF7F2 0%,#FFFDFA 100%)}
+  .cmp-max::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;
+    background:linear-gradient(180deg,rgba(210,218,209,0),#D7DFD6 22%,#D7DFD6 78%,rgba(210,218,209,0))}
+  .cmp-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
+    letter-spacing:-.1px;line-height:1.3}
+  .cmp-min .cmp-label{color:#11382E}
+  .cmp-max .cmp-label{color:#9A6B16}
+  .cmp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .cmp-dot.min{background:#11382E}
+  .cmp-dot.max{background:#D6AE54;box-shadow:inset 0 0 0 1px #C39C3F}
+  .cmp-val{margin-top:5px;font-size:20px;font-weight:800;letter-spacing:-.55px;color:#0F2922;
+    font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .cmp-meta{margin-top:5px;font-size:11.5px;font-weight:600;color:#5D645E;line-height:1.5;
+    letter-spacing:-.1px;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .cmp-meta .nw{white-space:nowrap}
+  .cmp-delta{margin-top:auto;padding-top:9px;display:flex;width:100%}
+  .cmp-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    max-width:100%;padding:5px 11px 6px;border-radius:13px;border:1px solid #E2E8EE;background:#F1F4F8;
+    line-height:1.2;text-align:center;letter-spacing:-.2px}
+  .cmp-badge .cb-label{font-size:12.5px;font-weight:700;color:#53605A;white-space:nowrap}
+  .cmp-badge .cb-delta{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;
+    letter-spacing:-.3px;white-space:nowrap;color:#3E4A44}
+  .cmp-badge.one{padding:7px 11px}
+  .cmp-badge.up{background:#FDF1EF;border-color:#F4D2CD}
+  .cmp-badge.up .cb-label{color:#8B4B44}
+  .cmp-badge.up .cb-delta{color:var(--up)}
+  .cmp-badge.down{background:#EDF2FE;border-color:#CEDCF9}
+  .cmp-badge.down .cb-label{color:#3E5790}
+  .cmp-badge.down .cb-delta{color:var(--down)}
+  .cmp-badge.flat{background:#F4F5F1;border-color:#E4E6DE}
+  .cmp-badge.flat .cb-label{color:#6E6A5C}
+  .cmp-badge.flat .cb-delta{color:#4C564F}
 
   .delta{font-weight:800;font-variant-numeric:tabular-nums}
   .delta.up{color:var(--up)}
   .delta.down{color:var(--down)}
   .delta.flat{color:#8A8474}
-  .kpi-dark .delta.up{color:#FFB3AB}
-  .kpi-dark .delta.down{color:#A8C4FF}
 
   /* 카드 */
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px 15px 15px;margin-top:12px;
@@ -224,6 +252,7 @@
   @media (min-width:660px){
     .wrap{padding:0 22px 44px}
     .kpis{grid-template-columns:repeat(4,1fr)}
+    .kpi-compare{grid-column:span 2}
     .kpi-val{font-size:20px}
     h1{font-size:29px}
     .deal-row{display:grid;grid-template-columns:236px minmax(0,1fr);column-gap:18px;align-items:start}
@@ -249,6 +278,10 @@
     .chev{width:11px;height:11px}
     .kpi{padding:12px 11px 11px}
     .kpi-val{font-size:18.5px}
+    .cmp-half{padding:13px 10px 11px}
+    .cmp-val{font-size:18px}
+    .cmp-badge{padding:5px 9px 6px}
+    .cmp-badge.one{padding:6px 9px}
     .price-val{font-size:16.5px}
     .price-box{padding:8px 9px}
     .cd-val{font-size:15px}
@@ -316,15 +349,19 @@
       <div class="kpi-val" id="kpiCount">—</div>
       <div class="kpi-sub" id="kpiCountSub"></div>
     </div>
-    <div class="kpi kpi-dark">
-      <div class="kpi-label">최저 실거래가</div>
-      <div class="kpi-val" id="kpiMin">—</div>
-      <div class="kpi-sub" id="kpiMinSub"></div>
-    </div>
-    <div class="kpi kpi-gold">
-      <div class="kpi-label">최고 실거래가</div>
-      <div class="kpi-val" id="kpiMax">—</div>
-      <div class="kpi-sub" id="kpiMaxSub"></div>
+    <div class="kpi-compare" role="group" aria-label="최저·최고 실거래가">
+      <div class="cmp-half cmp-min">
+        <div class="cmp-label"><span class="cmp-dot min" aria-hidden="true"></span>최저 실거래가</div>
+        <div class="cmp-val" id="kpiMin">—</div>
+        <div class="cmp-meta" id="kpiMinSub">—</div>
+        <div class="cmp-delta" id="kpiMinDelta"></div>
+      </div>
+      <div class="cmp-half cmp-max">
+        <div class="cmp-label"><span class="cmp-dot max" aria-hidden="true"></span>최고 실거래가</div>
+        <div class="cmp-val" id="kpiMax">—</div>
+        <div class="cmp-meta" id="kpiMaxSub">—</div>
+        <div class="cmp-delta" id="kpiMaxDelta"></div>
+      </div>
     </div>
   </section>
 
@@ -722,8 +759,8 @@
 
     if(!rows.length){
       $('kpiCount').textContent='0개'; $('kpiCountSub').textContent='조건에 맞는 실거래 기록이 없어요';
-      $('kpiMin').textContent='—'; $('kpiMinSub').textContent='—';
-      $('kpiMax').textContent='—'; $('kpiMaxSub').textContent='—';
+      $('kpiMin').textContent='—'; $('kpiMinSub').textContent='—'; $('kpiMinDelta').innerHTML='';
+      $('kpiMax').textContent='—'; $('kpiMaxSub').textContent='—'; $('kpiMaxDelta').innerHTML='';
       return;
     }
 
@@ -740,16 +777,27 @@
     });
     var ymAll=state.ym==='all';
     $('kpiMin').textContent=minRec.min.price_label;
-    $('kpiMinSub').innerHTML=esc(minRec.apt)+' · <span style="white-space:nowrap">'+esc(minRec.area_group)+'</span> · '+minRec.min.floor+'층<span class="line2">'+deltaLine('min',minRec)+'</span>';
+    $('kpiMinSub').innerHTML=metaLine(minRec.apt, minRec.area_group, minRec.min.floor);
+    $('kpiMinDelta').innerHTML=deltaBadge('min',minRec);
     $('kpiMax').textContent=maxRec.max.price_label;
-    $('kpiMaxSub').innerHTML=esc(maxRec.apt)+' · <span style="white-space:nowrap">'+esc(maxRec.area_group)+'</span> · '+maxRec.max.floor+'층<span class="line2">'+deltaLine('max',maxRec)+'</span>';
+    $('kpiMaxSub').innerHTML=metaLine(maxRec.apt, maxRec.area_group, maxRec.max.floor);
+    $('kpiMaxDelta').innerHTML=deltaBadge('max',maxRec);
 
-    function deltaLine(kind, rec){
-      if(ymAll) return '기간 중 '+(kind==='min'?'최저':'최고')+' · '+mdLabel(rec[kind].date);
+    function metaLine(apt, area, floor){
+      return esc(apt)+'&nbsp;· <span class="nw">'+esc(area)+'</span>&nbsp;· <span class="nw">'+floor+'층</span>';
+    }
+    function deltaBadge(kind, rec){
+      var kindKo=kind==='min'?'최저':'최고';
+      if(ymAll){
+        return '<span class="cmp-badge flat"><span class="cb-label">기간 중 '+kindKo+'</span><span class="cb-delta">'+mdLabel(rec[kind].date)+'</span></span>';
+      }
       var pr=prevMonthStats(kind);
-      if(!pr) return '전월 기록 없음';
+      if(!pr) return '<span class="cmp-badge flat one"><span class="cb-label">전월 기록 없음</span></span>';
       var rate=pct(pr[kind].price_manwon, rec[kind].price_manwon);
-      return '전월 '+(kind==='min'?'최저가':'최고가')+' 대비 '+deltaHTML(rate);
+      if(!isFinite(rate)) return '<span class="cmp-badge flat one"><span class="cb-label">전월 기록 없음</span></span>';
+      if(Math.abs(rate)<0.05) return '<span class="cmp-badge flat"><span class="cb-label">전월 '+kindKo+'가 대비</span><span class="cb-delta">0.0%</span></span>';
+      var up=rate>0;
+      return '<span class="cmp-badge '+(up?'up':'down')+'"><span class="cb-label">전월 '+kindKo+'가 대비</span><span class="cb-delta">'+(up?'▲ ':'▼ ')+Math.abs(rate).toFixed(1)+'%</span></span>';
     }
   }
 
