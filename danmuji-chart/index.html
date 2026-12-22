@@ -582,16 +582,16 @@
     });
     var ymAll=state.ym==='all';
     $('kpiMin').textContent=minRec.min.price_label;
-    $('kpiMinSub').innerHTML=esc(minRec.apt)+' · '+esc(minRec.area_group)+' · '+minRec.min.floor+'층<span class="line2">'+deltaLine('min',minRec)+'</span>';
+    $('kpiMinSub').innerHTML=esc(minRec.apt)+' · <span style="white-space:nowrap">'+esc(minRec.area_group)+'</span> · '+minRec.min.floor+'층<span class="line2">'+deltaLine('min',minRec)+'</span>';
     $('kpiMax').textContent=maxRec.max.price_label;
-    $('kpiMaxSub').innerHTML=esc(maxRec.apt)+' · '+esc(maxRec.area_group)+' · '+maxRec.max.floor+'층<span class="line2">'+deltaLine('max',maxRec)+'</span>';
+    $('kpiMaxSub').innerHTML=esc(maxRec.apt)+' · <span style="white-space:nowrap">'+esc(maxRec.area_group)+'</span> · '+maxRec.max.floor+'층<span class="line2">'+deltaLine('max',maxRec)+'</span>';
 
     function deltaLine(kind, rec){
       if(ymAll) return '기간 중 '+(kind==='min'?'최저':'최고')+' · '+mdLabel(rec[kind].date);
       var pr=prevMonthStats(kind);
       if(!pr) return '전월 기록 없음';
       var rate=pct(pr[kind].price_manwon, rec[kind].price_manwon);
-      return '전월 대비 '+deltaHTML(rate);
+      return '전월 '+(kind==='min'?'최저가':'최고가')+' 대비 '+deltaHTML(rate);
     }
   }
 
