@@ -651,7 +651,8 @@
     var aptName=state.apt==='all'?null:complexById(state.apt).name;
     $('chartTitle').textContent=aptName ? aptName+' 월별 최저·최고 실거래' : region().dong+' 월별 최저·최고 실거래';
     $('chartSub').textContent=(state.area==='all'?'전체 평형':'전체 평형 중 '+state.area)+' 기준 · 단위 만원';
-    $('chartRange').textContent=agg[0].ym.replace('-','.')+' – '+agg[agg.length-1].ym.replace('-','.');
+    var monthsSorted=DATA.meta.months.slice().sort();
+    $('chartRange').textContent=monthsSorted[0].replace('-','.')+' – '+monthsSorted[monthsSorted.length-1].replace('-','.');
 
     var W=Math.max(250, Math.floor($('chart').parentNode.clientWidth||320));
     var small=W<420;
@@ -688,7 +689,7 @@
 
     // x labels
     for(var j=0;j<n;j++){
-      var mm=Number(agg[j].ym.split('-')[1]);
+      var mm=Number(monthsSorted[j].split('-')[1]);
       out+='<text x="'+xs[j].toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="'+(j===ai?'#11382E':'#918B7B')+'" font-weight="'+(j===ai?'800':'600')+'">'+mm+'월</text>';
     }
 
@@ -768,11 +769,11 @@
           +'</div>';
       }
     } else {
-      det.innerHTML='<div class="cd-month">'+ymKo(agg[ai].ym)+' <span class="cd-hint">이 달은 거래 기록이 없어요</span></div>';
+      det.innerHTML='<div class="cd-month">'+ymKo(monthsSorted[ai])+' <span class="cd-hint">이 달은 거래 기록이 없어요</span></div>';
     }
 
     $('chartNote').textContent='점 하나가 그 달의 최저가 1건과 최고가 1건이에요. 두 점 사이 영역은 그 달 거래 가격의 범위를 나타내요.'
-      +(DATA.meta.latest_month===agg[n-1].ym?' 2026년 12월은 계약 신고가 진행 중이라 거래 건수가 적을 수 있어요.':'');
+      +(DATA.meta.latest_month===monthsSorted[n-1]?' 2026년 12월은 계약 신고가 진행 중이라 거래 건수가 적을 수 있어요.':'');
   }
 
   $('chart').addEventListener('pointermove', function(e){
