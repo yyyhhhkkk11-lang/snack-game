@@ -1,9 +1,9 @@
 {
  "meta": {
-  "version": 4,
-  "title": "단무지 실거래가 · 수원·분당·과천·수지 6개 동",
-  "regions_note": "수원시 장안구 정자동·천천동, 수원시 팔달구 화서동, 성남시 분당구 정자동, 과천시 원문동, 용인시 수지구 풍덕천동",
-  "generated_at": "2026-12-23T09:04:34+09:00",
+  "version": 5,
+  "title": "단무지 실거래가 · 수도권 10개 동",
+  "regions_note": "수원시 장안구 정자동·천천동, 수원시 팔달구 화서동, 성남시 분당구 정자동, 과천시 원문동, 용인시 수지구 풍덕천동, 서울시 마포구 상암동·용산구 이촌동·성동구 옥수동·송파구 잠실동",
+  "generated_at": "2026-12-23T10:06:44+09:00",
   "source": "국토교통부 실거래가 공개시스템 아파트매매 실거래자료",
   "source_detail": "apt-info.com 단지별 최근 실거래 내역 집계",
   "source_date": "2026-12-22",
@@ -16,7 +16,7 @@
   ],
   "latest_month": "2026-12",
   "excluded": {
-   "direct": 7,
+   "direct": 12,
    "direct_detail": [
     {
      "sido": "경기도",
@@ -87,6 +87,56 @@
      "area_m2": 129.72,
      "floor": 12,
      "price_manwon": 253000
+    },
+    {
+     "sido": "서울특별시",
+     "sigungu": "서울시 마포구",
+     "dong": "상암동",
+     "apt": "상암월드컵파크3단지",
+     "date": "2026-10-26",
+     "area_m2": 84.94,
+     "floor": 7,
+     "price_manwon": 110000
+    },
+    {
+     "sido": "서울특별시",
+     "sigungu": "서울시 성동구",
+     "dong": "옥수동",
+     "apt": "극동그린",
+     "date": "2026-10-28",
+     "area_m2": 84.92,
+     "floor": 8,
+     "price_manwon": 165000
+    },
+    {
+     "sido": "서울특별시",
+     "sigungu": "서울시 성동구",
+     "dong": "옥수동",
+     "apt": "극동그린",
+     "date": "2026-10-15",
+     "area_m2": 84.92,
+     "floor": 17,
+     "price_manwon": 120000
+    },
+    {
+     "sido": "서울특별시",
+     "sigungu": "서울시 송파구",
+     "dong": "잠실동",
+     "apt": "레이크팰리스",
+     "date": "2026-09-10",
+     "area_m2": 135.82,
+     "floor": 9,
+     "price_manwon": 362500
+    },
+    {
+     "sido": "서울특별시",
+     "sigungu": "서울시 송파구",
+     "dong": "잠실동",
+     "apt": "리센츠",
+     "date": "2026-10-30",
+     "area_m2": 84.99,
+     "floor": 21,
+     "price_manwon": 320000
     }
    ],
    "canceled": 0
@@ -94,8 +144,9 @@
   "notes": [
    "월·단지·평형별 최저가 1건과 최고가 1건만 저장하는 경량 구조입니다. 거래가 1건뿐이면 single=true로 표시합니다.",
    "각 동은 apt-info.com 최근 3개월 거래가 많은 상위 단지 8곳을 담았습니다(과천시 원문동은 과천시에서 가장 활발한 동으로, 해당 동의 전체 단지 2곳).",
-   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.41~59.99㎡ → 전용 59㎡, 83.4~85.0㎡ → 전용 84㎡). 경계값이 갈리지 않도록 34.5~36.5㎡ → 전용 35㎡, 36.5~38.5㎡ → 전용 38㎡, 38.5~40.5㎡ → 전용 40㎡, 40.5~42.5㎡ → 전용 42㎡, 42.5~44.0㎡ → 전용 43㎡, 47.5~50.5㎡ → 전용 49㎡, 58.0~61.0㎡ → 전용 59㎡, 68.0~70.0㎡ → 전용 69㎡, 72.0~77.0㎡ → 전용 74㎡, 83.0~86.0㎡ → 전용 84㎡, 99.0~101.0㎡ → 전용 99㎡, 112.0~117.0㎡ → 전용 114㎡, 171.5~173.5㎡ → 전용 172㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
-   "직거래 7건은 시세 왜곡을 막기 위해 최저·최고 계산에서 제외했습니다.",
+   "서울시 마포구 상암동·용산구 이촌동·성동구 옥수동·송파구 잠실동은 각 구에서 최근 3개월 거래가 가장 활발한 법정동입니다. 성동구는 홍익동의 최근 3개월 거래 66건 중 63건이 2026년 준공 단지(THE청아진)의 직거래여서, 직거래를 뺀 거래가 가장 많은 옥수동을 담았습니다.",
+   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.41~59.99㎡ → 전용 59㎡, 83.4~85.0㎡ → 전용 84㎡). 경계값이 갈리지 않도록 27.0~28.5㎡ → 전용 28㎡, 34.5~36.4㎡ → 전용 35㎡, 36.4~37.3㎡ → 전용 37㎡, 37.3~38.5㎡ → 전용 38㎡, 38.5~40.5㎡ → 전용 40㎡, 40.5~42.5㎡ → 전용 42㎡, 42.5~44.0㎡ → 전용 43㎡, 47.5~50.5㎡ → 전용 49㎡, 58.0~61.0㎡ → 전용 59㎡, 68.0~70.0㎡ → 전용 69㎡, 72.0~75.5㎡ → 전용 74㎡, 76.0~78.0㎡ → 전용 77㎡, 79.5~82.0㎡ → 전용 81㎡, 83.0~86.0㎡ → 전용 84㎡, 95.0~97.0㎡ → 전용 96㎡, 99.0~101.0㎡ → 전용 99㎡, 103.5~106.0㎡ → 전용 105㎡, 112.0~117.0㎡ → 전용 114㎡, 135.0~139.5㎡ → 전용 137㎡, 171.5~173.5㎡ → 전용 172㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
+   "직거래 12건은 시세 왜곡을 막기 위해 최저·최고 계산에서 제외했습니다.",
    "신고기한 30일 이내 거래는 추후 반영될 수 있습니다."
   ]
  },
@@ -409,6 +460,238 @@
      "name": "e편한세상수지",
      "built": 2017,
      "address": "경기도 용인시 수지구 풍덕천동 1209"
+    }
+   ]
+  },
+  {
+   "id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "label": "서울시 마포구 상암동",
+   "short": "마포 상암동",
+   "complexes": [
+    {
+     "id": "mp-worldcup-park-7",
+     "name": "상암월드컵파크7단지",
+     "built": 2005,
+     "address": "서울특별시 마포구 상암동 1660"
+    },
+    {
+     "id": "mp-worldcup-park-3",
+     "name": "상암월드컵파크3단지",
+     "built": 2003,
+     "address": "서울특별시 마포구 상암동 1643"
+    },
+    {
+     "id": "mp-dmc-centralpark-1",
+     "name": "DMC상암센트럴파크1단지",
+     "built": 2009,
+     "address": "서울특별시 마포구 상암동 1630"
+    },
+    {
+     "id": "mp-worldcup-park-4",
+     "name": "상암월드컵파크4단지",
+     "built": 2006,
+     "address": "서울특별시 마포구 상암동 1655"
+    },
+    {
+     "id": "mp-worldcup-park-2",
+     "name": "상암월드컵파크2단지",
+     "built": 2003,
+     "address": "서울특별시 마포구 상암동 1637"
+    },
+    {
+     "id": "mp-dmc-centralpark-2",
+     "name": "DMC상암센트럴파크2단지",
+     "built": 2009,
+     "address": "서울특별시 마포구 상암동 1618"
+    },
+    {
+     "id": "mp-worldcup-park-6",
+     "name": "상암월드컵파크6단지",
+     "built": 2005,
+     "address": "서울특별시 마포구 상암동 1689"
+    },
+    {
+     "id": "mp-worldcup-park-10",
+     "name": "상암월드컵파크10단지",
+     "built": 2010,
+     "address": "서울특별시 마포구 상암동 1736"
+    }
+   ]
+  },
+  {
+   "id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "label": "서울시 용산구 이촌동",
+   "short": "용산 이촌동",
+   "complexes": [
+    {
+     "id": "ys-hangaram",
+     "name": "한가람",
+     "built": 1998,
+     "address": "서울특별시 용산구 이촌동 404"
+    },
+    {
+     "id": "ys-gangchon",
+     "name": "강촌",
+     "built": 1998,
+     "address": "서울특별시 용산구 이촌동 402"
+    },
+    {
+     "id": "ys-ichon-kolon-a",
+     "name": "이촌코오롱(A)",
+     "built": 1999,
+     "address": "서울특별시 용산구 이촌동 412"
+    },
+    {
+     "id": "ys-hyundai-mansion",
+     "name": "현대맨숀",
+     "built": 1974,
+     "address": "서울특별시 용산구 이촌동 301-160"
+    },
+    {
+     "id": "ys-jangmi",
+     "name": "장미",
+     "built": 1975,
+     "address": "서울특별시 용산구 이촌동 302-64"
+    },
+    {
+     "id": "ys-samik",
+     "name": "삼익",
+     "built": 1979,
+     "address": "서울특별시 용산구 이촌동 300-301"
+    },
+    {
+     "id": "ys-daerim",
+     "name": "대림",
+     "built": 1994,
+     "address": "서울특별시 용산구 이촌동 395"
+    },
+    {
+     "id": "ys-miju-b",
+     "name": "미주B",
+     "built": 1976,
+     "address": "서울특별시 용산구 이촌동 302-48"
+    }
+   ]
+  },
+  {
+   "id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "label": "서울시 성동구 옥수동",
+   "short": "성동 옥수동",
+   "complexes": [
+    {
+     "id": "sd-oksu-parkhills-101-116",
+     "name": "옥수파크힐스101동~116동",
+     "built": 2016,
+     "address": "서울특별시 성동구 옥수동 528"
+    },
+    {
+     "id": "sd-raemian-oksu-riverzen",
+     "name": "래미안 옥수 리버젠",
+     "built": 2012,
+     "address": "서울특별시 성동구 옥수동 561"
+    },
+    {
+     "id": "sd-oksu-samsung",
+     "name": "옥수삼성",
+     "built": 1999,
+     "address": "서울특별시 성동구 옥수동 250"
+    },
+    {
+     "id": "sd-geukdong",
+     "name": "극동",
+     "built": 1986,
+     "address": "서울특별시 성동구 옥수동 428"
+    },
+    {
+     "id": "sd-geukdong-green",
+     "name": "극동그린",
+     "built": 1997,
+     "address": "서울특별시 성동구 옥수동 436"
+    },
+    {
+     "id": "sd-hannam-heights",
+     "name": "한남하이츠",
+     "built": 1982,
+     "address": "서울특별시 성동구 옥수동 220-1"
+    },
+    {
+     "id": "sd-oksu-heights",
+     "name": "옥수하이츠",
+     "built": 1998,
+     "address": "서울특별시 성동구 옥수동 100"
+    },
+    {
+     "id": "sd-oksu-hyundai",
+     "name": "현대",
+     "built": 1990,
+     "address": "서울특별시 성동구 옥수동 4"
+    }
+   ]
+  },
+  {
+   "id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "label": "서울시 송파구 잠실동",
+   "short": "송파 잠실동",
+   "complexes": [
+    {
+     "id": "sp-jamsil-els",
+     "name": "잠실엘스",
+     "built": 2008,
+     "address": "서울특별시 송파구 잠실동 19"
+    },
+    {
+     "id": "sp-ricenz",
+     "name": "리센츠",
+     "built": 2008,
+     "address": "서울특별시 송파구 잠실동 22"
+    },
+    {
+     "id": "sp-jugong-5",
+     "name": "주공아파트 5단지",
+     "built": 1978,
+     "address": "서울특별시 송파구 잠실동 27"
+    },
+    {
+     "id": "sp-trigium",
+     "name": "트리지움",
+     "built": 2007,
+     "address": "서울특별시 송파구 잠실동 35"
+    },
+    {
+     "id": "sp-lake-palace",
+     "name": "레이크팰리스",
+     "built": 2006,
+     "address": "서울특별시 송파구 잠실동 44"
+    },
+    {
+     "id": "sp-woosung",
+     "name": "우성아파트",
+     "built": 1981,
+     "address": "서울특별시 송파구 잠실동 101-1"
+    },
+    {
+     "id": "sp-woosung-4",
+     "name": "우성4차",
+     "built": 1983,
+     "address": "서울특별시 송파구 잠실동 320"
+    },
+    {
+     "id": "sp-galleria-palace",
+     "name": "갤러리아팰리스",
+     "built": 2005,
+     "address": "서울특별시 송파구 잠실동 40"
     }
    ]
   }
@@ -7081,6 +7364,2976 @@
     "floor": 18,
     "date": "2026-12-04",
     "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-7",
+   "apt": "상암월드컵파크7단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 138500,
+    "price_label": "13억 8,500만",
+    "floor": 9,
+    "date": "2026-09-22",
+    "area_m2": 84.9
+   },
+   "max": {
+    "price_manwon": 138500,
+    "price_label": "13억 8,500만",
+    "floor": 9,
+    "date": "2026-09-22",
+    "area_m2": 84.9
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-3",
+   "apt": "상암월드컵파크3단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 127000,
+    "price_label": "12억 7,000만",
+    "floor": 2,
+    "date": "2026-09-08",
+    "area_m2": 84.84
+   },
+   "max": {
+    "price_manwon": 143000,
+    "price_label": "14억 3,000만",
+    "floor": 7,
+    "date": "2026-09-30",
+    "area_m2": 84.84
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-4",
+   "apt": "상암월드컵파크4단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 175000,
+    "price_label": "17억 5,000만",
+    "floor": 18,
+    "date": "2026-09-21",
+    "area_m2": 84.66
+   },
+   "max": {
+    "price_manwon": 180000,
+    "price_label": "18억",
+    "floor": 21,
+    "date": "2026-09-20",
+    "area_m2": 84.7
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-2",
+   "apt": "상암월드컵파크2단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 119800,
+    "price_label": "11억 9,800만",
+    "floor": 2,
+    "date": "2026-09-02",
+    "area_m2": 49.8
+   },
+   "max": {
+    "price_manwon": 119800,
+    "price_label": "11억 9,800만",
+    "floor": 2,
+    "date": "2026-09-02",
+    "area_m2": 49.8
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-7",
+   "apt": "상암월드컵파크7단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 131000,
+    "price_label": "13억 1,000만",
+    "floor": 3,
+    "date": "2026-10-27",
+    "area_m2": 84.74
+   },
+   "max": {
+    "price_manwon": 146000,
+    "price_label": "14억 6,000만",
+    "floor": 9,
+    "date": "2026-10-08",
+    "area_m2": 84.45
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-3",
+   "apt": "상암월드컵파크3단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 138000,
+    "price_label": "13억 8,000만",
+    "floor": 15,
+    "date": "2026-10-20",
+    "area_m2": 84.84
+   },
+   "max": {
+    "price_manwon": 145000,
+    "price_label": "14억 5,000만",
+    "floor": 8,
+    "date": "2026-10-07",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-dmc-centralpark-1",
+   "apt": "DMC상암센트럴파크1단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 139500,
+    "price_label": "13억 9,500만",
+    "floor": 8,
+    "date": "2026-10-27",
+    "area_m2": 84.91
+   },
+   "max": {
+    "price_manwon": 139500,
+    "price_label": "13억 9,500만",
+    "floor": 8,
+    "date": "2026-10-27",
+    "area_m2": 84.91
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-4",
+   "apt": "상암월드컵파크4단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 125000,
+    "price_label": "12억 5,000만",
+    "floor": 18,
+    "date": "2026-10-21",
+    "area_m2": 84.81
+   },
+   "max": {
+    "price_manwon": 165000,
+    "price_label": "16억 5,000만",
+    "floor": 10,
+    "date": "2026-10-28",
+    "area_m2": 84.81
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-2",
+   "apt": "상암월드컵파크2단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 96000,
+    "price_label": "9억 6,000만",
+    "floor": 16,
+    "date": "2026-10-30",
+    "area_m2": 59.92
+   },
+   "max": {
+    "price_manwon": 96000,
+    "price_label": "9억 6,000만",
+    "floor": 16,
+    "date": "2026-10-30",
+    "area_m2": 59.92
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-dmc-centralpark-2",
+   "apt": "DMC상암센트럴파크2단지",
+   "area_group": "전용 37㎡",
+   "area_key": 37,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 67000,
+    "price_label": "6억 7,000만",
+    "floor": 7,
+    "date": "2026-10-15",
+    "area_m2": 36.69
+   },
+   "max": {
+    "price_manwon": 67000,
+    "price_label": "6억 7,000만",
+    "floor": 7,
+    "date": "2026-10-15",
+    "area_m2": 36.69
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-6",
+   "apt": "상암월드컵파크6단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 138000,
+    "price_label": "13억 8,000만",
+    "floor": 5,
+    "date": "2026-10-30",
+    "area_m2": 84.53
+   },
+   "max": {
+    "price_manwon": 138000,
+    "price_label": "13억 8,000만",
+    "floor": 5,
+    "date": "2026-10-30",
+    "area_m2": 84.53
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-10",
+   "apt": "상암월드컵파크10단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 100000,
+    "price_label": "10억",
+    "floor": 1,
+    "date": "2026-10-01",
+    "area_m2": 59.73
+   },
+   "max": {
+    "price_manwon": 100000,
+    "price_label": "10억",
+    "floor": 1,
+    "date": "2026-10-01",
+    "area_m2": 59.73
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-10",
+   "apt": "상암월드컵파크10단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 4,
+    "date": "2026-10-20",
+    "area_m2": 84.89
+   },
+   "max": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 4,
+    "date": "2026-10-20",
+    "area_m2": 84.89
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-7",
+   "apt": "상암월드컵파크7단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 140000,
+    "price_label": "14억",
+    "floor": 6,
+    "date": "2026-11-05",
+    "area_m2": 84.9
+   },
+   "max": {
+    "price_manwon": 140500,
+    "price_label": "14억 500만",
+    "floor": 4,
+    "date": "2026-11-28",
+    "area_m2": 84.9
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-3",
+   "apt": "상암월드컵파크3단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 142000,
+    "price_label": "14억 2,000만",
+    "floor": 13,
+    "date": "2026-11-27",
+    "area_m2": 84.84
+   },
+   "max": {
+    "price_manwon": 150000,
+    "price_label": "15억",
+    "floor": 10,
+    "date": "2026-11-23",
+    "area_m2": 84.94
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-dmc-centralpark-1",
+   "apt": "DMC상암센트럴파크1단지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 132000,
+    "price_label": "13억 2,000만",
+    "floor": 2,
+    "date": "2026-11-02",
+    "area_m2": 84.91
+   },
+   "max": {
+    "price_manwon": 143000,
+    "price_label": "14억 3,000만",
+    "floor": 8,
+    "date": "2026-11-03",
+    "area_m2": 84.91
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-4",
+   "apt": "상암월드컵파크4단지",
+   "area_group": "전용 105㎡",
+   "area_key": 105,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 196000,
+    "price_label": "19억 6,000만",
+    "floor": 16,
+    "date": "2026-11-09",
+    "area_m2": 104.78
+   },
+   "max": {
+    "price_manwon": 196000,
+    "price_label": "19억 6,000만",
+    "floor": 16,
+    "date": "2026-11-09",
+    "area_m2": 104.78
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-2",
+   "apt": "상암월드컵파크2단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 132000,
+    "price_label": "13억 2,000만",
+    "floor": 8,
+    "date": "2026-11-18",
+    "area_m2": 59.92
+   },
+   "max": {
+    "price_manwon": 132000,
+    "price_label": "13억 2,000만",
+    "floor": 8,
+    "date": "2026-11-18",
+    "area_m2": 59.92
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-dmc-centralpark-2",
+   "apt": "DMC상암센트럴파크2단지",
+   "area_group": "전용 37㎡",
+   "area_key": 37,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 69000,
+    "price_label": "6억 9,000만",
+    "floor": 7,
+    "date": "2026-11-14",
+    "area_m2": 36.69
+   },
+   "max": {
+    "price_manwon": 69000,
+    "price_label": "6억 9,000만",
+    "floor": 7,
+    "date": "2026-11-14",
+    "area_m2": 36.69
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-mapo-sangam",
+   "sido": "서울특별시",
+   "sigungu": "서울시 마포구",
+   "dong": "상암동",
+   "apt_id": "mp-worldcup-park-6",
+   "apt": "상암월드컵파크6단지",
+   "area_group": "전용 105㎡",
+   "area_key": 105,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 168000,
+    "price_label": "16억 8,000만",
+    "floor": 10,
+    "date": "2026-11-02",
+    "area_m2": 104.32
+   },
+   "max": {
+    "price_manwon": 168000,
+    "price_label": "16억 8,000만",
+    "floor": 10,
+    "date": "2026-11-02",
+    "area_m2": 104.32
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hangaram",
+   "apt": "한가람",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 238000,
+    "price_label": "23억 8,000만",
+    "floor": 4,
+    "date": "2026-09-02",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 249500,
+    "price_label": "24억 9,500만",
+    "floor": 13,
+    "date": "2026-09-14",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hangaram",
+   "apt": "한가람",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 263500,
+    "price_label": "26억 3,500만",
+    "floor": 2,
+    "date": "2026-09-28",
+    "area_m2": 84.96
+   },
+   "max": {
+    "price_manwon": 263500,
+    "price_label": "26억 3,500만",
+    "floor": 2,
+    "date": "2026-09-28",
+    "area_m2": 84.96
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hangaram",
+   "apt": "한가람",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 237000,
+    "price_label": "23억 7,000만",
+    "floor": 7,
+    "date": "2026-10-23",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 250000,
+    "price_label": "25억",
+    "floor": 15,
+    "date": "2026-10-31",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-gangchon",
+   "apt": "강촌",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 237000,
+    "price_label": "23억 7,000만",
+    "floor": 17,
+    "date": "2026-10-22",
+    "area_m2": 59.12
+   },
+   "max": {
+    "price_manwon": 237000,
+    "price_label": "23억 7,000만",
+    "floor": 17,
+    "date": "2026-10-22",
+    "area_m2": 59.12
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-ichon-kolon-a",
+   "apt": "이촌코오롱(A)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 259000,
+    "price_label": "25억 9,000만",
+    "floor": 2,
+    "date": "2026-10-24",
+    "area_m2": 84.78
+   },
+   "max": {
+    "price_manwon": 259000,
+    "price_label": "25억 9,000만",
+    "floor": 2,
+    "date": "2026-10-24",
+    "area_m2": 84.78
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hyundai-mansion",
+   "apt": "현대맨숀",
+   "area_group": "전용 121㎡",
+   "area_key": 121,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 350000,
+    "price_label": "35억",
+    "floor": 14,
+    "date": "2026-10-07",
+    "area_m2": 121.44
+   },
+   "max": {
+    "price_manwon": 350000,
+    "price_label": "35억",
+    "floor": 14,
+    "date": "2026-10-07",
+    "area_m2": 121.44
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-jangmi",
+   "apt": "장미",
+   "area_group": "전용 197㎡",
+   "area_key": 197,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 319000,
+    "price_label": "31억 9,000만",
+    "floor": 11,
+    "date": "2026-10-22",
+    "area_m2": 196.71
+   },
+   "max": {
+    "price_manwon": 319000,
+    "price_label": "31억 9,000만",
+    "floor": 11,
+    "date": "2026-10-22",
+    "area_m2": 196.71
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-samik",
+   "apt": "삼익",
+   "area_group": "전용 105㎡",
+   "area_key": 105,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 12,
+    "date": "2026-10-24",
+    "area_m2": 104.86
+   },
+   "max": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 12,
+    "date": "2026-10-24",
+    "area_m2": 104.86
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-daerim",
+   "apt": "대림",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 195000,
+    "price_label": "19억 5,000만",
+    "floor": 9,
+    "date": "2026-10-13",
+    "area_m2": 59.22
+   },
+   "max": {
+    "price_manwon": 195000,
+    "price_label": "19억 5,000만",
+    "floor": 9,
+    "date": "2026-10-13",
+    "area_m2": 59.22
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hangaram",
+   "apt": "한가람",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 238000,
+    "price_label": "23억 8,000만",
+    "floor": 8,
+    "date": "2026-11-02",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 238000,
+    "price_label": "23억 8,000만",
+    "floor": 8,
+    "date": "2026-11-02",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-gangchon",
+   "apt": "강촌",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 4,
+    "date": "2026-11-16",
+    "area_m2": 59.12
+   },
+   "max": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 4,
+    "date": "2026-11-16",
+    "area_m2": 59.12
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-gangchon",
+   "apt": "강촌",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 20,
+    "date": "2026-11-06",
+    "area_m2": 84.77
+   },
+   "max": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 20,
+    "date": "2026-11-06",
+    "area_m2": 84.77
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-ichon-kolon-a",
+   "apt": "이촌코오롱(A)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 235000,
+    "price_label": "23억 5,000만",
+    "floor": 13,
+    "date": "2026-11-13",
+    "area_m2": 59.82
+   },
+   "max": {
+    "price_manwon": 235000,
+    "price_label": "23억 5,000만",
+    "floor": 13,
+    "date": "2026-11-13",
+    "area_m2": 59.82
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-hyundai-mansion",
+   "apt": "현대맨숀",
+   "area_group": "전용 146㎡",
+   "area_key": 146,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 374980,
+    "price_label": "37억 4,980만",
+    "floor": 12,
+    "date": "2026-11-04",
+    "area_m2": 146.38
+   },
+   "max": {
+    "price_manwon": 374980,
+    "price_label": "37억 4,980만",
+    "floor": 12,
+    "date": "2026-11-04",
+    "area_m2": 146.38
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-miju-b",
+   "apt": "미주B",
+   "area_group": "전용 149㎡",
+   "area_key": 149,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 191000,
+    "price_label": "19억 1,000만",
+    "floor": 2,
+    "date": "2026-11-07",
+    "area_m2": 149.12
+   },
+   "max": {
+    "price_manwon": 191000,
+    "price_label": "19억 1,000만",
+    "floor": 2,
+    "date": "2026-11-07",
+    "area_m2": 149.12
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-yongsan-ichon",
+   "sido": "서울특별시",
+   "sigungu": "서울시 용산구",
+   "dong": "이촌동",
+   "apt_id": "ys-ichon-kolon-a",
+   "apt": "이촌코오롱(A)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 12,
+    "date": "2026-12-05",
+    "area_m2": 59.82
+   },
+   "max": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 12,
+    "date": "2026-12-05",
+    "area_m2": 59.82
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 232000,
+    "price_label": "23억 2,000만",
+    "floor": 17,
+    "date": "2026-09-03",
+    "area_m2": 59.91
+   },
+   "max": {
+    "price_manwon": 242000,
+    "price_label": "24억 2,000만",
+    "floor": 15,
+    "date": "2026-09-10",
+    "area_m2": 59.78
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 250000,
+    "price_label": "25억",
+    "floor": 8,
+    "date": "2026-09-05",
+    "area_m2": 84.64
+   },
+   "max": {
+    "price_manwon": 250000,
+    "price_label": "25억",
+    "floor": 8,
+    "date": "2026-09-05",
+    "area_m2": 84.64
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-raemian-oksu-riverzen",
+   "apt": "래미안 옥수 리버젠",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 290000,
+    "price_label": "29억",
+    "floor": 1,
+    "date": "2026-09-11",
+    "area_m2": 113.52
+   },
+   "max": {
+    "price_manwon": 290000,
+    "price_label": "29억",
+    "floor": 1,
+    "date": "2026-09-11",
+    "area_m2": 113.52
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-samsung",
+   "apt": "옥수삼성",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 227000,
+    "price_label": "22억 7,000만",
+    "floor": 5,
+    "date": "2026-09-19",
+    "area_m2": 84.82
+   },
+   "max": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 9,
+    "date": "2026-09-18",
+    "area_m2": 84.82
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-geukdong",
+   "apt": "극동",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 196000,
+    "price_label": "19억 6,000만",
+    "floor": 7,
+    "date": "2026-09-19",
+    "area_m2": 84.74
+   },
+   "max": {
+    "price_manwon": 196000,
+    "price_label": "19억 6,000만",
+    "floor": 7,
+    "date": "2026-09-19",
+    "area_m2": 84.74
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 189000,
+    "price_label": "18억 9,000만",
+    "floor": 12,
+    "date": "2026-10-17",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 239000,
+    "price_label": "23억 9,000만",
+    "floor": 7,
+    "date": "2026-10-24",
+    "area_m2": 59.91
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 250000,
+    "price_label": "25억",
+    "floor": 10,
+    "date": "2026-10-30",
+    "area_m2": 84.3
+   },
+   "max": {
+    "price_manwon": 265000,
+    "price_label": "26억 5,000만",
+    "floor": 10,
+    "date": "2026-10-01",
+    "area_m2": 84.51
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-raemian-oksu-riverzen",
+   "apt": "래미안 옥수 리버젠",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 219000,
+    "price_label": "21억 9,000만",
+    "floor": 11,
+    "date": "2026-10-02",
+    "area_m2": 59.25
+   },
+   "max": {
+    "price_manwon": 247000,
+    "price_label": "24억 7,000만",
+    "floor": 11,
+    "date": "2026-10-17",
+    "area_m2": 59.84
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-raemian-oksu-riverzen",
+   "apt": "래미안 옥수 리버젠",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 237000,
+    "price_label": "23억 7,000만",
+    "floor": 8,
+    "date": "2026-10-26",
+    "area_m2": 84.81
+   },
+   "max": {
+    "price_manwon": 285000,
+    "price_label": "28억 5,000만",
+    "floor": 9,
+    "date": "2026-10-01",
+    "area_m2": 84.81
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-samsung",
+   "apt": "옥수삼성",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 195500,
+    "price_label": "19억 5,500만",
+    "floor": 13,
+    "date": "2026-10-02",
+    "area_m2": 59.7
+   },
+   "max": {
+    "price_manwon": 200000,
+    "price_label": "20억",
+    "floor": 9,
+    "date": "2026-10-06",
+    "area_m2": 59.7
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-geukdong-green",
+   "apt": "극동그린",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 159000,
+    "price_label": "15억 9,000만",
+    "floor": 1,
+    "date": "2026-10-03",
+    "area_m2": 84.92
+   },
+   "max": {
+    "price_manwon": 159000,
+    "price_label": "15억 9,000만",
+    "floor": 1,
+    "date": "2026-10-03",
+    "area_m2": 84.92
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-hannam-heights",
+   "apt": "한남하이츠",
+   "area_group": "전용 88㎡",
+   "area_key": 88,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 280000,
+    "price_label": "28억",
+    "floor": 6,
+    "date": "2026-10-19",
+    "area_m2": 87.67
+   },
+   "max": {
+    "price_manwon": 280000,
+    "price_label": "28억",
+    "floor": 6,
+    "date": "2026-10-19",
+    "area_m2": 87.67
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-hannam-heights",
+   "apt": "한남하이츠",
+   "area_group": "전용 101㎡",
+   "area_key": 101,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 304000,
+    "price_label": "30억 4,000만",
+    "floor": 12,
+    "date": "2026-10-15",
+    "area_m2": 101.09
+   },
+   "max": {
+    "price_manwon": 304000,
+    "price_label": "30억 4,000만",
+    "floor": 12,
+    "date": "2026-10-15",
+    "area_m2": 101.09
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-heights",
+   "apt": "옥수하이츠",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 315000,
+    "price_label": "31억 5,000만",
+    "floor": 11,
+    "date": "2026-10-26",
+    "area_m2": 114.78
+   },
+   "max": {
+    "price_manwon": 315000,
+    "price_label": "31억 5,000만",
+    "floor": 11,
+    "date": "2026-10-26",
+    "area_m2": 114.78
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-hyundai",
+   "apt": "현대",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 220000,
+    "price_label": "22억",
+    "floor": 4,
+    "date": "2026-10-31",
+    "area_m2": 84.9
+   },
+   "max": {
+    "price_manwon": 220000,
+    "price_label": "22억",
+    "floor": 4,
+    "date": "2026-10-31",
+    "area_m2": 84.9
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 225000,
+    "price_label": "22억 5,000만",
+    "floor": 2,
+    "date": "2026-11-09",
+    "area_m2": 59.78
+   },
+   "max": {
+    "price_manwon": 244000,
+    "price_label": "24억 4,000만",
+    "floor": 18,
+    "date": "2026-11-04",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-raemian-oksu-riverzen",
+   "apt": "래미안 옥수 리버젠",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 216000,
+    "price_label": "21억 6,000만",
+    "floor": 1,
+    "date": "2026-11-06",
+    "area_m2": 59.25
+   },
+   "max": {
+    "price_manwon": 237000,
+    "price_label": "23억 7,000만",
+    "floor": 5,
+    "date": "2026-11-20",
+    "area_m2": 59.98
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-raemian-oksu-riverzen",
+   "apt": "래미안 옥수 리버젠",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 325000,
+    "price_label": "32억 5,000만",
+    "floor": 14,
+    "date": "2026-11-03",
+    "area_m2": 113.52
+   },
+   "max": {
+    "price_manwon": 325000,
+    "price_label": "32억 5,000만",
+    "floor": 14,
+    "date": "2026-11-03",
+    "area_m2": 113.52
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-samsung",
+   "apt": "옥수삼성",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 200000,
+    "price_label": "20억",
+    "floor": 6,
+    "date": "2026-11-21",
+    "area_m2": 59.7
+   },
+   "max": {
+    "price_manwon": 200000,
+    "price_label": "20억",
+    "floor": 6,
+    "date": "2026-11-21",
+    "area_m2": 59.7
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-geukdong",
+   "apt": "극동",
+   "area_group": "전용 69㎡",
+   "area_key": 69,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 167000,
+    "price_label": "16억 7,000만",
+    "floor": 5,
+    "date": "2026-11-25",
+    "area_m2": 68.58
+   },
+   "max": {
+    "price_manwon": 169000,
+    "price_label": "16억 9,000만",
+    "floor": 6,
+    "date": "2026-11-26",
+    "area_m2": 68.58
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-oksu-parkhills-101-116",
+   "apt": "옥수파크힐스101동~116동",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 242500,
+    "price_label": "24억 2,500만",
+    "floor": 6,
+    "date": "2026-12-01",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 242500,
+    "price_label": "24억 2,500만",
+    "floor": 6,
+    "date": "2026-12-01",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-seongdong-oksu",
+   "sido": "서울특별시",
+   "sigungu": "서울시 성동구",
+   "dong": "옥수동",
+   "apt_id": "sd-geukdong",
+   "apt": "극동",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 185000,
+    "price_label": "18억 5,000만",
+    "floor": 14,
+    "date": "2026-12-11",
+    "area_m2": 84.74
+   },
+   "max": {
+    "price_manwon": 185000,
+    "price_label": "18억 5,000만",
+    "floor": 14,
+    "date": "2026-12-11",
+    "area_m2": 84.74
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 292000,
+    "price_label": "29억 2,000만",
+    "floor": 18,
+    "date": "2026-09-11",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 294000,
+    "price_label": "29억 4,000만",
+    "floor": 11,
+    "date": "2026-09-18",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 320000,
+    "price_label": "32억",
+    "floor": 23,
+    "date": "2026-09-21",
+    "area_m2": 84.8
+   },
+   "max": {
+    "price_manwon": 360000,
+    "price_label": "36억",
+    "floor": 17,
+    "date": "2026-09-10",
+    "area_m2": 84.8
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 28㎡",
+   "area_key": 28,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 150000,
+    "price_label": "15억",
+    "floor": 6,
+    "date": "2026-09-18",
+    "area_m2": 27.68
+   },
+   "max": {
+    "price_manwon": 195000,
+    "price_label": "19억 5,000만",
+    "floor": 32,
+    "date": "2026-09-28",
+    "area_m2": 27.68
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 336000,
+    "price_label": "33억 6,000만",
+    "floor": 18,
+    "date": "2026-09-29",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 360000,
+    "price_label": "36억",
+    "floor": 27,
+    "date": "2026-09-08",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 77㎡",
+   "area_key": 77,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 392700,
+    "price_label": "39억 2,700만",
+    "floor": 11,
+    "date": "2026-09-21",
+    "area_m2": 76.5
+   },
+   "max": {
+    "price_manwon": 405700,
+    "price_label": "40억 5,700만",
+    "floor": 12,
+    "date": "2026-09-22",
+    "area_m2": 76.5
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 83㎡",
+   "area_key": 83,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 417300,
+    "price_label": "41억 7,300만",
+    "floor": 11,
+    "date": "2026-09-22",
+    "area_m2": 82.51
+   },
+   "max": {
+    "price_manwon": 417300,
+    "price_label": "41억 7,300만",
+    "floor": 11,
+    "date": "2026-09-22",
+    "area_m2": 82.51
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 300000,
+    "price_label": "30억",
+    "floor": 13,
+    "date": "2026-09-17",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 300000,
+    "price_label": "30억",
+    "floor": 13,
+    "date": "2026-09-17",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 310000,
+    "price_label": "31억",
+    "floor": 16,
+    "date": "2026-09-23",
+    "area_m2": 84.95
+   },
+   "max": {
+    "price_manwon": 325000,
+    "price_label": "32억 5,000만",
+    "floor": 12,
+    "date": "2026-09-18",
+    "area_m2": 84.83
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 149㎡",
+   "area_key": 149,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 415000,
+    "price_label": "41억 5,000만",
+    "floor": 30,
+    "date": "2026-09-22",
+    "area_m2": 149.45
+   },
+   "max": {
+    "price_manwon": 415000,
+    "price_label": "41억 5,000만",
+    "floor": 30,
+    "date": "2026-09-22",
+    "area_m2": 149.45
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 307000,
+    "price_label": "30억 7,000만",
+    "floor": 6,
+    "date": "2026-09-21",
+    "area_m2": 84.82
+   },
+   "max": {
+    "price_manwon": 320000,
+    "price_label": "32억",
+    "floor": 9,
+    "date": "2026-09-21",
+    "area_m2": 84.82
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 380000,
+    "price_label": "38억",
+    "floor": 25,
+    "date": "2026-09-05",
+    "area_m2": 136.74
+   },
+   "max": {
+    "price_manwon": 380000,
+    "price_label": "38억",
+    "floor": 25,
+    "date": "2026-09-05",
+    "area_m2": 136.74
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung",
+   "apt": "우성아파트",
+   "area_group": "전용 96㎡",
+   "area_key": 96,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 340000,
+    "price_label": "34억",
+    "floor": 9,
+    "date": "2026-09-28",
+    "area_m2": 96.65
+   },
+   "max": {
+    "price_manwon": 340000,
+    "price_label": "34억",
+    "floor": 9,
+    "date": "2026-09-28",
+    "area_m2": 96.65
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung-4",
+   "apt": "우성4차",
+   "area_group": "전용 81㎡",
+   "area_key": 81,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 2,
+    "date": "2026-09-10",
+    "area_m2": 81.14
+   },
+   "max": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 2,
+    "date": "2026-09-10",
+    "area_m2": 81.14
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-galleria-palace",
+   "apt": "갤러리아팰리스",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 297000,
+    "price_label": "29억 7,000만",
+    "floor": 29,
+    "date": "2026-09-18",
+    "area_m2": 138.56
+   },
+   "max": {
+    "price_manwon": 297000,
+    "price_label": "29억 7,000만",
+    "floor": 29,
+    "date": "2026-09-18",
+    "area_m2": 138.56
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 265000,
+    "price_label": "26억 5,000만",
+    "floor": 10,
+    "date": "2026-10-10",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 288000,
+    "price_label": "28억 8,000만",
+    "floor": 21,
+    "date": "2026-10-30",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 9,
+   "single": false,
+   "min": {
+    "price_manwon": 310000,
+    "price_label": "31억",
+    "floor": 10,
+    "date": "2026-10-19",
+    "area_m2": 84.88
+   },
+   "max": {
+    "price_manwon": 337000,
+    "price_label": "33억 7,000만",
+    "floor": 18,
+    "date": "2026-10-01",
+    "area_m2": 84.8
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 28㎡",
+   "area_key": 28,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 149500,
+    "price_label": "14억 9,500만",
+    "floor": 9,
+    "date": "2026-10-30",
+    "area_m2": 27.68
+   },
+   "max": {
+    "price_manwon": 150000,
+    "price_label": "15억",
+    "floor": 13,
+    "date": "2026-10-31",
+    "area_m2": 27.68
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 323000,
+    "price_label": "32억 3,000만",
+    "floor": 4,
+    "date": "2026-10-26",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 355000,
+    "price_label": "35억 5,000만",
+    "floor": 18,
+    "date": "2026-10-24",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 124㎡",
+   "area_key": 124,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 395000,
+    "price_label": "39억 5,000만",
+    "floor": 9,
+    "date": "2026-10-09",
+    "area_m2": 124.22
+   },
+   "max": {
+    "price_manwon": 435000,
+    "price_label": "43억 5,000만",
+    "floor": 23,
+    "date": "2026-10-31",
+    "area_m2": 124.22
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 77㎡",
+   "area_key": 77,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 372700,
+    "price_label": "37억 2,700만",
+    "floor": 15,
+    "date": "2026-10-21",
+    "area_m2": 76.5
+   },
+   "max": {
+    "price_manwon": 377700,
+    "price_label": "37억 7,700만",
+    "floor": 7,
+    "date": "2026-10-28",
+    "area_m2": 76.5
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 83㎡",
+   "area_key": 83,
+   "count": 8,
+   "single": false,
+   "min": {
+    "price_manwon": 406500,
+    "price_label": "40억 6,500만",
+    "floor": 3,
+    "date": "2026-10-10",
+    "area_m2": 82.61
+   },
+   "max": {
+    "price_manwon": 444500,
+    "price_label": "44억 4,500만",
+    "floor": 6,
+    "date": "2026-10-08",
+    "area_m2": 82.61
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 285000,
+    "price_label": "28억 5,000만",
+    "floor": 15,
+    "date": "2026-10-16",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 292500,
+    "price_label": "29억 2,500만",
+    "floor": 25,
+    "date": "2026-10-05",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 303000,
+    "price_label": "30억 3,000만",
+    "floor": 8,
+    "date": "2026-10-31",
+    "area_m2": 84.95
+   },
+   "max": {
+    "price_manwon": 318000,
+    "price_label": "31억 8,000만",
+    "floor": 8,
+    "date": "2026-10-22",
+    "area_m2": 84.95
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 375000,
+    "price_label": "37억 5,000만",
+    "floor": 15,
+    "date": "2026-10-14",
+    "area_m2": 114.7
+   },
+   "max": {
+    "price_manwon": 375000,
+    "price_label": "37억 5,000만",
+    "floor": 15,
+    "date": "2026-10-14",
+    "area_m2": 114.7
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 249990,
+    "price_label": "24억 9,990만",
+    "floor": 1,
+    "date": "2026-10-24",
+    "area_m2": 59.97
+   },
+   "max": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 15,
+    "date": "2026-10-31",
+    "area_m2": 59.97
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 359000,
+    "price_label": "35억 9,000만",
+    "floor": 18,
+    "date": "2026-10-24",
+    "area_m2": 136.74
+   },
+   "max": {
+    "price_manwon": 359000,
+    "price_label": "35억 9,000만",
+    "floor": 18,
+    "date": "2026-10-24",
+    "area_m2": 136.74
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung",
+   "apt": "우성아파트",
+   "area_group": "전용 81㎡",
+   "area_key": 81,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 297000,
+    "price_label": "29억 7,000만",
+    "floor": 10,
+    "date": "2026-10-28",
+    "area_m2": 80.39
+   },
+   "max": {
+    "price_manwon": 297000,
+    "price_label": "29억 7,000만",
+    "floor": 10,
+    "date": "2026-10-28",
+    "area_m2": 80.39
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung",
+   "apt": "우성아파트",
+   "area_group": "전용 131㎡",
+   "area_key": 131,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 352000,
+    "price_label": "35억 2,000만",
+    "floor": 1,
+    "date": "2026-10-06",
+    "area_m2": 131.08
+   },
+   "max": {
+    "price_manwon": 369000,
+    "price_label": "36억 9,000만",
+    "floor": 1,
+    "date": "2026-10-24",
+    "area_m2": 131.08
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung-4",
+   "apt": "우성4차",
+   "area_group": "전용 96㎡",
+   "area_key": 96,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 260000,
+    "price_label": "26억",
+    "floor": 2,
+    "date": "2026-10-20",
+    "area_m2": 95.84
+   },
+   "max": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 10,
+    "date": "2026-10-26",
+    "area_m2": 95.84
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-galleria-palace",
+   "apt": "갤러리아팰리스",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 315000,
+    "price_label": "31억 5,000만",
+    "floor": 39,
+    "date": "2026-10-06",
+    "area_m2": 137.04
+   },
+   "max": {
+    "price_manwon": 315000,
+    "price_label": "31억 5,000만",
+    "floor": 39,
+    "date": "2026-10-06",
+    "area_m2": 137.04
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 20,
+    "date": "2026-11-28",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 270000,
+    "price_label": "27억",
+    "floor": 20,
+    "date": "2026-11-28",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 9,
+   "single": false,
+   "min": {
+    "price_manwon": 310000,
+    "price_label": "31억",
+    "floor": 22,
+    "date": "2026-11-09",
+    "area_m2": 84.8
+   },
+   "max": {
+    "price_manwon": 328000,
+    "price_label": "32억 8,000만",
+    "floor": 15,
+    "date": "2026-11-10",
+    "area_m2": 84.8
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 120㎡",
+   "area_key": 120,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 400000,
+    "price_label": "40억",
+    "floor": 14,
+    "date": "2026-11-11",
+    "area_m2": 119.93
+   },
+   "max": {
+    "price_manwon": 400000,
+    "price_label": "40억",
+    "floor": 14,
+    "date": "2026-11-11",
+    "area_m2": 119.93
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 28㎡",
+   "area_key": 28,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 116000,
+    "price_label": "11억 6,000만",
+    "floor": 16,
+    "date": "2026-11-18",
+    "area_m2": 27.68
+   },
+   "max": {
+    "price_manwon": 165000,
+    "price_label": "16억 5,000만",
+    "floor": 12,
+    "date": "2026-11-14",
+    "area_m2": 27.68
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 8,
+   "single": false,
+   "min": {
+    "price_manwon": 310000,
+    "price_label": "31억",
+    "floor": 21,
+    "date": "2026-11-28",
+    "area_m2": 84.99
+   },
+   "max": {
+    "price_manwon": 352000,
+    "price_label": "35억 2,000만",
+    "floor": 17,
+    "date": "2026-11-02",
+    "area_m2": 84.99
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 124㎡",
+   "area_key": 124,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 390000,
+    "price_label": "39억",
+    "floor": 7,
+    "date": "2026-11-25",
+    "area_m2": 124.22
+   },
+   "max": {
+    "price_manwon": 390000,
+    "price_label": "39억",
+    "floor": 7,
+    "date": "2026-11-25",
+    "area_m2": 124.22
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 77㎡",
+   "area_key": 77,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 364700,
+    "price_label": "36억 4,700만",
+    "floor": 10,
+    "date": "2026-11-11",
+    "area_m2": 76.5
+   },
+   "max": {
+    "price_manwon": 375700,
+    "price_label": "37억 5,700만",
+    "floor": 14,
+    "date": "2026-11-13",
+    "area_m2": 76.5
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 83㎡",
+   "area_key": 83,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 397500,
+    "price_label": "39억 7,500만",
+    "floor": 12,
+    "date": "2026-11-19",
+    "area_m2": 82.61
+   },
+   "max": {
+    "price_manwon": 437300,
+    "price_label": "43억 7,300만",
+    "floor": 15,
+    "date": "2026-11-07",
+    "area_m2": 82.51
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 263000,
+    "price_label": "26억 3,000만",
+    "floor": 3,
+    "date": "2026-11-14",
+    "area_m2": 59.88
+   },
+   "max": {
+    "price_manwon": 280000,
+    "price_label": "28억",
+    "floor": 7,
+    "date": "2026-11-20",
+    "area_m2": 59.88
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 305000,
+    "price_label": "30억 5,000만",
+    "floor": 3,
+    "date": "2026-11-03",
+    "area_m2": 84.83
+   },
+   "max": {
+    "price_manwon": 305000,
+    "price_label": "30억 5,000만",
+    "floor": 3,
+    "date": "2026-11-03",
+    "area_m2": 84.83
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-trigium",
+   "apt": "트리지움",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 365000,
+    "price_label": "36억 5,000만",
+    "floor": 17,
+    "date": "2026-11-24",
+    "area_m2": 114.7
+   },
+   "max": {
+    "price_manwon": 375000,
+    "price_label": "37억 5,000만",
+    "floor": 14,
+    "date": "2026-11-05",
+    "area_m2": 114.7
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 291000,
+    "price_label": "29억 1,000만",
+    "floor": 2,
+    "date": "2026-11-05",
+    "area_m2": 84.82
+   },
+   "max": {
+    "price_manwon": 296000,
+    "price_label": "29억 6,000만",
+    "floor": 10,
+    "date": "2026-11-14",
+    "area_m2": 84.82
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-lake-palace",
+   "apt": "레이크팰리스",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 360000,
+    "price_label": "36억",
+    "floor": 14,
+    "date": "2026-11-04",
+    "area_m2": 116.19
+   },
+   "max": {
+    "price_manwon": 360000,
+    "price_label": "36억",
+    "floor": 14,
+    "date": "2026-11-04",
+    "area_m2": 116.19
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung",
+   "apt": "우성아파트",
+   "area_group": "전용 81㎡",
+   "area_key": 81,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 280000,
+    "price_label": "28억",
+    "floor": 5,
+    "date": "2026-11-27",
+    "area_m2": 80.35
+   },
+   "max": {
+    "price_manwon": 282000,
+    "price_label": "28억 2,000만",
+    "floor": 10,
+    "date": "2026-11-28",
+    "area_m2": 80.35
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung-4",
+   "apt": "우성4차",
+   "area_group": "전용 81㎡",
+   "area_key": 81,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 254500,
+    "price_label": "25억 4,500만",
+    "floor": 8,
+    "date": "2026-11-02",
+    "area_m2": 81.14
+   },
+   "max": {
+    "price_manwon": 254500,
+    "price_label": "25억 4,500만",
+    "floor": 8,
+    "date": "2026-11-02",
+    "area_m2": 81.14
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-woosung-4",
+   "apt": "우성4차",
+   "area_group": "전용 96㎡",
+   "area_key": 96,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 250000,
+    "price_label": "25억",
+    "floor": 12,
+    "date": "2026-11-18",
+    "area_m2": 95.84
+   },
+   "max": {
+    "price_manwon": 263000,
+    "price_label": "26억 3,000만",
+    "floor": 6,
+    "date": "2026-11-14",
+    "area_m2": 95.84
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 268000,
+    "price_label": "26억 8,000만",
+    "floor": 7,
+    "date": "2026-12-12",
+    "area_m2": 59.96
+   },
+   "max": {
+    "price_manwon": 268000,
+    "price_label": "26억 8,000만",
+    "floor": 7,
+    "date": "2026-12-12",
+    "area_m2": 59.96
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 334000,
+    "price_label": "33억 4,000만",
+    "floor": 5,
+    "date": "2026-12-05",
+    "area_m2": 84.8
+   },
+   "max": {
+    "price_manwon": 334000,
+    "price_label": "33억 4,000만",
+    "floor": 5,
+    "date": "2026-12-05",
+    "area_m2": 84.8
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jamsil-els",
+   "apt": "잠실엘스",
+   "area_group": "전용 120㎡",
+   "area_key": 120,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 409000,
+    "price_label": "40억 9,000만",
+    "floor": 6,
+    "date": "2026-12-08",
+    "area_m2": 119.93
+   },
+   "max": {
+    "price_manwon": 409000,
+    "price_label": "40억 9,000만",
+    "floor": 6,
+    "date": "2026-12-08",
+    "area_m2": 119.93
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-ricenz",
+   "apt": "리센츠",
+   "area_group": "전용 28㎡",
+   "area_key": 28,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 150000,
+    "price_label": "15억",
+    "floor": 8,
+    "date": "2026-12-03",
+    "area_m2": 27.68
+   },
+   "max": {
+    "price_manwon": 150000,
+    "price_label": "15억",
+    "floor": 8,
+    "date": "2026-12-03",
+    "area_m2": 27.68
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-jugong-5",
+   "apt": "주공아파트 5단지",
+   "area_group": "전용 83㎡",
+   "area_key": 83,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 409500,
+    "price_label": "40억 9,500만",
+    "floor": 12,
+    "date": "2026-12-01",
+    "area_m2": 82.61
+   },
+   "max": {
+    "price_manwon": 409500,
+    "price_label": "40억 9,500만",
+    "floor": 12,
+    "date": "2026-12-01",
+    "area_m2": 82.61
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seoul-songpa-jamsil",
+   "sido": "서울특별시",
+   "sigungu": "서울시 송파구",
+   "dong": "잠실동",
+   "apt_id": "sp-galleria-palace",
+   "apt": "갤러리아팰리스",
+   "area_group": "전용 152㎡",
+   "area_key": 152,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 300000,
+    "price_label": "30억",
+    "floor": 11,
+    "date": "2026-12-04",
+    "area_m2": 152.0
+   },
+   "max": {
+    "price_manwon": 300000,
+    "price_label": "30억",
+    "floor": 11,
+    "date": "2026-12-04",
+    "area_m2": 152.0
    }
   }
  ]
