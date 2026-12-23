@@ -1,8 +1,9 @@
 {
  "meta": {
-  "version": 3,
-  "title": "단무지 실거래가 · 수원시 장안구 정자동·천천동, 팔달구 화서동",
-  "generated_at": "2026-12-23T07:57:19+09:00",
+  "version": 4,
+  "title": "단무지 실거래가 · 수원·분당·과천·수지 6개 동",
+  "regions_note": "수원시 장안구 정자동·천천동, 수원시 팔달구 화서동, 성남시 분당구 정자동, 과천시 원문동, 용인시 수지구 풍덕천동",
+  "generated_at": "2026-12-23T09:04:34+09:00",
   "source": "국토교통부 실거래가 공개시스템 아파트매매 실거래자료",
   "source_detail": "apt-info.com 단지별 최근 실거래 내역 집계",
   "source_date": "2026-12-22",
@@ -15,9 +16,11 @@
   ],
   "latest_month": "2026-12",
   "excluded": {
-   "direct": 2,
+   "direct": 7,
    "direct_detail": [
     {
+     "sido": "경기도",
+     "sigungu": "수원시 장안구",
      "dong": "정자동",
      "apt": "화서역파크푸르지오",
      "date": "2026-09-15",
@@ -26,20 +29,73 @@
      "price_manwon": 100000
     },
     {
+     "sido": "경기도",
+     "sigungu": "수원시 장안구",
      "dong": "정자동",
      "apt": "동신2단지",
      "date": "2026-09-28",
      "area_m2": 69.14,
      "floor": 8,
      "price_manwon": 28000
+    },
+    {
+     "sido": "경기도",
+     "sigungu": "과천시",
+     "dong": "원문동",
+     "apt": "과천위버필드",
+     "date": "2026-12-08",
+     "area_m2": 35.93,
+     "floor": 7,
+     "price_manwon": 133550
+    },
+    {
+     "sido": "경기도",
+     "sigungu": "과천시",
+     "dong": "원문동",
+     "apt": "래미안슈르",
+     "date": "2026-09-09",
+     "area_m2": 84.95,
+     "floor": 11,
+     "price_manwon": 172000
+    },
+    {
+     "sido": "경기도",
+     "sigungu": "성남시 분당구",
+     "dong": "정자동",
+     "apt": "한솔마을(5단지)(주공)",
+     "date": "2026-12-10",
+     "area_m2": 41.85,
+     "floor": 15,
+     "price_manwon": 81000
+    },
+    {
+     "sido": "경기도",
+     "sigungu": "성남시 분당구",
+     "dong": "정자동",
+     "apt": "한솔마을(5단지)(주공)",
+     "date": "2026-09-01",
+     "area_m2": 42.75,
+     "floor": 21,
+     "price_manwon": 78100
+    },
+    {
+     "sido": "경기도",
+     "sigungu": "성남시 분당구",
+     "dong": "정자동",
+     "apt": "상록마을(우성)1",
+     "date": "2026-10-02",
+     "area_m2": 129.72,
+     "floor": 12,
+     "price_manwon": 253000
     }
    ],
    "canceled": 0
   },
   "notes": [
    "월·단지·평형별 최저가 1건과 최고가 1건만 저장하는 경량 구조입니다. 거래가 1건뿐이면 single=true로 표시합니다.",
-   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.41~59.99㎡ → 전용 59㎡, 83.4~85.0㎡ → 전용 84㎡). 경계값이 갈리지 않도록 47.5~50.5㎡ → 전용 49㎡, 58.0~61.0㎡ → 전용 59㎡, 72.0~77.0㎡ → 전용 74㎡, 99.0~101.0㎡ → 전용 99㎡, 112.0~117.0㎡ → 전용 114㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
-   "직거래 2건은 시세 왜곡을 막기 위해 최저·최고 계산에서 제외했습니다.",
+   "각 동은 apt-info.com 최근 3개월 거래가 많은 상위 단지 8곳을 담았습니다(과천시 원문동은 과천시에서 가장 활발한 동으로, 해당 동의 전체 단지 2곳).",
+   "평형(area_group)은 전용면적을 같은 면적대로 묶은 그룹입니다(예: 59.41~59.99㎡ → 전용 59㎡, 83.4~85.0㎡ → 전용 84㎡). 경계값이 갈리지 않도록 34.5~36.5㎡ → 전용 35㎡, 36.5~38.5㎡ → 전용 38㎡, 38.5~40.5㎡ → 전용 40㎡, 40.5~42.5㎡ → 전용 42㎡, 42.5~44.0㎡ → 전용 43㎡, 47.5~50.5㎡ → 전용 49㎡, 58.0~61.0㎡ → 전용 59㎡, 68.0~70.0㎡ → 전용 69㎡, 72.0~77.0㎡ → 전용 74㎡, 83.0~86.0㎡ → 전용 84㎡, 99.0~101.0㎡ → 전용 99㎡, 112.0~117.0㎡ → 전용 114㎡, 171.5~173.5㎡ → 전용 172㎡로 통일했고, 각 거래의 정확한 전용면적은 min.area_m2 / max.area_m2에 그대로 있습니다.",
+   "직거래 7건은 시세 왜곡을 막기 위해 최저·최고 계산에서 제외했습니다.",
    "신고기한 30일 이내 거래는 추후 반영될 수 있습니다."
   ]
  },
@@ -99,7 +155,8 @@
      "built": 1999,
      "address": "경기도 수원시 장안구 정자동 887-1"
     }
-   ]
+   ],
+   "short": "수원 정자동"
   },
   {
    "id": "suwon-jangan-cheoncheon",
@@ -156,7 +213,8 @@
      "built": 2001,
      "address": "경기도 수원시 장안구 천천동 511"
     }
-   ]
+   ],
+   "short": "수원 천천동"
   },
   {
    "id": "suwon-paldal-hwaseo",
@@ -212,6 +270,145 @@
      "name": "꽃뫼버들마을엘지",
      "built": 2001,
      "address": "경기도 수원시 팔달구 화서동 713"
+    }
+   ],
+   "short": "수원 화서동"
+  },
+  {
+   "id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "label": "성남시 분당구 정자동",
+   "short": "분당 정자동",
+   "complexes": [
+    {
+     "id": "sj-hansol-4",
+     "name": "한솔마을(4단지)(주공)",
+     "built": 1994,
+     "address": "경기도 성남시 분당구 정자동 102"
+    },
+    {
+     "id": "sj-hansol-6",
+     "name": "한솔마을(6단지)(주공)",
+     "built": 1995,
+     "address": "경기도 성남시 분당구 정자동 117"
+    },
+    {
+     "id": "sj-hansol-5",
+     "name": "한솔마을(5단지)(주공)",
+     "built": 1994,
+     "address": "경기도 성남시 분당구 정자동 112"
+    },
+    {
+     "id": "sj-jeongdeun-2-donga",
+     "name": "정든마을(2단지)(동아)",
+     "built": 1995,
+     "address": "경기도 성남시 분당구 정자동 198"
+    },
+    {
+     "id": "sj-hansol-1-cheonggu",
+     "name": "한솔마을(1단지)(청구)",
+     "built": 1994,
+     "address": "경기도 성남시 분당구 정자동 110"
+    },
+    {
+     "id": "sj-sangrok-wooseong-1",
+     "name": "상록마을(우성)1",
+     "built": 1994,
+     "address": "경기도 성남시 분당구 정자동 121"
+    },
+    {
+     "id": "sj-hyundai-ipark-1",
+     "name": "현대I-PARK1",
+     "built": 2003,
+     "address": "경기도 성남시 분당구 정자동 9"
+    },
+    {
+     "id": "sj-jeongdeun-6-wooseong",
+     "name": "정든마을(6단지)(우성)",
+     "built": 1994,
+     "address": "경기도 성남시 분당구 정자동 198"
+    }
+   ]
+  },
+  {
+   "id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "label": "과천시 원문동",
+   "short": "과천 원문동",
+   "complexes": [
+    {
+     "id": "gc-raemian-shureu-wonmun",
+     "name": "래미안슈르",
+     "built": 2008,
+     "address": "경기도 과천시 원문동 4"
+    },
+    {
+     "id": "gc-gwacheon-weberfield",
+     "name": "과천위버필드",
+     "built": 2021,
+     "address": "경기도 과천시 원문동 10"
+    }
+   ]
+  },
+  {
+   "id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "label": "용인시 수지구 풍덕천동",
+   "short": "수지 풍덕천동",
+   "complexes": [
+    {
+     "id": "pd-dongbu",
+     "name": "동부",
+     "built": 1995,
+     "address": "경기도 용인시 수지구 풍덕천동 691"
+    },
+    {
+     "id": "pd-sinjeong-jugong-1",
+     "name": "신정마을주공1",
+     "built": 2000,
+     "address": "경기도 용인시 수지구 풍덕천동 1065"
+    },
+    {
+     "id": "pd-hyundai",
+     "name": "현대",
+     "built": 1994,
+     "address": "경기도 용인시 수지구 풍덕천동 700-1"
+    },
+    {
+     "id": "pd-hyundai-seongwoo-8",
+     "name": "현대성우8차",
+     "built": 1999,
+     "address": "경기도 용인시 수지구 풍덕천동 1112"
+    },
+    {
+     "id": "pd-sinjeong-7-sangrok",
+     "name": "신정7단지(상록)공무원",
+     "built": 2000,
+     "address": "경기도 용인시 수지구 풍덕천동 1060"
+    },
+    {
+     "id": "pd-jinsan-samsung-5",
+     "name": "진산마을삼성5차",
+     "built": 2003,
+     "address": "경기도 용인시 수지구 풍덕천동 1167"
+    },
+    {
+     "id": "pd-sinjeong-9",
+     "name": "용인수지신정마을9단지",
+     "built": 2000,
+     "address": "경기도 용인시 수지구 풍덕천동 1104"
+    },
+    {
+     "id": "pd-e-pyeonhansesang",
+     "name": "e편한세상수지",
+     "built": 2017,
+     "address": "경기도 용인시 수지구 풍덕천동 1209"
     }
    ]
   }
@@ -4184,6 +4381,2706 @@
     "floor": 14,
     "date": "2026-12-02",
     "area_m2": 49.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 35㎡",
+   "area_key": 35,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 109500,
+    "price_label": "10억 9,500만",
+    "floor": 3,
+    "date": "2026-09-07",
+    "area_m2": 35.28
+   },
+   "max": {
+    "price_manwon": 112500,
+    "price_label": "11억 2,500만",
+    "floor": 15,
+    "date": "2026-09-02",
+    "area_m2": 35.28
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 152500,
+    "price_label": "15억 2,500만",
+    "floor": 1,
+    "date": "2026-09-09",
+    "area_m2": 58.71
+   },
+   "max": {
+    "price_manwon": 165000,
+    "price_label": "16억 5,000만",
+    "floor": 13,
+    "date": "2026-09-29",
+    "area_m2": 58.19
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-5",
+   "apt": "한솔마을(5단지)(주공)",
+   "area_group": "전용 43㎡",
+   "area_key": 43,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 114000,
+    "price_label": "11억 4,000만",
+    "floor": 9,
+    "date": "2026-09-20",
+    "area_m2": 42.75
+   },
+   "max": {
+    "price_manwon": 143000,
+    "price_label": "14억 3,000만",
+    "floor": 5,
+    "date": "2026-09-12",
+    "area_m2": 42.75
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-2-donga",
+   "apt": "정든마을(2단지)(동아)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 165000,
+    "price_label": "16억 5,000만",
+    "floor": 21,
+    "date": "2026-09-29",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 173000,
+    "price_label": "17억 3,000만",
+    "floor": 14,
+    "date": "2026-09-02",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-1-cheonggu",
+   "apt": "한솔마을(1단지)(청구)",
+   "area_group": "전용 135㎡",
+   "area_key": 135,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 215000,
+    "price_label": "21억 5,000만",
+    "floor": 9,
+    "date": "2026-09-14",
+    "area_m2": 134.95
+   },
+   "max": {
+    "price_manwon": 215000,
+    "price_label": "21억 5,000만",
+    "floor": 9,
+    "date": "2026-09-14",
+    "area_m2": 134.95
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 69㎡",
+   "area_key": 69,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 227000,
+    "price_label": "22억 7,000만",
+    "floor": 11,
+    "date": "2026-09-16",
+    "area_m2": 69.12
+   },
+   "max": {
+    "price_manwon": 227000,
+    "price_label": "22억 7,000만",
+    "floor": 11,
+    "date": "2026-09-16",
+    "area_m2": 69.12
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 124250,
+    "price_label": "12억 4,250만",
+    "floor": 6,
+    "date": "2026-09-05",
+    "area_m2": 48.84
+   },
+   "max": {
+    "price_manwon": 124250,
+    "price_label": "12억 4,250만",
+    "floor": 6,
+    "date": "2026-09-05",
+    "area_m2": 48.84
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 170000,
+    "price_label": "17억",
+    "floor": 9,
+    "date": "2026-09-04",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 185000,
+    "price_label": "18억 5,000만",
+    "floor": 9,
+    "date": "2026-09-14",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 35㎡",
+   "area_key": 35,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 106500,
+    "price_label": "10억 6,500만",
+    "floor": 8,
+    "date": "2026-10-30",
+    "area_m2": 35.28
+   },
+   "max": {
+    "price_manwon": 115000,
+    "price_label": "11억 5,000만",
+    "floor": 7,
+    "date": "2026-10-27",
+    "area_m2": 36.0
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 42㎡",
+   "area_key": 42,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 111000,
+    "price_label": "11억 1,000만",
+    "floor": 15,
+    "date": "2026-10-29",
+    "area_m2": 41.85
+   },
+   "max": {
+    "price_manwon": 122000,
+    "price_label": "12억 2,000만",
+    "floor": 12,
+    "date": "2026-10-17",
+    "area_m2": 41.85
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 38㎡",
+   "area_key": 38,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 111000,
+    "price_label": "11억 1,000만",
+    "floor": 4,
+    "date": "2026-10-19",
+    "area_m2": 37.67
+   },
+   "max": {
+    "price_manwon": 116500,
+    "price_label": "11억 6,500만",
+    "floor": 13,
+    "date": "2026-10-28",
+    "area_m2": 37.67
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 40㎡",
+   "area_key": 40,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 126000,
+    "price_label": "12억 6,000만",
+    "floor": 20,
+    "date": "2026-10-30",
+    "area_m2": 39.87
+   },
+   "max": {
+    "price_manwon": 129700,
+    "price_label": "12억 9,700만",
+    "floor": 17,
+    "date": "2026-10-28",
+    "area_m2": 39.87
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 152000,
+    "price_label": "15억 2,000만",
+    "floor": 2,
+    "date": "2026-10-28",
+    "area_m2": 58.19
+   },
+   "max": {
+    "price_manwon": 167700,
+    "price_label": "16억 7,700만",
+    "floor": 16,
+    "date": "2026-10-30",
+    "area_m2": 58.71
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-5",
+   "apt": "한솔마을(5단지)(주공)",
+   "area_group": "전용 42㎡",
+   "area_key": 42,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 119000,
+    "price_label": "11억 9,000만",
+    "floor": 9,
+    "date": "2026-10-16",
+    "area_m2": 41.85
+   },
+   "max": {
+    "price_manwon": 145000,
+    "price_label": "14억 5,000만",
+    "floor": 5,
+    "date": "2026-10-28",
+    "area_m2": 41.85
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-5",
+   "apt": "한솔마을(5단지)(주공)",
+   "area_group": "전용 43㎡",
+   "area_key": 43,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 117500,
+    "price_label": "11억 7,500만",
+    "floor": 4,
+    "date": "2026-10-19",
+    "area_m2": 42.75
+   },
+   "max": {
+    "price_manwon": 148700,
+    "price_label": "14억 8,700만",
+    "floor": 20,
+    "date": "2026-10-31",
+    "area_m2": 42.75
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-5",
+   "apt": "한솔마을(5단지)(주공)",
+   "area_group": "전용 52㎡",
+   "area_key": 52,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 160000,
+    "price_label": "16억",
+    "floor": 12,
+    "date": "2026-10-14",
+    "area_m2": 51.66
+   },
+   "max": {
+    "price_manwon": 160000,
+    "price_label": "16억",
+    "floor": 12,
+    "date": "2026-10-14",
+    "area_m2": 51.66
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-2-donga",
+   "apt": "정든마을(2단지)(동아)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 128500,
+    "price_label": "12억 8,500만",
+    "floor": 7,
+    "date": "2026-10-30",
+    "area_m2": 48.84
+   },
+   "max": {
+    "price_manwon": 128500,
+    "price_label": "12억 8,500만",
+    "floor": 7,
+    "date": "2026-10-30",
+    "area_m2": 48.84
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-1-cheonggu",
+   "apt": "한솔마을(1단지)(청구)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 135000,
+    "price_label": "13억 5,000만",
+    "floor": 2,
+    "date": "2026-10-02",
+    "area_m2": 49.35
+   },
+   "max": {
+    "price_manwon": 146500,
+    "price_label": "14억 6,500만",
+    "floor": 2,
+    "date": "2026-10-30",
+    "area_m2": 49.35
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-1-cheonggu",
+   "apt": "한솔마을(1단지)(청구)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 183000,
+    "price_label": "18억 3,000만",
+    "floor": 6,
+    "date": "2026-10-15",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 183000,
+    "price_label": "18억 3,000만",
+    "floor": 6,
+    "date": "2026-10-15",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 55㎡",
+   "area_key": 55,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 190000,
+    "price_label": "19억",
+    "floor": 4,
+    "date": "2026-10-30",
+    "area_m2": 55.14
+   },
+   "max": {
+    "price_manwon": 190000,
+    "price_label": "19억",
+    "floor": 4,
+    "date": "2026-10-30",
+    "area_m2": 55.14
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 57㎡",
+   "area_key": 57,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 194000,
+    "price_label": "19억 4,000만",
+    "floor": 8,
+    "date": "2026-10-08",
+    "area_m2": 57.27
+   },
+   "max": {
+    "price_manwon": 194000,
+    "price_label": "19억 4,000만",
+    "floor": 8,
+    "date": "2026-10-08",
+    "area_m2": 57.27
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 102㎡",
+   "area_key": 102,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 254700,
+    "price_label": "25억 4,700만",
+    "floor": 2,
+    "date": "2026-10-17",
+    "area_m2": 101.98
+   },
+   "max": {
+    "price_manwon": 254700,
+    "price_label": "25억 4,700만",
+    "floor": 2,
+    "date": "2026-10-17",
+    "area_m2": 101.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hyundai-ipark-1",
+   "apt": "현대I-PARK1",
+   "area_group": "전용 171㎡",
+   "area_key": 171,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 248000,
+    "price_label": "24억 8,000만",
+    "floor": 10,
+    "date": "2026-10-26",
+    "area_m2": 170.89
+   },
+   "max": {
+    "price_manwon": 248000,
+    "price_label": "24억 8,000만",
+    "floor": 10,
+    "date": "2026-10-26",
+    "area_m2": 170.89
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hyundai-ipark-1",
+   "apt": "현대I-PARK1",
+   "area_group": "전용 172㎡",
+   "area_key": 172,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 230000,
+    "price_label": "23억",
+    "floor": 3,
+    "date": "2026-10-20",
+    "area_m2": 171.78
+   },
+   "max": {
+    "price_manwon": 253000,
+    "price_label": "25억 3,000만",
+    "floor": 28,
+    "date": "2026-10-21",
+    "area_m2": 171.78
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 1,
+    "date": "2026-10-03",
+    "area_m2": 48.84
+   },
+   "max": {
+    "price_manwon": 131000,
+    "price_label": "13억 1,000만",
+    "floor": 14,
+    "date": "2026-10-30",
+    "area_m2": 48.84
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 35㎡",
+   "area_key": 35,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 102000,
+    "price_label": "10억 2,000만",
+    "floor": 2,
+    "date": "2026-11-25",
+    "area_m2": 35.28
+   },
+   "max": {
+    "price_manwon": 111000,
+    "price_label": "11억 1,000만",
+    "floor": 15,
+    "date": "2026-11-13",
+    "area_m2": 35.28
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 42㎡",
+   "area_key": 42,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 112000,
+    "price_label": "11억 2,000만",
+    "floor": 1,
+    "date": "2026-11-25",
+    "area_m2": 41.85
+   },
+   "max": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 10,
+    "date": "2026-11-21",
+    "area_m2": 41.85
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 43㎡",
+   "area_key": 43,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 122000,
+    "price_label": "12억 2,000만",
+    "floor": 16,
+    "date": "2026-11-11",
+    "area_m2": 42.75
+   },
+   "max": {
+    "price_manwon": 131000,
+    "price_label": "13억 1,000만",
+    "floor": 8,
+    "date": "2026-11-06",
+    "area_m2": 42.75
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 38㎡",
+   "area_key": 38,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 111800,
+    "price_label": "11억 1,800만",
+    "floor": 2,
+    "date": "2026-11-14",
+    "area_m2": 37.67
+   },
+   "max": {
+    "price_manwon": 125000,
+    "price_label": "12억 5,000만",
+    "floor": 12,
+    "date": "2026-11-08",
+    "area_m2": 37.67
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 40㎡",
+   "area_key": 40,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 130000,
+    "price_label": "13억",
+    "floor": 13,
+    "date": "2026-11-23",
+    "area_m2": 39.87
+   },
+   "max": {
+    "price_manwon": 130000,
+    "price_label": "13억",
+    "floor": 13,
+    "date": "2026-11-23",
+    "area_m2": 39.87
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 162000,
+    "price_label": "16억 2,000만",
+    "floor": 23,
+    "date": "2026-11-30",
+    "area_m2": 58.71
+   },
+   "max": {
+    "price_manwon": 168000,
+    "price_label": "16억 8,000만",
+    "floor": 18,
+    "date": "2026-11-09",
+    "area_m2": 58.71
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-5",
+   "apt": "한솔마을(5단지)(주공)",
+   "area_group": "전용 43㎡",
+   "area_key": 43,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 145000,
+    "price_label": "14억 5,000만",
+    "floor": 25,
+    "date": "2026-11-06",
+    "area_m2": 42.75
+   },
+   "max": {
+    "price_manwon": 145000,
+    "price_label": "14억 5,000만",
+    "floor": 25,
+    "date": "2026-11-06",
+    "area_m2": 42.75
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-2-donga",
+   "apt": "정든마을(2단지)(동아)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 130000,
+    "price_label": "13억",
+    "floor": 10,
+    "date": "2026-11-04",
+    "area_m2": 48.84
+   },
+   "max": {
+    "price_manwon": 131000,
+    "price_label": "13억 1,000만",
+    "floor": 13,
+    "date": "2026-11-18",
+    "area_m2": 48.84
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-2-donga",
+   "apt": "정든마을(2단지)(동아)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 166000,
+    "price_label": "16억 6,000만",
+    "floor": 8,
+    "date": "2026-11-16",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 179000,
+    "price_label": "17억 9,000만",
+    "floor": 17,
+    "date": "2026-11-03",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-1-cheonggu",
+   "apt": "한솔마을(1단지)(청구)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 6,
+    "date": "2026-11-21",
+    "area_m2": 49.35
+   },
+   "max": {
+    "price_manwon": 148300,
+    "price_label": "14억 8,300만",
+    "floor": 3,
+    "date": "2026-11-16",
+    "area_m2": 49.35
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 57㎡",
+   "area_key": 57,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 194250,
+    "price_label": "19억 4,250만",
+    "floor": 13,
+    "date": "2026-11-25",
+    "area_m2": 57.27
+   },
+   "max": {
+    "price_manwon": 194250,
+    "price_label": "19억 4,250만",
+    "floor": 13,
+    "date": "2026-11-25",
+    "area_m2": 57.27
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-sangrok-wooseong-1",
+   "apt": "상록마을(우성)1",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 249000,
+    "price_label": "24억 9,000만",
+    "floor": 14,
+    "date": "2026-11-10",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 249000,
+    "price_label": "24억 9,000만",
+    "floor": 14,
+    "date": "2026-11-10",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hyundai-ipark-1",
+   "apt": "현대I-PARK1",
+   "area_group": "전용 81㎡",
+   "area_key": 81,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 197000,
+    "price_label": "19억 7,000만",
+    "floor": 23,
+    "date": "2026-11-11",
+    "area_m2": 80.82
+   },
+   "max": {
+    "price_manwon": 197000,
+    "price_label": "19억 7,000만",
+    "floor": 23,
+    "date": "2026-11-11",
+    "area_m2": 80.82
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hyundai-ipark-1",
+   "apt": "현대I-PARK1",
+   "area_group": "전용 172㎡",
+   "area_key": 172,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 255000,
+    "price_label": "25억 5,000만",
+    "floor": 13,
+    "date": "2026-11-11",
+    "area_m2": 172.67
+   },
+   "max": {
+    "price_manwon": 255000,
+    "price_label": "25억 5,000만",
+    "floor": 13,
+    "date": "2026-11-11",
+    "area_m2": 172.67
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 132500,
+    "price_label": "13억 2,500만",
+    "floor": 5,
+    "date": "2026-11-03",
+    "area_m2": 48.84
+   },
+   "max": {
+    "price_manwon": 132500,
+    "price_label": "13억 2,500만",
+    "floor": 5,
+    "date": "2026-11-03",
+    "area_m2": 48.84
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 69㎡",
+   "area_key": 69,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 161000,
+    "price_label": "16억 1,000만",
+    "floor": 1,
+    "date": "2026-11-14",
+    "area_m2": 69.06
+   },
+   "max": {
+    "price_manwon": 161000,
+    "price_label": "16억 1,000만",
+    "floor": 1,
+    "date": "2026-11-14",
+    "area_m2": 69.06
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-jeongdeun-6-wooseong",
+   "apt": "정든마을(6단지)(우성)",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 169500,
+    "price_label": "16억 9,500만",
+    "floor": 1,
+    "date": "2026-11-25",
+    "area_m2": 84.97
+   },
+   "max": {
+    "price_manwon": 169500,
+    "price_label": "16억 9,500만",
+    "floor": 1,
+    "date": "2026-11-25",
+    "area_m2": 84.97
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 35㎡",
+   "area_key": 35,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 107500,
+    "price_label": "10억 7,500만",
+    "floor": 7,
+    "date": "2026-12-08",
+    "area_m2": 35.28
+   },
+   "max": {
+    "price_manwon": 107500,
+    "price_label": "10억 7,500만",
+    "floor": 7,
+    "date": "2026-12-08",
+    "area_m2": 35.28
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-4",
+   "apt": "한솔마을(4단지)(주공)",
+   "area_group": "전용 42㎡",
+   "area_key": 42,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 3,
+    "date": "2026-12-01",
+    "area_m2": 41.85
+   },
+   "max": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 3,
+    "date": "2026-12-01",
+    "area_m2": 41.85
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 38㎡",
+   "area_key": 38,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 118000,
+    "price_label": "11억 8,000만",
+    "floor": 12,
+    "date": "2026-12-05",
+    "area_m2": 37.67
+   },
+   "max": {
+    "price_manwon": 118000,
+    "price_label": "11억 8,000만",
+    "floor": 12,
+    "date": "2026-12-05",
+    "area_m2": 37.67
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-6",
+   "apt": "한솔마을(6단지)(주공)",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 162000,
+    "price_label": "16억 2,000만",
+    "floor": 18,
+    "date": "2026-12-02",
+    "area_m2": 58.71
+   },
+   "max": {
+    "price_manwon": 162000,
+    "price_label": "16억 2,000만",
+    "floor": 18,
+    "date": "2026-12-02",
+    "area_m2": 58.71
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hansol-1-cheonggu",
+   "apt": "한솔마을(1단지)(청구)",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 5,
+    "date": "2026-12-05",
+    "area_m2": 49.35
+   },
+   "max": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 5,
+    "date": "2026-12-05",
+    "area_m2": 49.35
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "seongnam-bundang-jeongja",
+   "sido": "경기도",
+   "sigungu": "성남시 분당구",
+   "dong": "정자동",
+   "apt_id": "sj-hyundai-ipark-1",
+   "apt": "현대I-PARK1",
+   "area_group": "전용 172㎡",
+   "area_key": 172,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 255000,
+    "price_label": "25억 5,000만",
+    "floor": 7,
+    "date": "2026-12-03",
+    "area_m2": 172.67
+   },
+   "max": {
+    "price_manwon": 255000,
+    "price_label": "25억 5,000만",
+    "floor": 7,
+    "date": "2026-12-03",
+    "area_m2": 172.67
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 188500,
+    "price_label": "18억 8,500만",
+    "floor": 9,
+    "date": "2026-09-03",
+    "area_m2": 59.97
+   },
+   "max": {
+    "price_manwon": 189500,
+    "price_label": "18억 9,500만",
+    "floor": 4,
+    "date": "2026-09-13",
+    "area_m2": 59.97
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 20,
+    "date": "2026-09-03",
+    "area_m2": 137.21
+   },
+   "max": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 20,
+    "date": "2026-09-03",
+    "area_m2": 137.21
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 215000,
+    "price_label": "21억 5,000만",
+    "floor": 15,
+    "date": "2026-09-21",
+    "area_m2": 59.95
+   },
+   "max": {
+    "price_manwon": 215000,
+    "price_label": "21억 5,000만",
+    "floor": 15,
+    "date": "2026-09-21",
+    "area_m2": 59.95
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 9,
+    "date": "2026-09-21",
+    "area_m2": 84.98
+   },
+   "max": {
+    "price_manwon": 240000,
+    "price_label": "24억",
+    "floor": 9,
+    "date": "2026-09-21",
+    "area_m2": 84.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 190000,
+    "price_label": "19억",
+    "floor": 16,
+    "date": "2026-10-19",
+    "area_m2": 59.97
+   },
+   "max": {
+    "price_manwon": 190000,
+    "price_label": "19억",
+    "floor": 16,
+    "date": "2026-10-19",
+    "area_m2": 59.97
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 210000,
+    "price_label": "21억",
+    "floor": 2,
+    "date": "2026-10-15",
+    "area_m2": 84.95
+   },
+   "max": {
+    "price_manwon": 220000,
+    "price_label": "22억",
+    "floor": 13,
+    "date": "2026-10-25",
+    "area_m2": 84.96
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 35㎡",
+   "area_key": 35,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 149000,
+    "price_label": "14억 9,000만",
+    "floor": 22,
+    "date": "2026-10-17",
+    "area_m2": 35.93
+   },
+   "max": {
+    "price_manwon": 149000,
+    "price_label": "14억 9,000만",
+    "floor": 22,
+    "date": "2026-10-17",
+    "area_m2": 35.93
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 208000,
+    "price_label": "20억 8,000만",
+    "floor": 4,
+    "date": "2026-10-03",
+    "area_m2": 59.95
+   },
+   "max": {
+    "price_manwon": 215000,
+    "price_label": "21억 5,000만",
+    "floor": 6,
+    "date": "2026-10-31",
+    "area_m2": 59.94
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 188000,
+    "price_label": "18억 8,000만",
+    "floor": 6,
+    "date": "2026-11-11",
+    "area_m2": 59.97
+   },
+   "max": {
+    "price_manwon": 189500,
+    "price_label": "18억 9,500만",
+    "floor": 20,
+    "date": "2026-11-07",
+    "area_m2": 59.97
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 219000,
+    "price_label": "21억 9,000만",
+    "floor": 21,
+    "date": "2026-11-14",
+    "area_m2": 84.95
+   },
+   "max": {
+    "price_manwon": 228000,
+    "price_label": "22억 8,000만",
+    "floor": 18,
+    "date": "2026-11-20",
+    "area_m2": 84.96
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 257000,
+    "price_label": "25억 7,000만",
+    "floor": 10,
+    "date": "2026-11-28",
+    "area_m2": 116.99
+   },
+   "max": {
+    "price_manwon": 257000,
+    "price_label": "25억 7,000만",
+    "floor": 10,
+    "date": "2026-11-28",
+    "area_m2": 116.99
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-raemian-shureu-wonmun",
+   "apt": "래미안슈르",
+   "area_group": "전용 137㎡",
+   "area_key": 137,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 255000,
+    "price_label": "25억 5,000만",
+    "floor": 8,
+    "date": "2026-11-11",
+    "area_m2": 137.21
+   },
+   "max": {
+    "price_manwon": 263000,
+    "price_label": "26억 3,000만",
+    "floor": 18,
+    "date": "2026-11-25",
+    "area_m2": 137.21
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 252000,
+    "price_label": "25억 2,000만",
+    "floor": 11,
+    "date": "2026-11-11",
+    "area_m2": 84.98
+   },
+   "max": {
+    "price_manwon": 252000,
+    "price_label": "25억 2,000만",
+    "floor": 11,
+    "date": "2026-11-11",
+    "area_m2": 84.98
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "gwacheon-wonmun",
+   "sido": "경기도",
+   "sigungu": "과천시",
+   "dong": "원문동",
+   "apt_id": "gc-gwacheon-weberfield",
+   "apt": "과천위버필드",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 9,
+    "date": "2026-12-17",
+    "area_m2": 84.57
+   },
+   "max": {
+    "price_manwon": 236000,
+    "price_label": "23억 6,000만",
+    "floor": 9,
+    "date": "2026-12-17",
+    "area_m2": 84.57
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-dongbu",
+   "apt": "동부",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 11,
+   "single": false,
+   "min": {
+    "price_manwon": 80000,
+    "price_label": "8억",
+    "floor": 2,
+    "date": "2026-09-04",
+    "area_m2": 59.61
+   },
+   "max": {
+    "price_manwon": 87000,
+    "price_label": "8억 7,000만",
+    "floor": 9,
+    "date": "2026-09-17",
+    "area_m2": 59.61
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-jugong-1",
+   "apt": "신정마을주공1",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 4,
+    "date": "2026-09-18",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 4,
+    "date": "2026-09-18",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 101000,
+    "price_label": "10억 1,000만",
+    "floor": 15,
+    "date": "2026-09-16",
+    "area_m2": 60.03
+   },
+   "max": {
+    "price_manwon": 107000,
+    "price_label": "10억 7,000만",
+    "floor": 5,
+    "date": "2026-09-16",
+    "area_m2": 60.03
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 127000,
+    "price_label": "12억 7,000만",
+    "floor": 15,
+    "date": "2026-09-29",
+    "area_m2": 84.51
+   },
+   "max": {
+    "price_manwon": 135000,
+    "price_label": "13억 5,000만",
+    "floor": 11,
+    "date": "2026-09-28",
+    "area_m2": 84.51
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai-seongwoo-8",
+   "apt": "현대성우8차",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 111000,
+    "price_label": "11억 1,000만",
+    "floor": 3,
+    "date": "2026-09-19",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 120000,
+    "price_label": "12억",
+    "floor": 19,
+    "date": "2026-09-18",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 107500,
+    "price_label": "10억 7,500만",
+    "floor": 13,
+    "date": "2026-09-13",
+    "area_m2": 49.26
+   },
+   "max": {
+    "price_manwon": 113000,
+    "price_label": "11억 3,000만",
+    "floor": 11,
+    "date": "2026-09-29",
+    "area_m2": 49.26
+   }
+  },
+  {
+   "ym": "2026-09",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 117500,
+    "price_label": "11억 7,500만",
+    "floor": 19,
+    "date": "2026-09-02",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 125000,
+    "price_label": "12억 5,000만",
+    "floor": 11,
+    "date": "2026-09-07",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-dongbu",
+   "apt": "동부",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 13,
+   "single": false,
+   "min": {
+    "price_manwon": 81000,
+    "price_label": "8억 1,000만",
+    "floor": 16,
+    "date": "2026-10-29",
+    "area_m2": 59.61
+   },
+   "max": {
+    "price_manwon": 90000,
+    "price_label": "9억",
+    "floor": 16,
+    "date": "2026-10-25",
+    "area_m2": 59.61
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-jugong-1",
+   "apt": "신정마을주공1",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 126500,
+    "price_label": "12억 6,500만",
+    "floor": 4,
+    "date": "2026-10-16",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 134000,
+    "price_label": "13억 4,000만",
+    "floor": 16,
+    "date": "2026-10-17",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 113500,
+    "price_label": "11억 3,500만",
+    "floor": 14,
+    "date": "2026-10-31",
+    "area_m2": 60.03
+   },
+   "max": {
+    "price_manwon": 115000,
+    "price_label": "11억 5,000만",
+    "floor": 13,
+    "date": "2026-10-24",
+    "area_m2": 60.03
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 1,
+    "date": "2026-10-26",
+    "area_m2": 84.51
+   },
+   "max": {
+    "price_manwon": 135000,
+    "price_label": "13억 5,000만",
+    "floor": 12,
+    "date": "2026-10-30",
+    "area_m2": 84.51
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai-seongwoo-8",
+   "apt": "현대성우8차",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 113500,
+    "price_label": "11억 3,500만",
+    "floor": 13,
+    "date": "2026-10-09",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 125000,
+    "price_label": "12억 5,000만",
+    "floor": 8,
+    "date": "2026-10-30",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-7-sangrok",
+   "apt": "신정7단지(상록)공무원",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 20,
+    "date": "2026-10-17",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 128000,
+    "price_label": "12억 8,000만",
+    "floor": 10,
+    "date": "2026-10-29",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-7-sangrok",
+   "apt": "신정7단지(상록)공무원",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 135000,
+    "price_label": "13억 5,000만",
+    "floor": 2,
+    "date": "2026-10-15",
+    "area_m2": 84.98
+   },
+   "max": {
+    "price_manwon": 149000,
+    "price_label": "14억 9,000만",
+    "floor": 10,
+    "date": "2026-10-17",
+    "area_m2": 84.98
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 142000,
+    "price_label": "14억 2,000만",
+    "floor": 3,
+    "date": "2026-10-14",
+    "area_m2": 84.21
+   },
+   "max": {
+    "price_manwon": 150500,
+    "price_label": "15억 500만",
+    "floor": 7,
+    "date": "2026-10-22",
+    "area_m2": 83.88
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 169500,
+    "price_label": "16억 9,500만",
+    "floor": 7,
+    "date": "2026-10-30",
+    "area_m2": 128.21
+   },
+   "max": {
+    "price_manwon": 169500,
+    "price_label": "16억 9,500만",
+    "floor": 7,
+    "date": "2026-10-30",
+    "area_m2": 128.21
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 107000,
+    "price_label": "10억 7,000만",
+    "floor": 11,
+    "date": "2026-10-17",
+    "area_m2": 49.26
+   },
+   "max": {
+    "price_manwon": 113000,
+    "price_label": "11억 3,000만",
+    "floor": 17,
+    "date": "2026-10-31",
+    "area_m2": 49.26
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 123000,
+    "price_label": "12억 3,000만",
+    "floor": 4,
+    "date": "2026-10-17",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 133000,
+    "price_label": "13억 3,000만",
+    "floor": 12,
+    "date": "2026-10-31",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-10",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-e-pyeonhansesang",
+   "apt": "e편한세상수지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 162000,
+    "price_label": "16억 2,000만",
+    "floor": 2,
+    "date": "2026-10-08",
+    "area_m2": 84.93
+   },
+   "max": {
+    "price_manwon": 177700,
+    "price_label": "17억 7,700만",
+    "floor": 21,
+    "date": "2026-10-31",
+    "area_m2": 84.92
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-dongbu",
+   "apt": "동부",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 19,
+   "single": false,
+   "min": {
+    "price_manwon": 79000,
+    "price_label": "7억 9,000만",
+    "floor": 1,
+    "date": "2026-11-09",
+    "area_m2": 59.61
+   },
+   "max": {
+    "price_manwon": 92000,
+    "price_label": "9억 2,000만",
+    "floor": 11,
+    "date": "2026-11-14",
+    "area_m2": 59.61
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-jugong-1",
+   "apt": "신정마을주공1",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 7,
+   "single": false,
+   "min": {
+    "price_manwon": 121800,
+    "price_label": "12억 1,800만",
+    "floor": 2,
+    "date": "2026-11-04",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 134000,
+    "price_label": "13억 4,000만",
+    "floor": 16,
+    "date": "2026-11-04",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 100000,
+    "price_label": "10억",
+    "floor": 14,
+    "date": "2026-11-05",
+    "area_m2": 60.03
+   },
+   "max": {
+    "price_manwon": 118000,
+    "price_label": "11억 8,000만",
+    "floor": 7,
+    "date": "2026-11-17",
+    "area_m2": 60.03
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai",
+   "apt": "현대",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 124000,
+    "price_label": "12억 4,000만",
+    "floor": 11,
+    "date": "2026-11-21",
+    "area_m2": 84.51
+   },
+   "max": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 7,
+    "date": "2026-11-04",
+    "area_m2": 84.51
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai-seongwoo-8",
+   "apt": "현대성우8차",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 117500,
+    "price_label": "11억 7,500만",
+    "floor": 10,
+    "date": "2026-11-30",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 124000,
+    "price_label": "12억 4,000만",
+    "floor": 15,
+    "date": "2026-11-18",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-7-sangrok",
+   "apt": "신정7단지(상록)공무원",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 116000,
+    "price_label": "11억 6,000만",
+    "floor": 1,
+    "date": "2026-11-01",
+    "area_m2": 59.41
+   },
+   "max": {
+    "price_manwon": 131000,
+    "price_label": "13억 1,000만",
+    "floor": 11,
+    "date": "2026-11-18",
+    "area_m2": 59.41
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-7-sangrok",
+   "apt": "신정7단지(상록)공무원",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 2,
+    "date": "2026-11-11",
+    "area_m2": 84.98
+   },
+   "max": {
+    "price_manwon": 139000,
+    "price_label": "13억 9,000만",
+    "floor": 2,
+    "date": "2026-11-11",
+    "area_m2": 84.98
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 138500,
+    "price_label": "13억 8,500만",
+    "floor": 7,
+    "date": "2026-11-03",
+    "area_m2": 84.21
+   },
+   "max": {
+    "price_manwon": 138500,
+    "price_label": "13억 8,500만",
+    "floor": 7,
+    "date": "2026-11-03",
+    "area_m2": 84.21
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 114㎡",
+   "area_key": 114,
+   "count": 3,
+   "single": false,
+   "min": {
+    "price_manwon": 145000,
+    "price_label": "14억 5,000만",
+    "floor": 7,
+    "date": "2026-11-07",
+    "area_m2": 114.0
+   },
+   "max": {
+    "price_manwon": 158000,
+    "price_label": "15억 8,000만",
+    "floor": 7,
+    "date": "2026-11-18",
+    "area_m2": 114.0
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 128㎡",
+   "area_key": 128,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 165000,
+    "price_label": "16억 5,000만",
+    "floor": 7,
+    "date": "2026-11-20",
+    "area_m2": 128.21
+   },
+   "max": {
+    "price_manwon": 167000,
+    "price_label": "16억 7,000만",
+    "floor": 11,
+    "date": "2026-11-14",
+    "area_m2": 128.21
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-jinsan-samsung-5",
+   "apt": "진산마을삼성5차",
+   "area_group": "전용 155㎡",
+   "area_key": 155,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 167000,
+    "price_label": "16억 7,000만",
+    "floor": 7,
+    "date": "2026-11-14",
+    "area_m2": 155.33
+   },
+   "max": {
+    "price_manwon": 167000,
+    "price_label": "16억 7,000만",
+    "floor": 7,
+    "date": "2026-11-14",
+    "area_m2": 155.33
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 109000,
+    "price_label": "10억 9,000만",
+    "floor": 8,
+    "date": "2026-11-11",
+    "area_m2": 49.26
+   },
+   "max": {
+    "price_manwon": 109000,
+    "price_label": "10억 9,000만",
+    "floor": 8,
+    "date": "2026-11-11",
+    "area_m2": 49.26
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 128000,
+    "price_label": "12억 8,000만",
+    "floor": 7,
+    "date": "2026-11-21",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 129000,
+    "price_label": "12억 9,000만",
+    "floor": 15,
+    "date": "2026-11-09",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-11",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-e-pyeonhansesang",
+   "apt": "e편한세상수지",
+   "area_group": "전용 84㎡",
+   "area_key": 84,
+   "count": 6,
+   "single": false,
+   "min": {
+    "price_manwon": 172000,
+    "price_label": "17억 2,000만",
+    "floor": 28,
+    "date": "2026-11-21",
+    "area_m2": 84.96
+   },
+   "max": {
+    "price_manwon": 183000,
+    "price_label": "18억 3,000만",
+    "floor": 27,
+    "date": "2026-11-14",
+    "area_m2": 84.92
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-dongbu",
+   "apt": "동부",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 4,
+   "single": false,
+   "min": {
+    "price_manwon": 78000,
+    "price_label": "7억 8,000만",
+    "floor": 1,
+    "date": "2026-12-12",
+    "area_m2": 59.61
+   },
+   "max": {
+    "price_manwon": 83500,
+    "price_label": "8억 3,500만",
+    "floor": 10,
+    "date": "2026-12-09",
+    "area_m2": 59.61
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-jugong-1",
+   "apt": "신정마을주공1",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 5,
+   "single": false,
+   "min": {
+    "price_manwon": 118000,
+    "price_label": "11억 8,000만",
+    "floor": 1,
+    "date": "2026-12-12",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 135000,
+    "price_label": "13억 5,000만",
+    "floor": 8,
+    "date": "2026-12-08",
+    "area_m2": 59.39
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-hyundai-seongwoo-8",
+   "apt": "현대성우8차",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 120500,
+    "price_label": "12억 500만",
+    "floor": 15,
+    "date": "2026-12-04",
+    "area_m2": 59.99
+   },
+   "max": {
+    "price_manwon": 120500,
+    "price_label": "12억 500만",
+    "floor": 15,
+    "date": "2026-12-04",
+    "area_m2": 59.99
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 49㎡",
+   "area_key": 49,
+   "count": 2,
+   "single": false,
+   "min": {
+    "price_manwon": 113000,
+    "price_label": "11억 3,000만",
+    "floor": 12,
+    "date": "2026-12-05",
+    "area_m2": 49.26
+   },
+   "max": {
+    "price_manwon": 116500,
+    "price_label": "11억 6,500만",
+    "floor": 13,
+    "date": "2026-12-06",
+    "area_m2": 49.26
+   }
+  },
+  {
+   "ym": "2026-12",
+   "region_id": "yongin-suji-pungdeokcheon",
+   "sido": "경기도",
+   "sigungu": "용인시 수지구",
+   "dong": "풍덕천동",
+   "apt_id": "pd-sinjeong-9",
+   "apt": "용인수지신정마을9단지",
+   "area_group": "전용 59㎡",
+   "area_key": 59,
+   "count": 1,
+   "single": true,
+   "min": {
+    "price_manwon": 133000,
+    "price_label": "13억 3,000만",
+    "floor": 18,
+    "date": "2026-12-04",
+    "area_m2": 59.39
+   },
+   "max": {
+    "price_manwon": 133000,
+    "price_label": "13억 3,000만",
+    "floor": 18,
+    "date": "2026-12-04",
+    "area_m2": 59.39
    }
   }
  ]
