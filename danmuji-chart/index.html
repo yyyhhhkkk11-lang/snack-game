@@ -216,6 +216,13 @@
   .empty-btn{margin-top:12px;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;
     background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:9px 16px;cursor:pointer}
   .empty-btn:hover{background:var(--green2)}
+  .more-wrap{margin-top:4px;padding:12px 2px 2px;border-top:1px solid #F1ECDF;text-align:center}
+  .more-wrap[hidden]{display:none}
+  .more-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid #D5E3DC;
+    border-radius:13px;background:#F4F8F6;color:var(--green);font-size:13px;font-weight:800;padding:11px 14px;
+    cursor:pointer;letter-spacing:-.2px;font-family:inherit}
+  .more-btn:hover{background:#EAF2EE}
+  .more-btn .more-sub{font-weight:700;color:#6E8D5B;font-size:11.5px;letter-spacing:-.1px}
 
   /* 이용 방법 · 데이터 기준 안내 */
   .guide-card{margin-top:16px}
@@ -396,6 +403,9 @@
       <span class="chip" id="listChip"></span>
     </div>
     <div class="deal-list" id="dealList"></div>
+    <div class="more-wrap" id="moreWrap" hidden>
+      <button class="more-btn" id="moreBtn" type="button"></button>
+    </div>
     <div class="empty" id="emptyState" hidden>
       <div class="empty-ico" aria-hidden="true">🔍</div>
       <div class="empty-title">선택한 조건의 실거래 기록이 없어요</div>
@@ -448,7 +458,7 @@
   <footer class="footer">
     <div class="brand-badge"><span class="badge-dot" aria-hidden="true"></span>단무지 · 부동산 실거래 리포트</div>
     <p class="src">출처: 국토교통부 실거래가 공개시스템 집계(apt-info.com 2026-12-27 기준) · 신고기한 30일 이내 거래는 추후 반영 · 해제 거래 제외 · 향후 국토부 공공데이터 API 연동 시 자동 갱신 가능</p>
-    <p class="note" id="footerNote">※ 직거래 388건은 시세 왜곡을 막기 위해 최저·최고 집계에서 제외했어요. 평형은 전용면적을 같은 면적대로 묶은 그룹이며(예: 34.5~36.5㎡ → 전용 35㎡, 83.4~85.0㎡ → 전용 84㎡, 59.41~59.99㎡ → 전용 59㎡, 112~117㎡ → 전용 114㎡, 171.5~173.5㎡ → 전용 172㎡), 각 거래의 정확한 전용면적을 함께 표시합니다.</p>
+    <p class="note" id="footerNote">※ 직거래 400건은 시세 왜곡을 막기 위해 최저·최고 집계에서 제외했어요. 평형은 전용면적을 같은 면적대로 묶은 그룹이며(예: 34.5~36.5㎡ → 전용 35㎡, 83.4~85.0㎡ → 전용 84㎡, 59.41~59.99㎡ → 전용 59㎡, 112~117㎡ → 전용 114㎡, 171.5~173.5㎡ → 전용 172㎡), 각 거래의 정확한 전용면적을 함께 표시합니다.</p>
     <p class="note">※ 괄호 안 앞쪽은 전용면적 환산(㎡ ÷ 3.3058), 뒤쪽 ‘공급 약 ○평형’은 전용률 약 75% 가정 추정치로 단지마다 실제 공급면적은 다릅니다. 공식 기준은 전용면적(㎡)입니다.</p>
   </footer>
 </main>
@@ -458,7 +468,8 @@
   'use strict';
 
   var DATA = null;
-  var state = { regionId:null, apt:'all', ym:'all', area:'all', chartIdx:null, q:'', qDisplay:'' };
+  var state = { regionId:null, apt:'all', ym:'all', area:'all', chartIdx:null, q:'', qDisplay:'', listLimit:100, listKey:null };
+  var LIST_PAGE = 100;
   var YPATH = {};
   var REG_BY_ID = {}, COMPLEX_BY_ID = {};
 
@@ -1092,6 +1103,7 @@
 
     if(!rows.length){
       list.innerHTML='';
+      $('moreWrap').hidden=true;
       list.hidden=true; empty.hidden=false;
       var aptName=state.apt==='all'?null:complexById(state.apt).name;
       var parts=[state.regionId==='all'?'전체 지역':region().label, ymLabel(state.ym)];
@@ -1105,6 +1117,11 @@
       return;
     }
     list.hidden=false; empty.hidden=true;
+
+    var lk=[state.regionId,state.apt,state.ym,state.area,state.q].join('|');
+    if(state.listKey!==lk){ state.listKey=lk; state.listLimit=LIST_PAGE; }
+    var total=rows.length;
+    var shown=rows.slice(0, state.listLimit);
 
     var gMin=Infinity, gMax=-Infinity, singles=0;
     rows.forEach(function(r){
@@ -1121,7 +1138,7 @@
     $('listChip').textContent=singles ? '단일 거래 '+singles+'건 포함' : rows.length+'건';
     $('listChip').className='chip'+(singles?' gold':'');
 
-    list.innerHTML=rows.map(function(r){
+    list.innerHTML=shown.map(function(r){
       var pr=prevRecord(r);
       var dMin=pr?deltaHTML(pct(pr.min.price_manwon, r.min.price_manwon)):'';
       var dMax=pr?deltaHTML(pct(pr.max.price_manwon, r.max.price_manwon)):'';
@@ -1172,7 +1189,23 @@
       return '<article class="deal-row" data-ym="'+r.ym+'" data-apt="'+esc(r.apt)+'" data-area="'+esc(r.area_group)+'"'+(r.single?' data-single="1"':'')+'>'
         + head + pricesHTML + rangeHTML + '</article>';
     }).join('');
+
+    var moreWrap=$('moreWrap'), moreBtn=$('moreBtn');
+    if(total>shown.length){
+      var remain=total-shown.length;
+      var next=Math.min(LIST_PAGE, remain);
+      moreWrap.hidden=false;
+      moreBtn.innerHTML='더 보기 (+'+fmt(next)+'건) <span class="more-sub">남은 '+fmt(remain)+'건 · 전체 '+fmt(total)+'건</span>';
+    } else {
+      moreWrap.hidden=true;
+      moreBtn.innerHTML='';
+    }
   }
+
+  $('moreBtn').addEventListener('click', function(){
+    state.listLimit += LIST_PAGE;
+    renderList();
+  });
 
   function renderAll(){
     renderHeader();
