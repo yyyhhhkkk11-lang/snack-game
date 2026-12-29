@@ -768,13 +768,16 @@
   var sInput=$('searchInput');
   function cancelSearchTimer(){ if(searchTimer){ clearTimeout(searchTimer); searchTimer=null; } }
   function applySearchNow(){ cancelSearchTimer(); applySearch(); }
+  function scheduleSearch(){
+    cancelSearchTimer();
+    searchTimer=setTimeout(function(){ searchTimer=null; applySearch(); }, 200);
+  }
   sInput.addEventListener('compositionstart', function(){ composing=true; cancelSearchTimer(); });
-  sInput.addEventListener('compositionend', function(){ composing=false; applySearchNow(); });
+  sInput.addEventListener('compositionend', function(){ composing=false; scheduleSearch(); });
   sInput.addEventListener('input', function(){
     syncSearchUI();
     if(composing) return;
-    cancelSearchTimer();
-    searchTimer=setTimeout(function(){ searchTimer=null; applySearch(); }, 200);
+    scheduleSearch();
   });
   $('searchForm').addEventListener('submit', function(e){ e.preventDefault(); composing=false; applySearchNow(); sInput.blur(); });
   $('searchClear').addEventListener('click', function(){
