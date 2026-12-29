@@ -460,6 +460,7 @@
   var DATA = null;
   var state = { regionId:null, apt:'all', ym:'all', area:'all', chartIdx:null, q:'', qDisplay:'' };
   var YPATH = {};
+  var REG_BY_ID = {}, COMPLEX_BY_ID = {};
 
   var $ = function(id){ return document.getElementById(id); };
   function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
@@ -497,6 +498,11 @@
   /* ── 데이터 인덱스 ─────────────────────────────── */
   function buildIndex(){
     YPATH = {};
+    REG_BY_ID = {}; COMPLEX_BY_ID = {};
+    DATA.regions.forEach(function(r){
+      REG_BY_ID[r.id]=r;
+      r.complexes.forEach(function(c){ COMPLEX_BY_ID[c.id]={c:c, reg:r}; });
+    });
     DATA.records.forEach(function(r){
       var k=r.ym+'|'+r.apt_id+'|'+r.area_group;
       YPATH[k]=r;
@@ -508,7 +514,7 @@
     var ym=y+'-'+(m<10?'0':'')+m;
     return YPATH[ym+'|'+r.apt_id+'|'+r.area_group]||null;
   }
-  function region(){ return DATA.regions.filter(function(x){ return x.id===state.regionId; })[0] || null; }
+  function region(){ return REG_BY_ID[state.regionId] || null; }
   function activeRegions(){
     if(state.regionId==='all') return DATA.regions;
     var r=region(); return r?[r]:[];
@@ -518,24 +524,9 @@
     activeRegions().forEach(function(r){ r.complexes.forEach(function(c){ out.push(c); }); });
     return out;
   }
-  function complexById(id){
-    for(var i=0;i<DATA.regions.length;i++){
-      var cs=DATA.regions[i].complexes;
-      for(var j=0;j<cs.length;j++){ if(cs[j].id===id) return cs[j]; }
-    }
-    return null;
-  }
-  function complexDong(id){
-    for(var i=0;i<DATA.regions.length;i++){
-      var cs=DATA.regions[i].complexes;
-      for(var j=0;j<cs.length;j++){ if(cs[j].id===id) return DATA.regions[i].short||DATA.regions[i].dong; }
-    }
-    return '';
-  }
-  function regionShort(id){
-    for(var i=0;i<DATA.regions.length;i++){ if(DATA.regions[i].id===id) return DATA.regions[i].short||DATA.regions[i].dong; }
-    return '';
-  }
+  function complexById(id){ var e=COMPLEX_BY_ID[id]; return e?e.c:null; }
+  function complexDong(id){ var e=COMPLEX_BY_ID[id]; return e?(e.reg.short||e.reg.dong):''; }
+  function regionShort(id){ var r=REG_BY_ID[id]; return r?(r.short||r.dong):''; }
   function complexOrder(id){ var list=complexes(); for(var i=0;i<list.length;i++){ if(list[i].id===id) return i; } return 99; }
   function sortedRegions(){
     return DATA.regions.slice().sort(function(a,b){ return a.label.localeCompare(b.label,'ko'); });
@@ -550,7 +541,7 @@
   function normQ(s){ return String(s||'').replace(/\s+/g,' ').trim().toLowerCase(); }
   function matchesQuery(r){
     if(!state.q) return true;
-    var reg=DATA.regions.filter(function(x){ return x.id===r.region_id; })[0];
+    var reg=REG_BY_ID[r.region_id];
     var hay=[r.apt, r.sido, r.sigungu, r.dong, reg&&reg.label, reg&&reg.short].join(' ').toLowerCase();
     var toks=state.q.split(' ');
     for(var i=0;i<toks.length;i++){ if(toks[i] && hay.indexOf(toks[i])<0) return false; }
@@ -665,9 +656,11 @@
 
     // 아파트 — 전체 아파트 고정, 나머지는 단지명 가나다순(동명 가나다순으로 동률 처리)
     var aptOpts=[{v:'all', l:'전체 아파트'}].concat(sortedComplexes().map(function(c){ return {v:c.id, l:c.name}; }));
+    var aptCount={};
+    regionRecords().forEach(function(r){ aptCount[r.apt_id]=(aptCount[r.apt_id]||0)+1; });
     renderMenu($('menu-apt'), aptOpts, function(v){ return v===state.apt; }, function(o){
       if(o.v==='all') return null;
-      var n=regionRecords().filter(function(r){ return r.apt_id===o.v; }).length;
+      var n=aptCount[o.v]||0;
       return (state.regionId==='all' ? complexDong(o.v)+' · ' : '') + n+'건';
     });
 
